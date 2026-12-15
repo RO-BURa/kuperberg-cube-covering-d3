@@ -59,6 +59,12 @@ tau in [1/2,13/20]: 60 intervals; on each T < T0 and h_k(tau_b,T0) >= 0; smalles
 tau in [13/20,1): n(tau) = 25*x**4 + 738*x**3/25 + 2688*x**2/25 - 50*x - 25 has 0 roots in [13/20,1], n(1) = 2176/25
 all exact checks of Lemma 20 pass
 
+== 5c. Lemma 21 (path cubes, margin of order (1-s)^(1/4)): exact branch and bound and constants
+(a) branch and bound over SO(3), W = 19/20, s = 1: 30833 boxes excluded, 1157 boxes in the regime Reg(1/10), 29942 splits, smallest box side 1/128
+(b) constants of Steps 1-6: d >= 0.98995, k1 = 1.02036, k2 = 0.10204, |a2| <= 1.47566 beta^2, |b1| <= 0.25261 beta, c2 <= 1.02506 beta, c1^2 >= 1.88487 beta, N >= 0.89853 c1
+    hence in the regime: w >= 1.22726 (1-s)^(1/4) >= (6/5)(1-s)^(1/4)
+all checks of Lemma 21 pass
+
 == 6. F1: numerics (how close the sum comes to 1)
 s=1.000: 597 frames in which the square fits; largest sum of the four heights = 0.96513  (heights [0.0084 0.0055 0.0019 0.9494])
 s=0.999: 376 frames in which the square fits; largest sum of the four heights = 0.81682  (heights [0.0076 0.0349 0.0116 0.7627])

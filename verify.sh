@@ -20,6 +20,9 @@ echo
 echo "== 5b. Theorem 19 (F1 with a margin of order sqrt(1-s)): exact checks of Lemma 20"
 python3 f1margin.py
 echo
+echo "== 5c. Lemma 21 (path cubes, margin of order (1-s)^(1/4)): exact branch and bound and constants"
+python3 pathcube.py
+echo
 echo "== 6. F1: numerics (how close the sum comes to 1)"
 python3 f1num.py 60000
 python3 f1check.py 120000

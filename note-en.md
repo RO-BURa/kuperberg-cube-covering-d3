@@ -2,8 +2,8 @@
 
 Partial results on W. Kuperberg's covering conjecture in dimension 3.
 Written 2026-12-16, extended the same day by section 5. **This is not a proof of the conjecture.** Sections 1–5 contain
-statements with complete proofs (Proposition 5 rests on exact rational computations, Theorems 11, 16 and 19 on exact
-symbolic and rational checks; anyone can rerun them). Section 6 is numerical evidence only and is labelled as such. Nothing here has
+statements with complete proofs (Proposition 5 rests on exact rational computations, Theorems 11, 16 and 19 and
+Lemma 21 on exact symbolic and rational checks; anyone can rerun them). Section 6 is numerical evidence only and is labelled as such. Nothing here has
 been reviewed by a mathematician. The computations and the text were produced with an AI Assistant.
 
 ## 0. The problem
@@ -411,6 +411,82 @@ h_κ(τ,0) > 0; so h_κ(τ,T) ≥ 0 as soon as T ≤ T₀ and h_κ(τ₁,T₀) �
 *What the computer checks* (`f1margin.py`, under a second, run by `verify.sh`): the inequalities of the proof of Lemma 20
 in exact rational arithmetic, and the root count of n with sympy. Floating point is only used to choose the numbers T₀.
 
+### 5.8 Path cubes: a margin of order (1−s)^{1/4}
+
+**Lemma 21.** Let K be a cube of side s < 1 that contains the point B = (1,1,0) and the rectangle
+R_w = [w,1] × [0,1] × {1}. Then w ≥ min(1/20, (6/5)(1−s)^{1/4}).
+
+Numerically the smallest possible w is (8(1−s))^{1/4}(1 + o(1)) (6.5), so the exponent 1/4 is the right one.
+
+**Corollary 22.** Let K be a cube of side s < 1 that contains three vertices B, C, D of a face of Q forming a path with
+middle vertex C. Of the two edges of Q at C and at D perpendicular to that face, K meets one in a segment of length at
+most 1 − min(1/20, (6/5)(1−s)^{1/4}).
+
+*Proof.* After a symmetry of Q, B = (1,1,0), C = (1,1,1), D = (1,0,1), and the two edges are {(x,1,1)} and {(x,0,1)}.
+K meets them in segments containing C and D; if both had length ≥ ℓ, K would contain (1−ℓ,1,1), (1−ℓ,0,1), C, D, hence
+R_{1−ℓ}, and B. Apply Lemma 21. ∎
+
+*Proof of Lemma 21.* Put η = 1 − s and W = 1 − w, and move C = (1,1,1) to the origin: K contains 0, −We₁, −e₂,
+−We₁ − e₂ (the corners of R_w) and −e₃ (the point B). Let u = (a, b, c) be an axis of K in the coordinates of Q,
+oriented so that c ≥ 0. The projections of the five points on u are 0, −Wa, −b, −Wa − b, −c, and they lie in an
+interval of length s if and only if
+
+    max(W a⁺ + b⁺, c) + W a⁻ + b⁻ ≤ s,      t⁺ = max(t, 0), t⁻ = max(−t, 0).                       (5.7)
+
+So K contains R_w and B exactly when (5.7) holds for its three axes. The left side of (5.7) does not decrease when W
+grows.
+
+*The regime.* Suppose w ≤ 1/20. Then the axes of K satisfy (5.7) also with W = 19/20 and s = 1. The computer checks
+(`pathcube.py`, part (a)) that every frame with this property is close to the coordinate frame: after a permutation of
+the axes, all off-diagonal entries have absolute value at most ε := 1/10. Number the axes accordingly as
+u_k = (a_k, b_k, c_k) and orient them so that c_k ≥ 0. Then |b₁|, |c₁|, |a₂|, |c₂|, |a₃|, |b₃| ≤ ε, and |a₁|, |b₂|,
+c₃ ≥ d := √(1 − 2ε²) > 0.9899. The matrix with rows u_k is orthogonal, so its rows and its columns are orthonormal; in
+particular (O12) a₁a₂ + b₁b₂ + c₁c₂ = 0, (O13) a₁a₃ + b₁b₃ + c₁c₃ = 0, (O23) a₂a₃ + b₂b₃ + c₂c₃ = 0. Below, W ≥ 9/10
+is all we use about W, and the numerical constants are recomputed in exact arithmetic by `pathcube.py`, part (b). Put
+k₁ = (1 + ε²/d)/d < 1.0204 and k₂ = ε/d² < 0.1021.
+
+*Step 1: b₂ > 0.* Suppose b₂ < 0. Then (5.7) for u₂ gives |b₂| + W|a₂| ≤ s and |b₂| + c₂ ≤ s, and the first gives
+b₁² + b₃² = 1 − b₂² ≥ 1 − |b₂| ≥ η + W|a₂|. From (O12), |b₁| ≤ (|a₂| + εc₂)/|b₂|.
+If b₃ < 0, (O23) and c₂ ≥ 0 give |b₂||b₃| ≤ |a₂a₃| ≤ ε|a₂| and c₂ ≤ ε|a₂|/d, hence |b₃| ≤ (ε/d)|a₂|, |b₁| ≤ k₁|a₂| and
+b₁² + b₃² ≤ (k₁² + ε²/d²)ε|a₂| < 0.106|a₂| < W|a₂|, a contradiction.
+If b₃ ≥ 0, (O23) gives c₂ ≤ (ε|a₂| + b₃)/d, so |b₁| ≤ k₁|a₂| + k₂b₃ and, with a₂² ≤ ε|a₂|,
+b₁² + b₃² ≤ 2k₁²ε|a₂| + (1 + 2k₂²)b₃². Comparing with the lower bound, (1 + 2k₂²)b₃² ≥ η + (W − 2k₁²ε)|a₂|, so
+|a₂| ≤ 1.476b₃². (O23) also gives c₂ ≥ |b₂|b₃ − ε|a₂|/d; inserting this and |b₂| ≥ 1 − b₁² − b₃² into |b₂| + c₂ ≤ s
+gives b₃ + η ≤ (1 + ε)(b₁² + b₃²) + (ε/d)|a₂| ≤ 1.61b₃² ≤ 0.161b₃, a contradiction since η > 0.
+
+*Step 2.* Now (5.7) for u₂ gives b₂ + W|a₂| ≤ s, so b₁² + b₃² = 1 − b₂² ≥ 1 − b₂ ≥ η + W|a₂|.
+
+*Step 3: b₃ < 0.* (O23) and c₂c₃ ≥ 0 give b₂b₃ ≤ ε|a₂|, so b₃ ≤ (ε/d)|a₂|, and c₂ ≤ (ε|a₂| + |b₃|)/d, so
+|b₁| ≤ k₁|a₂| + k₂|b₃| by (O12). As in Step 1, (1 + 2k₂²)b₃² ≥ η + (W − 2k₁²ε)|a₂|; hence b₃ ≠ 0 and
+|a₂| ≤ 1.476b₃², and then b₃ ≤ (ε/d)·1.476b₃² ≤ 0.015|b₃|, so b₃ < 0. Put β = −b₃ ≤ ε. Then β² ≥ η/(1 + 2k₂²) and
+|a₂| ≤ 1.476β², |b₁| ≤ 0.253β, c₂ ≤ 1.026β.
+
+*Step 4.* (5.7) for u₃ gives c₃ + β + W a₃⁻ ≤ s, i.e. 1 − c₃ ≥ η + β + W a₃⁻. As c₁² = (1 − c₃)(1 + c₃) − c₂² and
+c₃ ≥ d, this gives c₁² ≥ (1 + d)(β + W a₃⁻) − 1.051β² ≥ 1.884β + (1 + d)W a₃⁻. In particular c₁ ≥ 1.372√β ≥ 4.34β.
+
+*Step 5: a₁ < 0.* Otherwise a₁ ≥ d, and (O13) gives a₁a₃ = βb₁ − c₁c₃ ≤ 0.026β − dc₁ < 0, so a₃⁻ ≥ dc₁ − 0.026β ≥ 0.98c₁.
+Step 4 then gives c₁² ≥ (1 + d)·(9/10)·0.98c₁, i.e. c₁ ≥ 1.75 > ε, a contradiction.
+
+*Step 6.* (5.7) for u₁ gives c₁ + W|a₁| ≤ s. Hence w = 1 − W ≥ (|a₁| − s + c₁)/|a₁| ≥ |a₁| − s + c₁, because the
+numerator N = c₁ + η − (1 − |a₁|) ≥ c₁ − b₁² − c₁² ≥ 0.898c₁ is positive (1 − |a₁| ≤ 1 − a₁² = b₁² + c₁²). So
+w ≥ 0.898c₁ ≥ 1.233√β ≥ 1.233 (η/(1 + 2k₂²))^{1/4} ≥ 1.227η^{1/4}.
+
+Together: if w ≤ 1/20 then w ≥ 1.227(1−s)^{1/4}. ∎
+
+*What the computer checks* (`pathcube.py`, about ten seconds, run by `verify.sh`). (a) A branch and bound over all
+rotations, in exact rational arithmetic. A rotation is given by a quaternion with one component equal to 1 and the
+other three in [−1, 1] (four charts). Boxes of these three coordinates are bisected until each box is excluded (a lower
+bound of one of the three left sides of (5.7), at W = 19/20, exceeds 1) or lies in the regime (upper bounds of the
+off-diagonal entries are at most 1/10 for some numbering of the axes). The result is 30833 excluded boxes and 1157
+boxes in the regime, the smallest of side 1/128. (b) The constants of Steps 1–6, as rational bounds.
+
+*Remarks.* The proof uses only three of the fifteen slab conditions: the extent along the axis nearest e₂ of the
+diagonal of R_w (Step 2), the extent along the axis nearest e₃ of {B, D} (Step 4), and the extent along the axis nearest
+e₁ of {B, (w,0,1)} (Step 6). This is the heuristic of 6.5 made rigorous, with constant 1.227 instead of 8^{1/4} ≈ 1.68.
+The signs forced in Steps 1, 3 and 5 are what turns a first-order cost into the fourth root. A corner of three
+unit-length segments alone would not do: the cube can contain C, C − We₁, C − e₂ and C − e₃ with w of order √(1−s)
+(numerically, explicit frames give w = 3.6√(1−s)); the fourth corner (w,0,1) of R_w is needed.
+
 ## 6. Numerical evidence (not proved)
 
 All numbers in this section come from floating-point computations and from searches that can miss solutions.
@@ -538,8 +614,8 @@ covering (`configs/four_cubes_cover_s0.95.json`).
   1.57, …, 1.67 times (1−s)^{1/4}, approaching (8(1−s))^{1/4} = 1.682(1−s)^{1/4}. The optimal cubes are turned by
   9.6°, 5.4° and 3.0° at s = 1 − 10⁻⁴, 10⁻⁵, 10⁻⁶, like the path cubes of the family. The family leaves two strips of
   about this width uncovered, which matches its gap of about 3.4(1−s)^{1/4} ≈ 2·w_min.
-  A heuristic expansion (not a proof) gives the constant. First, the unit side of R_w in the y-direction fits only
-  if the cube turns about the x-axis by an angle α with α²/2 ≥ 1 − s. Second, this tilts the z-axis of the cube
+  Lemma 21 (5.8) proves w_min ≥ (6/5)(1−s)^{1/4}; a heuristic expansion gives the constant 8^{1/4}. First, the unit
+  side of R_w in the y-direction fits only if the cube turns about the x-axis by an angle α with α²/2 ≥ 1 − s. Second, this tilts the z-axis of the cube
   against the y-direction, so the extent of R_w ∪ {B} along that axis grows by α, which must be paid by a turn ψ about
   the y-axis with ψ²/2 ≥ α + (1 − s). Third, that turn costs ψ along the x-axis, so w ≥ ψ. Together,
   w ≳ (2√(2(1−s)))^{1/2} = (8(1−s))^{1/4}; equivalently, the smallest side of a cube that contains R_w and B is
@@ -560,22 +636,23 @@ covering (`configs/four_cubes_cover_s0.95.json`).
    exclude FLV.) For FDD, statements about one direction of edges are not enough. A two-cube statement about the
    x-edges and the edges of the face x = 1 would be enough (6.5). Numerically it holds, but only with a margin of
    about 3.3(1−s)^{1/4}, and its extremal pairs are degenerate: a cube that almost contains the face x = 1 and a path
-   cube that almost contains a side face. A first step would be the one-cube statement behind the family (6.5): *a cube
-   of side s that contains B = (1,1,0) and the rectangle [w,1] × [0,1] × {1} has w ≥ c(1−s)^{1/4}*; numerically the
-   best constant is 8^{1/4}, and the heuristic of 6.5 shows which three slab conditions are responsible.
+   cube that almost contains a side face. The one-cube statement behind the family is now Lemma 21 (a path cube that
+   covers two x-edges almost entirely pays (6/5)(1−s)^{1/4}); what is missing is the two-cube part, i.e. that the pair
+   cannot do better than one near-face cube plus one such path cube.
 2. A classification of the limit configurations (three closed unit cubes covering Q) that satisfy Lemma 9 in all
    three directions. We expect that at least two of the three cubes must be translates of Q, but have not proved it.
 3. For the limits in which two or three cubes are translates of Q, a second-order analysis at the scale √(1−s):
    a cube tilted by an angle τ against Q can contain unit chords only over a strip of width about τ/2 − (1−s)/τ,
    while it loses slivers of width about τ elsewhere. Theorem 11 is an estimate of this kind: its margin (5.6) is of
-   first order in the tilt, and Theorem 19 turns it into a margin (2/5)√(1−s).
+   first order in the tilt, and Theorem 19 turns it into a margin (2/5)√(1−s). Lemma 21 is an estimate of the same kind
+   at the scale (1−s)^{1/4}.
 4. In the remaining patterns the smallest gaps found are 0 (FEE, LLE(a)), tend to 0 (FDD, 6.5), or are small
    multiples of √(1−s) at s = 0.9995 (FLV, LLD); for LLE(b) no reliable value is known (6.2). So the remaining cases
    need estimates that are sharp in the limit s → 1, like Theorem 11; a bound that loses a fixed amount will not do.
    The rates differ: √(1−s) for the near-degenerate family of 6.2, (1−s)^{1/4} for the FDD family of 6.5.
 
-Of these, only part of item 1 is done: F1 (Theorem 11, which excludes FF), its quantitative form (Theorem 19) and the
-opposite-face bound (Theorem 16). The
+Of these, only part of item 1 is done: F1 (Theorem 11, which excludes FF), its quantitative form (Theorem 19), the
+opposite-face bound (Theorem 16) and the path-cube bound (Lemma 21). The
 truth of the conjecture for d = 3 is therefore still open as far as this repository is concerned; the evidence
 collected here points towards it being true.
 
