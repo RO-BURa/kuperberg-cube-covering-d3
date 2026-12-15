@@ -1,17 +1,17 @@
 # Three cubes of side < 1 and the unit cube
 
 Partial results on W. Kuperberg's covering conjecture in dimension 3.
-Written 2026-12-16. **This is not a proof of the conjecture.** Sections 1–4 contain statements with complete proofs
-(two of them rest on exact rational computations that anyone can rerun). Section 5 is numerical evidence only and is
-labelled as such. Nothing here has been reviewed by a mathematician. The computations and the text were produced
-with an AI Assistant.
+Written 2026-12-16, extended the same day by section 5. **This is not a proof of the conjecture.** Sections 1–5 contain
+statements with complete proofs (Proposition 5 rests on exact rational computations, Theorem 11 on exact symbolic and
+rational checks; anyone can rerun both). Section 6 is numerical evidence only and is labelled as such. Nothing here has
+been reviewed by a mathematician. The computations and the text were produced with an AI Assistant.
 
 ## 0. The problem
 
 Let C(d) be the smallest number of unit cubes in d-dimensional space that can cover a cube of edge 1+ε (ε > 0 small);
 the cubes may be rotated. W. Kuperberg asked for C(d) and conjectured C(d) = d+1; C(1) = 2 and C(2) = 3 are known
 (see [2], where the question is quoted from [1]). This repository is only about the lower bound for d = 3; that four
-cubes suffice is not addressed here beyond a floating-point example (5.4):
+cubes suffice is not addressed here beyond a floating-point example (6.4):
 
 > **Conjecture (d = 3).** Three unit cubes cannot cover a cube of edge 1+ε, for any ε > 0.
 
@@ -175,29 +175,160 @@ alternative and the same indices, and use that the cubes are closed. ∎
 
 In words: in the limit s → 1, a cube with an axis along e_j cannot be the only cube that takes care of both ends of
 the chords in direction e_j. For example, if K₁⁰ = Q, then K₂⁰ ∪ K₃⁰ must contain at least one point of each pair of
-opposite boundary points {p, p + e_j} (j = 1,2,3). This is the mechanism behind the holes described in 5.3.
+opposite boundary points {p, p + e_j} (j = 1,2,3). This is the mechanism behind the holes described in 6.3.
 
-## 5. Numerical evidence (not proved)
+## 5. A cube containing a face (proved)
+
+**Theorem 11 (F1).** Let K be a cube of side s < 1 that contains the face S = [0,1]² × {0} of Q. For each vertex v
+of S, K meets the vertical edge {v + z e₃ : 0 ≤ z ≤ 1} in a segment {v + z e₃ : 0 ≤ z ≤ h_v}. Then
+
+    h₀₀ + h₁₀ + h₀₁ + h₁₁ < 1.
+
+Numerically the constant 1 is best possible: the largest sum is about 1 − 4.8√(1−s), attained by cubes that are almost
+parallel to Q (6.1).
+
+**Corollary 12 (pattern FF– is impossible).** If three cubes of side < 1 cover Q, no two of them contain opposite
+faces of Q. In particular pattern 0 of Lemma 2 does not occur.
+
+*Proof.* Let K₁ contain the face z = 0 and K₂ the face z = 1. By Theorem 11 (for K₂ after the reflection z ↦ 1 − z),
+K₁ and K₂ each meet the four vertical edges in total length < 1, and by Corollary 7, K₃ meets them in total length
+≤ 2. The four edges have total length 4, so they are not covered. ∎
+
+### 5.1 Reduction to orthonormal frames
+
+Write the axes of K as u_k = (a_k, b_k, c_k) in the coordinates of Q, oriented so that c_k ≥ 0, and let
+W_k = |a_k| + |b_k|, the length of the projection of S on u_k. Since K lies in a slab of width s orthogonal to u_k
+and contains S, W_k ≤ s; hence c_k² = 1 − a_k² − b_k² ≥ 1 − W_k² > 0. For a vertex v of S let
+pos_k(v) = u_k·v − min_w u_k·w (minimum over the vertices w of S). The points v + h_v e₃ and w lie in K, so the slab
+gives h_v c_k ≤ s − pos_k(v):
+
+    h_v ≤ (s − pos_k(v)) / c_k        (k = 1, 2, 3).                                          (5.1)
+
+*Sign normal form.* The vectors a = (a_k), b = (b_k), c = (c_k) are the columns of the orthogonal matrix M whose rows
+are the u_k. As a·c = 0 and c > 0, a has a positive and a negative entry, and so has b. So there are signs ε, ε' and
+indices r, r' with εa_r ≤ 0 ≤ εa_k (k ≠ r) and ε'b_{r'} ≤ 0 ≤ ε'b_k (k ≠ r'), and they can be chosen with r ≠ r':
+if a has a zero entry, either of its non-zero entries can serve as r (likewise for b), and if neither a nor b has a
+zero entry and r = r', then εε'(a·b) > 0, which is absurd. Replace x by 1 − x if ε = −1 and y by 1 − y if ε' = −1
+(this permutes the vertices of S and the vertical edges) and renumber the axes so that r' = 2 and r = 3. Then
+
+    u₁ = (p₁, q₁, c₁),   u₂ = (p₂, −q₂, c₂),   u₃ = (−p₃, q₃, c₃),    p_k, q_k ≥ 0,  c_k > 0,      (5.2)
+
+and W_k = p_k + q_k. Along u₁ the vertex 11 is at position W₁; along u₂ the vertices 10 and 00 are at W₂ and q₂;
+along u₃ the vertices 01 and 00 are at W₃ and p₃. By (5.1)
+
+    Σ_v h_v ≤ G(s) := (s−W₁)/c₁ + (s−W₂)/c₂ + (s−W₃)/c₃ + min((s−q₂)/c₂, (s−p₃)/c₃).
+
+Every term increases strictly with s, so G(s) < G(1), and Theorem 11 follows from
+
+**Proposition 13.** Let D be the set of orthogonal matrices M with rows of the form (5.2) (p_k, q_k ≥ 0, c_k > 0) and
+W_k ≤ 1 for k = 1, 2, 3. Put Σ := Σ_k (1−W_k)/c_k, G_A := Σ + (1−q₂)/c₂ and G_B := Σ + (1−p₃)/c₃. Then G_A ≤ 1 on
+D ∩ {c₃ ≥ c₂} and G_B ≤ 1 on D ∩ {c₂ ≥ c₃}. Hence G(1) = min(G_A, G_B) ≤ 1 on D.
+
+(Neither G_A nor G_B alone is ≤ 1 on all of D; numerically G_A reaches almost 2 where c₂ > c₃.)
+
+### 5.2 Facts about D
+
+(a) Since 1 − W_k² = c_k² − 2p_kq_k, the condition W_k ≤ 1 is the same as 2p_kq_k ≤ c_k².
+
+(b) det M = −1. Indeed u₂ × u₃ = (−(q₂c₃+q₃c₂), −(p₃c₂+p₂c₃), p₂q₃−p₃q₂) = ±u₁. The sign + would give p₁ ≤ 0 and
+q₁ ≤ 0, hence p₁ = q₁ = 0 and q₂ = q₃ = p₂ = p₃ = 0, and then u₂ and u₃ would both be multiples of e₃. Consequently
+every entry of M is minus its cofactor:
+
+    p₁ = q₂c₃ + q₃c₂,   q₁ = p₂c₃ + p₃c₂,   c₁ = p₃q₂ − p₂q₃,
+    p₂ = q₁c₃ − q₃c₁,   q₂ = p₁c₃ + p₃c₁,   c₂ = p₁q₃ + p₃q₁,                                   (5.3)
+    p₃ = q₁c₂ + q₂c₁,   q₃ = p₁c₂ − p₂c₁,   c₃ = p₁q₂ + p₂q₁.
+
+(c) Exchanging x and y (a ↔ b) together with the axes 2 ↔ 3 maps D onto itself, exchanges c₂ and c₃ and turns G_A
+into G_B. So it suffices to prove G_A ≤ 1 on D_A := D ∩ {c₃ ≥ c₂}.
+
+**Lemma 14.** On D, c₁ ≥ 2c₂c₃.
+
+*Proof.* By (5.3) and (a): c₁ ≤ p₃q₂, p₃q₁ ≤ c₂, q₂c₃ ≤ p₁, p₁q₂ ≤ c₃, p₃c₂ ≤ q₁ and 2p₁q₁ ≤ c₁². Hence
+
+    2q₁²c₃·c₁ ≤ 2q₁(p₃q₁)(q₂c₃) ≤ 2q₁c₂p₁ ≤ c₂c₁²,      2p₁²c₂·c₁ ≤ 2p₁(p₁q₂)(p₃c₂) ≤ 2p₁c₃q₁ ≤ c₃c₁²,
+
+i.e. 2q₁²c₃ ≤ c₁c₂ and 2p₁²c₂ ≤ c₁c₃. Divide by c₃ resp. c₂ and add; as p₁² + q₁² = 1 − c₁² = c₂² + c₃², this gives
+2(c₂² + c₃²) ≤ c₁(c₂² + c₃²)/(c₂c₃). ∎
+
+### 5.3 Coordinates and an identity
+
+For M ∈ D write c = (sin θ cos φ, sin θ sin φ, cos θ) with θ, φ ∈ (0, π/2). By (b) the columns a = (p₁, p₂, −p₃) and
+b = (q₁, −q₂, q₃) form an orthonormal basis of the plane c^⊥ with b = a × c. With f = (sin φ, −cos φ, 0) and
+g = c × f = (cos θ cos φ, cos θ sin φ, −sin θ) there is an angle λ with a = sin λ·f + cos λ·g and
+b = cos λ·f − sin λ·g. Then p₃ = sin θ cos λ and q₃ = sin θ sin λ, so λ ∈ [0, π/2]. With δ = φ − λ and
+κ = 1 − cos θ:
+
+    p₁ = cos δ − κ cos φ cos λ,   q₁ = sin δ + κ cos φ sin λ,
+    p₂ = sin δ − κ sin φ cos λ,   q₂ = cos δ − κ sin φ sin λ.                                    (5.4)
+
+Since p₂ ≥ 0, sin δ ≥ κ sin φ cos λ ≥ 0, and since |δ| < π/2 this gives 0 ≤ δ ≤ φ.
+
+Put τ = tan(θ/2) ∈ (0, 1), σ = cos λ + sin λ ≥ 1 and A(δ) = sin δ + cos δ − 1, and note κ/sin θ = τ. Then
+
+    G_A = 1 − τ[σ(1+τ²) − 2τ]/(1−τ²) − A(δ)/c₁ − p₂/c₂ + 2(1 − cos δ)/c₂.                         (5.5)
+
+(The four terms of G_A are (1−W₁)/c₁ = −A/c₁ + τ(cos λ − sin λ), (1−W₂)/c₂ = −A/c₂ + τσ,
+(1−q₂)/c₂ = (1−cos δ)/c₂ + τ sin λ and (1−W₃)/c₃ = (1 − σ sin θ)/cos θ; then use sin δ = p₂ + κ sin φ cos λ.)
+
+### 5.4 The estimate
+
+Let t = tan(δ/2) and T = tan(φ/2), so 0 ≤ t ≤ T < 1. A short computation gives
+
+    2(1 − cos δ)/c₂ − A(δ)/c₁ = sin δ · [t(2cos φ + sin φ) − sin φ] / (sin θ sin φ cos φ).
+
+The bracket increases with t and equals sin φ·T(1−T) at t = T, so the left side is at most sin δ·T(1−T)/c₁.
+By (5.4), sin δ ≤ p₂ + κ sin φ. Hence (5.5) gives
+
+    G_A − 1 ≤ −τ[σ(1+τ²) − 2τ]/(1−τ²) + p₂·[T(1−T)/c₁ − 1/c₂] + τ tan φ·T(1−T).
+
+The middle term is ≤ 0 because T(1−T) sin φ ≤ cos φ (equivalent to 2T² ≤ 1 + T); moreover
+tan φ·T(1−T) = 2T²/(1+T) and σ ≥ 1. Therefore
+
+    G_A ≤ 1 − τ·[ (1−τ)/(1+τ) − 2T²/(1+T) ].                                                       (5.6)
+
+### 5.5 End of the proof
+
+On D_A, Lemma 14 gives 2cos θ tan φ ≤ 1, and c₂ ≤ c₃ gives sin θ sin φ ≤ cos θ. In terms of τ and T:
+
+    (i) 4T(1−τ²) ≤ (1+τ²)(1−T²),         (ii) 4τT ≤ (1−τ²)(1+T²).
+
+**Lemma 15.** If τ, T ∈ [0, 1) satisfy (i) and (ii), then h(τ,T) := (1−τ)(1+T) − 2T²(1+τ) ≥ 0.
+
+With (5.6) this gives G_A ≤ 1 on D_A, which proves Proposition 13 and Theorem 11.
+
+*Proof of Lemma 15.* h decreases in τ, is concave in T and h(τ,0) = 1 − τ > 0; so h(τ,T) ≥ 0 as soon as T ≤ T₀ and
+h(τ₁,T₀) ≥ 0 for some τ₁ ≥ τ. Let P_i and P_ii be the left minus the right side of (i) and (ii). P_i decreases in τ
+and increases in T; P_ii increases in τ, and in T as long as τ ≥ 1/2.
+- τ ≤ 1/2: P_i(1/2, 37/100) > 0, hence T < 37/100; and h(1/2, 37/100) ≥ 0.
+- τ in one of the six intervals [τ_a, τ_b] with end points 1/2, 11/20, 3/5, 13/20, 7/10, 3/4, 79/100: P_ii(τ_a,T₀) > 0,
+  hence T < T₀, and h(τ_b,T₀) ≥ 0, where T₀ = 453/1000, 359/1000, 29/100, 59/250, 19/100, 151/1000 respectively.
+- τ ≥ 79/100: (ii) and T ≤ 1 give 4τT ≤ 2(1−τ²), so 2T²(1+τ) ≤ (1−τ)·(1−τ)(1+τ)³/(2τ²) ≤ 1 − τ ≤ (1−τ)(1+T),
+  because m(τ) = 2τ² − (1−τ)(1+τ)³ has m'(τ) = 4τ + (1+τ)²(4τ−2) > 0 on [1/2, 1] and m(79/100) > 0. ∎
+
+**What the computer checks** (`f1proof.py`, about one second, run by `verify.sh`): the identities (5.3)–(5.5) and the
+two small identities of 5.4, exactly, as identities between rational functions of tan(θ/2), tan(φ/2), tan(λ/2)
+(sympy); and the finitely many numerical inequalities of the proof of Lemma 15, in exact rational arithmetic. As a
+separate sanity check, not part of the proof, it also evaluates every inequality of 5.1–5.4 in floating point on random
+frames.
+
+*Remarks.* The margin in (5.6) tends to 0 as τ → 0 and as τ → 1. These limits are the two parallel positions of the
+frame in D_A (c → e₃ and c → e₁), and numerically (6.1) they are where Σ h_v comes close to 1. Lemma 14 is what makes the limit τ → 0
+work: there it forces tan φ ≤ 1/2. Only the four vertices of S and the three slabs of K enter the proof.
+
+## 6. Numerical evidence (not proved)
 
 All numbers in this section come from floating-point computations and from searches that can miss solutions.
 
-### 5.1 The statement F1
+### 6.1 Sharpness of F1
 
-> **F1.** If a cube of side s < 1 contains a face of Q, then the four segments in which it meets the four edges
-> perpendicular to that face have total length < 1.
+The sum in Theorem 11 comes close to 1 only when the cube is almost parallel to Q, with one long segment and three
+short ones (`f1num.py` with its default 400000 samples: largest sums found 0.98 for s = 1, 0.84 for s = 0.999,
+0.55 for s = 0.99). Local maximisation (`f1opt.py`, `logs/f1opt.log`) gives 0.562, 0.853, 0.952, 0.985 for
+s = 0.99, 0.999, 0.9999, 0.99999, each time with three of the four heights equal to 0, so the largest sum seems to be
+about 1 − 4.8√(1−s). `f1check.py` evaluates the bound G(1) of 5.1 on random frames (it also allows 1/c₁ inside the
+minimum, which changes nothing).
 
-Numerically the supremum is 1 and is approached only when the cube becomes parallel to Q, with one long segment and
-three short ones (`f1num.py` with its default 400000 samples: largest sums found 0.98 for s = 1, 0.84 for s = 0.999,
-0.55 for s = 0.99). In the
-notation of `f1check.py` the sum is bounded by Σ_k (s − W_k)/c_k + min((s − q₂)/c₂, (s − p₃)/c₃), and this
-expression stayed below 1 on all sampled frames. We have no proof: near the parallel position the margin is only of
-first order, so a proof needs an analytic estimate there.
-
-**Conditional statement.** *If F1 holds, pattern FF is impossible.* Indeed, let K₁ contain the face z = 0 and K₂ the
-face z = 1. By F1 they cover less than 1 + 1 of the total length 4 of the vertical edges, so K₃ would have to cover
-more than 2, contradicting Corollary 7.
-
-### 5.2 Which patterns allow a covering of the skeleton
+### 6.2 Which patterns allow a covering of the skeleton
 
 Pattern-constrained minimisation of the exact uncovered skeleton length (`pat_skel.py`, `deep.py`; raw output in
 `logs/`). The vertex condition of a pattern is enforced by a penalty, so the best point of a run may violate it
@@ -205,7 +336,7 @@ slightly. Smallest uncovered length found:
 
 | pattern | s = 0.9995 | remark |
 |---|---|---|
-| 0 FF– | 0.063 | impossible if F1 holds (5.1) |
+| 0 FF– | 0.063 | impossible (Corollary 12) |
 | 1 FLV | 0.063 | |
 | 2 FEE | **0** | exact certificate, Proposition 5(a) |
 | 3 FDD | 0.71 | |
@@ -216,7 +347,7 @@ slightly. Smallest uncovered length found:
 The value 0.063 = 2√(2(1−s)) belongs to a family that recurs in all searches: two flat cubes almost parallel to Q and
 a third cube containing a face (`configs/near_degenerate_s0.9995.json`). Its gap tends to 0 with 1−s but is not 0.
 
-### 5.3 The holes
+### 6.3 The holes
 
 Both skeleton covers leave one macroscopic hole in a face (uncovered area computed by polygon clipping, `exact.py`):
 
@@ -231,7 +362,7 @@ almost parallel cube covers only one of the two ends — the situation that Lemm
 The hole does not close as s approaches 1: for the stored FEE configurations it is 8.6 % at s = 0.9995 and 8.2 % at
 s = 0.9998 (`configs/fee_skeleton_cover_s0.9998.json`).
 
-### 5.4 Search for a full covering
+### 6.4 Search for a full covering
 
 `camp.py` minimises (uncovered boundary area) + (uncovered skeleton length) from structured random starts:
 84 runs at s = 0.9995 and 84 at s = 0.9999. No covering was found. The best values, 0.086 (area 0.012 + skeleton
@@ -240,28 +371,46 @@ almost equal to Q).
 As a check of the tools, the same objective with four cubes of side 0.95 reaches 0, and an interior grid confirms the
 covering (`configs/four_cubes_cover_s0.95.json`).
 
-### 5.5 Other observations
+### 6.5 Other observations
 
 - All skeleton covers found are built from cubes of "two-dimensional type": a square containing a unit chord
   (for which the two reaches h, h' at the ends of the chord satisfy h + h' + hh' ≤ 1), times an interval, with the
   three intervals along three different coordinate axes.
 - Linear certificates on the edges (weights w_e ≥ 0 with Σ_i max_K Σ_e w_e·|K ∩ e| < Σ_e w_e) are too weak: they only
   see the convex hull of what a single cube can do.
+- **The x-edges alone do not exclude FDD.** In an FDD configuration that admits no FLV assignment, K₂ contains
+  exactly the vertices 100, 111 and K₃ exactly 101, 110 (Lemma 1). By Theorem 11, K₁ covers less than 1 of the four
+  x-edges, so an argument with the x-edges alone would need each of K₂, K₃ to cover at most 3/2 of them. That fails:
+  `diagcov.py` finds cubes containing 100 and 111, with no other vertex in their interior, that cover 1.688 of the
+  x-edges for s = 0.9999 and 1.896 for s = 0.999999 (`logs/diagcov_*.log`). A third vertex of the face x = 1 (101
+  or 110) lies on their boundary, so they are limits of cubes containing a path of three vertices; they cover most of
+  two x-edges, and their cover seems to tend to 2 as s → 1. (A first Nelder–Mead search of ours reported 1.39; that
+  was a failure of the search.) The same cubes also cover about 3 of the 4 edges of the face x = 1, so a linear
+  certificate with weights on the x-edges and on the edges of the face x = 1 fails as well. In them an x-edge lies in
+  a face plane of the cube, so the value is not robust: rounding the printed centre and rotation vector to 8 digits
+  makes that edge drop out.
 
-## 6. What is missing
+## 7. What is missing
 
-1. A proof of F1, and of similar one-cube statements (for a cube containing a path of 3 vertices the three
-   perpendicular segments seem to have total length < 2).
+1. Other one-cube statements of the kind of Theorem 11, strong enough to exclude FLV, LLD or LLE(b). The tools of
+   section 5 (sign normal form, the relations (5.3), Lemma 14, the coordinates θ, φ, λ) should apply to such
+   statements. (An earlier version listed "for a cube containing a path of 3 vertices the three perpendicular
+   segments have total length < 2" as open. It follows at once from Lemma 6: the two end vertices of the path form a
+   diagonal pair, so their two segments have total length ≤ s, and the third segment has length ≤ 1. It is too weak to
+   exclude FLV.) For FDD, statements about one direction of edges are not enough (6.5); edges of at least two
+   directions have to be combined.
 2. A classification of the limit configurations (three closed unit cubes covering Q) that satisfy Lemma 9 in all
    three directions. We expect that at least two of the three cubes must be translates of Q, but have not proved it.
 3. For the limits in which two or three cubes are translates of Q, a second-order analysis at the scale √(1−s):
    a cube tilted by an angle τ against Q can contain unit chords only over a strip of width about τ/2 − (1−s)/τ,
-   while it loses slivers of width about τ elsewhere. F1 and the conditional statement in 5.1 belong here.
+   while it loses slivers of width about τ elsewhere. Theorem 11 is an estimate of this kind: its margin (5.6) is of
+   first order in the tilt.
 
-None of 1–3 is done. The truth of the conjecture for d = 3 is therefore still open as far as this repository is
-concerned; the evidence collected here points towards it being true.
+Of these, only the part of item 1 that concerns F1 is done (section 5); pattern FF is excluded (Corollary 12). The
+truth of the conjecture for d = 3 is therefore still open as far as this repository is concerned; the evidence
+collected here points towards it being true.
 
-## 7. Reproducing
+## 8. Reproducing
 
     pip install -r requirements.txt
     sh verify.sh                      # about a minute; compare with verify.log
@@ -271,6 +420,8 @@ Longer searches (minutes to an hour, results depend on the seed):
     python3 pat_skel.py 2 0.9995 40 1         # pattern, side, runs, seed
     python3 deep.py 4 0.9999 90 22
     python3 camp.py 0.9995 11 3300 1.0 a      # side, seed, seconds, weight of the skeleton term, tag
+    python3 f1opt.py 400 0                    # starts per side, seed (section 6.1)
+    python3 diagcov.py 0.9999 60 1            # side, runs, seed (section 6.5)
     python3 show.py configs/fee_skeleton_cover_s0.9995.json
     python3 draw.py configs/fee_skeleton_cover_s0.9995.json out.png
 

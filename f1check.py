@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""f1check.py -- numerical test of a reduced form of F1 (side s = 1).
+"""f1check.py -- numerical test of a reduced form of F1 (side s = 1).  F1 is proved in note-en.md section 5 (checks: f1proof.py);
+   this script is kept as a floating-point illustration of the bound G of section 5.1.
    Write the rows of the frame as (a_k, b_k, c_k), flip axes so that c_k >= 0, and reflect/reorder so that the signs of (a_k, b_k) are (+,+), (+,-), (-,+).
    With p_k=|a_k|, q_k=|b_k|, W_k=p_k+q_k <= 1 the four heights satisfy
        h_(1,1) <= (1-W_1)/c_1,  h_(1,0) <= (1-W_2)/c_2,  h_(0,1) <= (1-W_3)/c_3,  h_(0,0) <= min( 1/c_1, (1-q_2)/c_2, (1-p_3)/c_3 ),

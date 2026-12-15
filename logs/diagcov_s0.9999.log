@@ -1,0 +1,8 @@
+run 0: x-edge cover 1.68817, per x-edge (yz = 00,01,10,11) [0.8429 0.     0.8453 0.    ]; vertex margins (000..111, <=0 inside) [ 0.15492  0.15248  0.15256  0.16643  0.       0.01414 -0.      -0.     ]
+run 2: x-edge cover 1.68817, per x-edge (yz = 00,01,10,11) [0.8429 0.8453 0.     0.    ]; vertex margins (000..111, <=0 inside) [ 0.15492  0.15256  0.15248  0.16643 -0.       0.       0.01414 -0.     ]
+run 3: x-edge cover 1.68817, per x-edge (yz = 00,01,10,11) [0.8429 0.8453 0.     0.    ]; vertex margins (000..111, <=0 inside) [ 0.15492  0.15256  0.15248  0.16643 -0.       0.       0.01414 -0.     ]
+run 4: x-edge cover 1.68817, per x-edge (yz = 00,01,10,11) [0.     0.     0.8453 0.8429]; vertex margins (000..111, <=0 inside) [ 0.16643  0.15248  0.15256  0.15492 -0.       0.01414  0.      -0.     ]
+run 11: x-edge cover 1.68817, per x-edge (yz = 00,01,10,11) [0.     0.8453 0.     0.8429]; vertex margins (000..111, <=0 inside) [ 0.16643  0.15256  0.15248  0.15492 -0.       0.       0.01414 -0.     ]
+run 46: x-edge cover 1.68817, per x-edge (yz = 00,01,10,11) [0.     0.8453 0.     0.8429]; vertex margins (000..111, <=0 inside) [ 0.16643  0.15256  0.15248  0.15492 -0.      -0.       0.01414  0.     ]
+s=0.9999: largest x-edge cover found 1.688172 ; the same cube covers 2.9859 of the four edges of the face x = 1
+cube (full precision; an edge may lie in a face plane of the cube, so rounding can change the cover): centre [0.5902266722386957, 0.49390787895407806, 0.5692542986877989] rotvec [-0.14239334369538126, 0.1202316334039254, -1.5679589284671482]

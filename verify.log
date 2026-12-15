@@ -16,13 +16,35 @@ ALL 12 EDGES COVERED (exact rational arithmetic): True ; smallest overlap betwee
 == 3. Diagonal Lemma: every step of the proof on random frames
 frames tested: 25687 ; min of c_l^2-(1-nu^2) = 1.11e-05 (>= 0) ; min of bound-(t+ + t-) = 9.06e-05 (>= 0) ; max of (t+ + t-) - s = -1.69e-02 (<= 0)
 
-== 4. F1 (not proved): numerics
+== 4. F1 (Theorem 11): exact checks used in the proof
+(a) symbolic identities
+    M M^T = I                          True
+    det M = -1                         True
+    cofactor relations (5.3)           True
+    formulas (5.4)                     True
+    identity (5.5) for G_A             True
+    bracket identity in 5.4            True
+    value of the bracket at t = T      True
+    kappa/sin(theta) = tau             True
+(b) one-variable lemma, exact rational arithmetic
+    tau <= 1/2: Pi(1/2,37/100) > 0, h(1/2,0) > 0, h(1/2,37/100) >= 0       True
+    tau in [1/2,11/20]: Pii(1/2,453/1000) > 0 and h(11/20,453/1000) >= 0   True
+    tau in [11/20,3/5]: Pii(11/20,359/1000) > 0 and h(3/5,359/1000) >= 0   True
+    tau in [3/5,13/20]: Pii(3/5,29/100) > 0 and h(13/20,29/100) >= 0       True
+    tau in [13/20,7/10]: Pii(13/20,59/250) > 0 and h(7/10,59/250) >= 0     True
+    tau in [7/10,3/4]: Pii(7/10,19/100) > 0 and h(3/4,19/100) >= 0         True
+    tau in [3/4,79/100]: Pii(3/4,151/1000) > 0 and h(79/100,151/1000) >= 0 True
+    tau >= 79/100: 2 tau^2 - (1-tau)(1+tau)^3 > 0 at 79/100                True
+(c) floating-point spot check (not part of the proof): {'frames': 6029, 'min_c1_minus_2c2c3': 0.0009142958410484955, 'max_GA_minus_bound56': -0.001981545843128374, 'max_GA_on_half': 0.9938394544596122, 'max_GB_on_other_half': 0.9924841305612686, 'max_heights_minus_minGAGB': -7.745661056990372e-09}
+ALL EXACT CHECKS PASSED: True
+
+== 5. F1: numerics (how close the sum comes to 1)
 s=1.000: 597 frames in which the square fits; largest sum of the four heights = 0.96513  (heights [0.0084 0.0055 0.0019 0.9494])
 s=0.999: 376 frames in which the square fits; largest sum of the four heights = 0.81682  (heights [0.0076 0.0349 0.0116 0.7627])
 s=0.990: 123 frames in which the square fits; largest sum of the four heights = 0.54061  (heights [0.0224 0.0266 0.456  0.0356])
 frames tested: 1081 ; largest value of the reduced bound = 0.97654 ; largest sum of the four heights = 0.97654  (both should stay below 1)
 
-== 5. stored configurations (floating point)
+== 6. stored configurations (floating point)
 configs/fee_skeleton_cover_s0.9995.json
    side 0.9995, 3 cubes, vertices per cube [2, 4, 2]
    uncovered skeleton length 0.000000 ; uncovered boundary area 0.085964 ; per face (x0,x1,y0,y1,z0,z1) [0.    0.    0.    0.    0.    0.086]
