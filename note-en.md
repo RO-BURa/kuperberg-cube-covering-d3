@@ -2,8 +2,8 @@
 
 Partial results on W. Kuperberg's covering conjecture in dimension 3.
 Written 2026-12-16, extended the same day by section 5. **This is not a proof of the conjecture.** Sections 1–5 contain
-statements with complete proofs (Proposition 5 rests on exact rational computations, Theorem 11 on exact symbolic and
-rational checks; anyone can rerun both). Section 6 is numerical evidence only and is labelled as such. Nothing here has
+statements with complete proofs (Proposition 5 rests on exact rational computations, Theorems 11 and 16 on exact
+symbolic and rational checks; anyone can rerun them). Section 6 is numerical evidence only and is labelled as such. Nothing here has
 been reviewed by a mathematician. The computations and the text were produced with an AI Assistant.
 
 ## 0. The problem
@@ -315,6 +315,58 @@ frames.
 frame in D_A (c → e₃ and c → e₁), and numerically (6.1) they are where Σ h_v comes close to 1. Lemma 14 is what makes the limit τ → 0
 work: there it forces tan φ ≤ 1/2. Only the four vertices of S and the three slabs of K enter the proof.
 
+### 5.6 The opposite face
+
+**Theorem 16 (F2).** Let K be a cube of side s < 1 that contains the face S = [0,1]² × {0} of Q. Then every point
+(x, y, z) of K satisfies |z| < s. In particular K does not meet the opposite face z = 1 of Q.
+
+*Proof.* Use the sign normal form (5.2) (the reflections x ↦ 1 − x, y ↦ 1 − y do not change z) with the vertex 00 of
+S at the origin. Then K = {x : t_k ≤ u_k·x ≤ t_k + s, k = 1, 2, 3}, and since S ⊂ K, t_k ≤ min_{v ∈ S} u_k·v, which is
+0, −q₂, −p₃ for k = 1, 2, 3. As e₃ = Σ_k c_k u_k and c_k > 0, every point of K satisfies
+
+    z = Σ_k c_k u_k·x ≤ Σ_k c_k (t_k + s) ≤ s(c₁+c₂+c₃) − c₂q₂ − c₃p₃ = s − E − (1−s)(c₁+c₂+c₃−1),
+
+where E := 1 + c₂q₂ + c₃p₃ − c₁ − c₂ − c₃. Since all c_k > 0 and Σ c_k² = 1, c₁ + c₂ + c₃ > 1, so z < s − E, and
+Lemma 17 gives z < s. The mirror image of K in the plane z = 0 also contains S; applied to it, the same bound gives
+z > −s. ∎
+
+**Lemma 17.** E ≥ 0 on D.
+
+*Proof.* E is invariant under the symmetry 5.2(c) (it exchanges c₂q₂ and c₃p₃), so we may assume c₃ ≥ c₂; then (i)
+and (ii) of 5.5 hold. In the coordinates of 5.3 put L = tan(λ/2); as 0 ≤ λ ≤ φ, 0 ≤ L ≤ T < 1. Then
+
+    E = 2τN / ((1+L²)(1+T²)²(1+τ²)²),     N = A L² + B L + C,
+
+with B = 8T²(1 − τ²) ≥ 0, C = (τ³+τ+2)T⁴ − 4(τ²+1)T³ + 2(τ³−τ²+τ+1)T² + τ(1−τ)², and A a polynomial in τ, T
+(written out in `f2proof.py`); moreover N = τQ at L = T, where
+
+    Q = (τ+1)²T⁶ + T²·b + (1−τ)²,      b = (3τ²+2τ+3)T² − 16τT + (3τ²−2τ+3).
+
+Since B ≥ 0, N is non-decreasing in L ≥ 0 if A ≥ 0 and concave in L if A < 0; either way its minimum on [0, T] is
+min(C, τQ). So it suffices to show C ≥ 0 and b ≥ 0 when (i) and (ii) hold.
+(a) (i) and (ii) imply T < 1/2: for τ ≤ 1/2 since P_i(1/2, 1/2) > 0, for τ ≥ 1/2 since P_ii(1/2, 1/2) > 0, with the
+    monotonicity of P_i and P_ii used for Lemma 15.
+(b) C ≥ 0 for T ≤ 1/2: C = (τ³+τ+2)T⁴ + 2T²[(τ³−τ²+τ+1) − 2(τ²+1)T] + τ(1−τ)², and for T ≤ 1/2 the bracket is at
+    least (τ³−τ²+τ+1) − (τ²+1) = τ(1−τ)² ≥ 0.
+(c) b > 0: as a quadratic in τ, b = 3(1+T²)τ² − (2(1−T²)+16T)τ + 3(1+T²) has a negative discriminant as long as
+    2T² − 4T + 1 > 0, in particular for T ≤ 29/100. For 29/100 ≤ T < 1/2 the computer splits T into 42 intervals of
+    length 1/200. On each it uses (i) for a lower bound and (ii) for an upper bound on τ. On 23 intervals no τ is
+    left; on the others it checks b > 0 on boxes of width 1/200 in τ (smallest lower bound 0.165). ∎
+
+**Corollary 18.** If three cubes of side s < 1 cover Q and K₁ contains the face x = 0, then K₂ ∪ K₃ covers the slab
+{(x, y, z) ∈ Q : x ≥ s}, in particular the face x = 1 and its four edges. Together with Theorem 11: K₁ meets each of
+the four x-edges in a segment [0, h] with h < s, and the four lengths add up to less than 1.
+
+*What the computer checks* (`f2proof.py`, about one second, run by `verify.sh`): the identities of Lemma 17 exactly
+(sympy), and the inequalities in (a) and (c) in exact rational arithmetic. In floating point it also checks E ≥ 0 and
+the bound of Theorem 16 on random frames and cubes; this is a sanity check only.
+
+*Remarks.* For the highest placement (t_k = 0, −q₂, −p₃) the computation in the proof is exact: the highest point of
+K is at height s − E − (1−s)(c₁+c₂+c₃−1). Both E and c₁+c₂+c₃−1 tend to 0 at the parallel positions, so the constant s
+cannot be lowered by a fixed amount. Theorem 16 does not by itself exclude FLV, FEE or
+FDD: in the stored FEE skeleton covers the face opposite to the face-cube is indeed covered by the other two cubes,
+and the hole lies in a face adjacent to it (6.3).
+
 ## 6. Numerical evidence (not proved)
 
 All numbers in this section come from floating-point computations and from searches that can miss solutions.
@@ -346,6 +398,29 @@ slightly. Smallest uncovered length found:
 
 The value 0.063 = 2√(2(1−s)) belongs to a family that recurs in all searches: two flat cubes almost parallel to Q and
 a third cube containing a face (`configs/near_degenerate_s0.9995.json`). Its gap tends to 0 with 1−s but is not 0.
+
+**Caution: the table does not give the gap of each pattern.** With the weight 20 of `pat_skel.py`, the best points
+may leave prescribed vertices slightly outside their cubes, and the searches then drift to other patterns. The
+near-degenerate family above, for instance, has vertex sets of sizes 4, 2, 2 (pattern FEE), yet it is what the FF
+search returns. For FF the table value is provably not the gap of the pattern. By Theorem 11 and Corollary 7, any FF
+configuration leaves at least 2(1 − m) of the four perpendicular edges uncovered, where m is the largest sum in
+Theorem 11; numerically m ≈ 0.893 at s = 0.9995 (6.1), so the gap is at least about 0.21.
+`pat_strict.py` repeats the searches with weight 10⁴; all best points then satisfy their pattern exactly
+(`logs/pat_strict_s0.9995.log`, 30 runs per pattern, s = 0.9995):
+
+| pattern | weight 20 (table above) | weight 10⁴ |
+|---|---|---|
+| 0 FF– | 0.063 | 0.214 |
+| 1 FLV | 0.063 | 0.225; **0.104** from a targeted start (`configs/flv_strict_s0.9995.json`) |
+| 2 FEE | 0 | 0.022 (0 exists, Proposition 5(a)) |
+| 3 FDD | 0.71 | 1.036 |
+| 5 LLD | 0.036 | 0.030 |
+| 6 LLE(b) | 0.063 | 0.292 |
+
+The FF value 0.214 agrees with the lower bound above, so for FF the argument of Corollary 12 is sharp on the edges.
+For FLV the 30-run search missed the configuration with 0.104 (a moderate face-cube, the path-cube lying along the
+face y = 0, and an almost parallel cube containing 110 and 111), so none of these values should be read as a lower
+bound. The best values found stay above 0.1 for patterns 0, 1, 3 and 6, while for LLD and FEE they come close to 0.
 
 ### 6.3 The holes
 
@@ -406,7 +481,7 @@ covering (`configs/four_cubes_cover_s0.95.json`).
    while it loses slivers of width about τ elsewhere. Theorem 11 is an estimate of this kind: its margin (5.6) is of
    first order in the tilt.
 
-Of these, only the part of item 1 that concerns F1 is done (section 5); pattern FF is excluded (Corollary 12). The
+Of these, only part of item 1 is done: F1 (Theorem 11, which excludes FF) and the opposite-face bound (Theorem 16). The
 truth of the conjecture for d = 3 is therefore still open as far as this repository is concerned; the evidence
 collected here points towards it being true.
 
@@ -422,6 +497,7 @@ Longer searches (minutes to an hour, results depend on the seed):
     python3 camp.py 0.9995 11 3300 1.0 a      # side, seed, seconds, weight of the skeleton term, tag
     python3 f1opt.py 400 0                    # starts per side, seed (section 6.1)
     python3 diagcov.py 0.9999 60 1            # side, runs, seed (section 6.5)
+    python3 pat_strict.py 1 0.9995 30 11      # pattern, side, runs, seed (section 6.2)
     python3 show.py configs/fee_skeleton_cover_s0.9995.json
     python3 draw.py configs/fee_skeleton_cover_s0.9995.json out.png
 

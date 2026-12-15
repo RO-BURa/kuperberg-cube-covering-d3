@@ -14,9 +14,12 @@ echo
 echo "== 4. F1 (Theorem 11): exact checks used in the proof"
 python3 f1proof.py
 echo
-echo "== 5. F1: numerics (how close the sum comes to 1)"
+echo "== 5. Theorem 16 (a cube containing a face stays within distance s of it): exact checks"
+python3 f2proof.py
+echo
+echo "== 6. F1: numerics (how close the sum comes to 1)"
 python3 f1num.py 60000
 python3 f1check.py 120000
 echo
-echo "== 6. stored configurations (floating point)"
+echo "== 7. stored configurations (floating point)"
 python3 report.py configs/fee_skeleton_cover_s0.9995.json configs/fee_skeleton_cover_s0.9998.json configs/fee_area_polished_s0.9995.json configs/lle_skeleton_cover_s0.9999.json configs/near_degenerate_s0.9995.json configs/campaign_best_s0.9995.json configs/campaign_best_s0.9999.json configs/four_cubes_cover_s0.95.json

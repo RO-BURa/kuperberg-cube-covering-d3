@@ -38,13 +38,28 @@ frames tested: 25687 ; min of c_l^2-(1-nu^2) = 1.11e-05 (>= 0) ; min of bound-(t
 (c) floating-point spot check (not part of the proof): {'frames': 6029, 'min_c1_minus_2c2c3': 0.0009142958410484955, 'max_GA_minus_bound56': -0.001981545843128374, 'max_GA_on_half': 0.9938394544596122, 'max_GB_on_other_half': 0.9924841305612686, 'max_heights_minus_minGAGB': -7.745661056990372e-09}
 ALL EXACT CHECKS PASSED: True
 
-== 5. F1: numerics (how close the sum comes to 1)
+== 5. Theorem 16 (a cube containing a face stays within distance s of it): exact checks
+(a) symbolic identities
+    E = 2 tau N / denominator                                                                  True
+    N(L = T) = tau Q                                                                           True
+    C = (tau^3+tau+2)T^4 + 2T^2[(tau^3-tau^2+tau+1) - 2(tau^2+1)T] + tau(1-tau)^2              True
+    (tau^3-tau^2+tau+1) - (1+tau^2) = tau(1-tau)^2                                             True
+    b as a quadratic in tau: 3(1+T^2)tau^2 - (2(1-T^2)+16T)tau + 3(1+T^2)                      True
+    discriminant of b in tau = -4(2T^2-4T+1)(4T^2+16T+8)                                       True
+(b) exact rational checks
+    (a) T < 1/2:  Pi(1/2,1/2) > 0 and Pii(1/2,1/2) > 0                                                             True
+    (c) 2T^2 - 4T + 1 > 0 at T = 29/100 (hence for all T <= 29/100)                                                True
+    (c) T in [29/100,1/2]: 23 of 42 T-intervals contain no admissible point; b > 0 on the other 479 boxes (smallest lower bound 0.165) True
+(c) floating-point spot checks (not part of the proof): {'frames': 6143, 'min_E': 5.174472345492731e-06, 'cubes': 6227, 'max_of_highest_point_minus_s': -0.011936883046359759}
+ALL EXACT CHECKS PASSED: True
+
+== 6. F1: numerics (how close the sum comes to 1)
 s=1.000: 597 frames in which the square fits; largest sum of the four heights = 0.96513  (heights [0.0084 0.0055 0.0019 0.9494])
 s=0.999: 376 frames in which the square fits; largest sum of the four heights = 0.81682  (heights [0.0076 0.0349 0.0116 0.7627])
 s=0.990: 123 frames in which the square fits; largest sum of the four heights = 0.54061  (heights [0.0224 0.0266 0.456  0.0356])
 frames tested: 1081 ; largest value of the reduced bound = 0.97654 ; largest sum of the four heights = 0.97654  (both should stay below 1)
 
-== 6. stored configurations (floating point)
+== 7. stored configurations (floating point)
 configs/fee_skeleton_cover_s0.9995.json
    side 0.9995, 3 cubes, vertices per cube [2, 4, 2]
    uncovered skeleton length 0.000000 ; uncovered boundary area 0.085964 ; per face (x0,x1,y0,y1,z0,z1) [0.    0.    0.    0.    0.    0.086]
