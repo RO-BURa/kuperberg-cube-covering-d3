@@ -1,0 +1,20 @@
+pat 4 LLE s=0.99950: stage 1 best values [0.02601, 0.0654, 0.11992, 0.128, 0.12898, 0.13239, 0.15426, 0.16021] [124s]
+   polished (PPA): U=0.007636 pen=0.0e+00 [143s]
+   polished (PPG): U=0.017853 pen=5.0e-04 [163s]
+   polished (PPG): U=0.032889 pen=0.0e+00 [184s]
+   polished (GPP): U=0.054952 pen=5.0e-04 [205s]
+   polished (PPA): U=0.049800 pen=5.0e-04 [224s]
+   polished (PGP): U=0.042196 pen=5.0e-04 [245s]
+RESULT pat 4 LLE s=0.99950 best U=0.007636 = 0.341*sqrt(eta); pen 0.0e+00; per-edge 0.0005 0.0069 0.0002 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+pat 2 FEE s=0.99950: stage 1 best values [0.02727, 0.02873, 0.03847, 0.05362, 0.06605, 0.0712, 0.10988, 0.11276] [130s]
+   polished (PPA): U=0.000000 pen=0.0e+00 [131s]
+SKELETON COVERED
+RESULT pat 2 FEE s=0.99950 best U=0.000000 = 0.000*sqrt(eta); pen 0.0e+00; per-edge 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+pat 1 FLV s=0.99950: stage 1 best values [0.22977, 0.25324, 0.261, 0.28398, 0.31865, 0.32031, 0.33793, 0.34111] [133s]
+   polished (PPA): U=0.063262 pen=1.5e-03 [152s]
+   polished (PPA): U=0.063498 pen=1.5e-03 [171s]
+   polished (GPA): U=0.063271 pen=1.5e-03 [194s]
+   polished (GPA): U=0.063285 pen=1.5e-03 [233s]
+   polished (PPA): U=0.063278 pen=1.5e-03 [264s]
+   polished (PPA): U=0.063296 pen=1.5e-03 [283s]
+RESULT pat 1 FLV s=0.99950 best U=0.063262 = 2.829*sqrt(eta); pen 1.5e-03; per-edge 0.0323 0.0000 0.0309 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000

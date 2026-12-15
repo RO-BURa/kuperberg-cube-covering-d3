@@ -1,0 +1,8 @@
+pat 0 FF- s=0.99950: stage 1 best values [0.25518, 0.28279, 0.34974, 0.35463, 0.36514, 0.37023, 0.38098, 0.3816] [117s]
+   polished (AGP): U=0.096206 pen=2.0e-03 [133s]
+   polished (PGP): U=0.063323 pen=2.0e-03 [150s]
+   polished (PPA): U=0.063285 pen=2.0e-03 [166s]
+   polished (PPA): U=0.063682 pen=2.0e-03 [182s]
+   polished (GAG): U=0.294394 pen=2.0e-03 [199s]
+   polished (GPP): U=0.063302 pen=2.0e-03 [215s]
+RESULT pat 0 FF- s=0.99950 best U=0.063285 = 2.830*sqrt(eta); pen 2.0e-03; per-edge 0.0310 0.0000 0.0323 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000

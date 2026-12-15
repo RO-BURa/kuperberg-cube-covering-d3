@@ -1,0 +1,19 @@
+#!/bin/sh
+# verify.sh -- quick re-check of everything the README states with a number (about one minute).  Output is also kept in verify.log.
+set -e
+echo "== 1. vertex lemma and the seven patterns"
+python3 patterns.py
+echo
+echo "== 2. exact rational verification of the two skeleton covers"
+python3 rat_skel.py configs/fee_skeleton_cover_1999_2000_rational.json | tail -1
+python3 rat_skel.py configs/lle_skeleton_cover_9999_10000_rational.json | tail -1
+echo
+echo "== 3. Diagonal Lemma: every step of the proof on random frames"
+python3 dlcheck.py
+echo
+echo "== 4. F1 (not proved): numerics"
+python3 f1num.py 60000
+python3 f1check.py 120000
+echo
+echo "== 5. stored configurations (floating point)"
+python3 report.py configs/fee_skeleton_cover_s0.9995.json configs/fee_skeleton_cover_s0.9998.json configs/fee_area_polished_s0.9995.json configs/lle_skeleton_cover_s0.9999.json configs/near_degenerate_s0.9995.json configs/campaign_best_s0.9995.json configs/campaign_best_s0.9999.json configs/four_cubes_cover_s0.95.json

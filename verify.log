@@ -1,0 +1,50 @@
+== 1. vertex lemma and the seven patterns
+vertex sets allowed by the vertex lemma but not inside a face: 0
+patterns up to symmetry: 7
+0 FF- [[(0, 0, 0), (0, 0, 1), (0, 1, 0), (0, 1, 1)], [(1, 0, 0), (1, 0, 1), (1, 1, 0), (1, 1, 1)], []]
+1 FLV [[(0, 0, 0), (0, 0, 1), (0, 1, 0), (0, 1, 1)], [(1, 0, 0), (1, 0, 1), (1, 1, 0)], [(1, 1, 1)]]
+2 FEE [[(0, 0, 0), (0, 0, 1), (0, 1, 0), (0, 1, 1)], [(1, 0, 0), (1, 0, 1)], [(1, 1, 0), (1, 1, 1)]]
+3 FDD [[(0, 0, 0), (0, 0, 1), (0, 1, 0), (0, 1, 1)], [(1, 0, 0), (1, 1, 1)], [(1, 0, 1), (1, 1, 0)]]
+4 LLE [[(0, 0, 0), (0, 0, 1), (0, 1, 0)], [(0, 1, 1), (1, 0, 1), (1, 1, 1)], [(1, 0, 0), (1, 1, 0)]]
+5 LLD [[(0, 0, 0), (0, 0, 1), (0, 1, 0)], [(1, 0, 0), (1, 1, 0), (1, 1, 1)], [(0, 1, 1), (1, 0, 1)]]
+6 LLE [[(0, 0, 0), (0, 0, 1), (0, 1, 0)], [(1, 0, 0), (1, 0, 1), (1, 1, 0)], [(0, 1, 1), (1, 1, 1)]]
+
+== 2. exact rational verification of the two skeleton covers
+ALL 12 EDGES COVERED (exact rational arithmetic): True ; smallest overlap between consecutive intervals: 0.0003251936469069885
+ALL 12 EDGES COVERED (exact rational arithmetic): True ; smallest overlap between consecutive intervals: 0.0003688579386354671
+
+== 3. Diagonal Lemma: every step of the proof on random frames
+frames tested: 25687 ; min of c_l^2-(1-nu^2) = 1.11e-05 (>= 0) ; min of bound-(t+ + t-) = 9.06e-05 (>= 0) ; max of (t+ + t-) - s = -1.69e-02 (<= 0)
+
+== 4. F1 (not proved): numerics
+s=1.000: 597 frames in which the square fits; largest sum of the four heights = 0.96513  (heights [0.0084 0.0055 0.0019 0.9494])
+s=0.999: 376 frames in which the square fits; largest sum of the four heights = 0.81682  (heights [0.0076 0.0349 0.0116 0.7627])
+s=0.990: 123 frames in which the square fits; largest sum of the four heights = 0.54061  (heights [0.0224 0.0266 0.456  0.0356])
+frames tested: 1081 ; largest value of the reduced bound = 0.97654 ; largest sum of the four heights = 0.97654  (both should stay below 1)
+
+== 5. stored configurations (floating point)
+configs/fee_skeleton_cover_s0.9995.json
+   side 0.9995, 3 cubes, vertices per cube [2, 4, 2]
+   uncovered skeleton length 0.000000 ; uncovered boundary area 0.085964 ; per face (x0,x1,y0,y1,z0,z1) [0.    0.    0.    0.    0.    0.086]
+configs/fee_skeleton_cover_s0.9998.json
+   side 0.9998, 3 cubes, vertices per cube [2, 4, 2]
+   uncovered skeleton length 0.000000 ; uncovered boundary area 0.081985 ; per face (x0,x1,y0,y1,z0,z1) [0.    0.    0.    0.    0.    0.082]
+configs/fee_area_polished_s0.9995.json
+   side 0.9995, 3 cubes, vertices per cube [2, 4, 2]
+   uncovered skeleton length 0.000007 ; uncovered boundary area 0.063519 ; per face (x0,x1,y0,y1,z0,z1) [0.     0.     0.     0.     0.     0.0635]
+configs/lle_skeleton_cover_s0.9999.json
+   side 0.9999, 3 cubes, vertices per cube [3, 3, 2]
+   uncovered skeleton length 0.000000 ; uncovered boundary area 0.087343 ; per face (x0,x1,y0,y1,z0,z1) [0.     0.     0.0031 0.0842 0.     0.    ]
+configs/near_degenerate_s0.9995.json
+   side 0.9995, 3 cubes, vertices per cube [2, 2, 4]
+   uncovered skeleton length 0.063245 ; uncovered boundary area 0.051292 ; per face (x0,x1,y0,y1,z0,z1) [0.     0.     0.0245 0.0267 0.0001 0.    ]
+configs/campaign_best_s0.9995.json
+   side 0.9995, 3 cubes, vertices per cube [2, 2, 4]
+   uncovered skeleton length 0.073799 ; uncovered boundary area 0.012213 ; per face (x0,x1,y0,y1,z0,z1) [0.0001 0.     0.     0.     0.001  0.0111]
+configs/campaign_best_s0.9999.json
+   side 0.9999, 3 cubes, vertices per cube [4, 2, 2]
+   uncovered skeleton length 0.031744 ; uncovered boundary area 0.004602 ; per face (x0,x1,y0,y1,z0,z1) [0.     0.     0.0019 0.0027 0.     0.    ]
+configs/four_cubes_cover_s0.95.json
+   side 0.95, 4 cubes, vertices per cube [1, 2, 3, 2]
+   uncovered skeleton length 0.000000 ; uncovered boundary area 0.000000 ; per face (x0,x1,y0,y1,z0,z1) [0. 0. 0. 0. 0. 0.]
+   boundary fully covered in floating point; interior grid 40^3: largest margin -0.0104 (negative = all grid points covered)

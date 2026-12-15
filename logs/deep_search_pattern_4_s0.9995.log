@@ -1,0 +1,8 @@
+pat 4 LLE s=0.99950: stage 1 best values [0.0268, 0.06872, 0.08344, 0.08892, 0.10125, 0.11142, 0.11509, 0.12911] [221s]
+   polished (PGP): U=0.007495 pen=0.0e+00 [242s]
+   polished (PGP): U=0.000000 pen=4.9e-04 [263s]
+   polished (PPA): U=0.000000 pen=4.9e-04 [282s]
+   polished (PPP): U=0.007919 pen=0.0e+00 [301s]
+   polished (PPG): U=0.015771 pen=5.0e-04 [321s]
+   polished (PGP): U=0.000000 pen=3.6e-04 [339s]
+RESULT pat 4 LLE s=0.99950 best U=0.000000 = 0.000*sqrt(eta); pen 3.6e-04; per-edge 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
