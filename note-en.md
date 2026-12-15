@@ -531,6 +531,24 @@ covering (`configs/four_cubes_cover_s0.95.json`).
   cube also has a third vertex of the face x = 1 on its boundary (margin above −3·10⁻⁸), so they are limits of
   configurations with exactly the FDD vertex sets. The path cube is tilted by about 1.7(1−s)^{1/4} radians (9.6°,
   5.4° and 3.05° at s = 1 − 10⁻⁴, 1 − 10⁻⁵, 1 − 10⁻⁶), the other two by angles of order √(1−s).
+- **Where (1−s)^{1/4} comes from: the path cube.** In the family above, the path cube contains a vertex of the face
+  x = 1 and almost all of an adjacent side face. In coordinates where the vertex is B = (1,1,0), it contains B and the
+  rectangle R_w = [w,1] × [0,1] × {1}. `lrect.py` computes the smallest w for which a cube of side s contains R_w and B
+  (`logs/lrect.log`): w_min = 0.157, 0.0906, 0.0519, 0.0295, 0.0167 for s = 1 − 10⁻⁴, …, 1 − 10⁻⁸. That is
+  1.57, …, 1.67 times (1−s)^{1/4}, approaching (8(1−s))^{1/4} = 1.682(1−s)^{1/4}. The optimal cubes are turned by
+  9.6°, 5.4° and 3.0° at s = 1 − 10⁻⁴, 10⁻⁵, 10⁻⁶, like the path cubes of the family. The family leaves two strips of
+  about this width uncovered, which matches its gap of about 3.4(1−s)^{1/4} ≈ 2·w_min.
+  A heuristic expansion (not a proof) gives the constant. First, the unit side of R_w in the y-direction fits only
+  if the cube turns about the x-axis by an angle α with α²/2 ≥ 1 − s. Second, this tilts the z-axis of the cube
+  against the y-direction, so the extent of R_w ∪ {B} along that axis grows by α, which must be paid by a turn ψ about
+  the y-axis with ψ²/2 ≥ α + (1 − s). Third, that turn costs ψ along the x-axis, so w ≥ ψ. Together,
+  w ≳ (2√(2(1−s)))^{1/2} = (8(1−s))^{1/4}; equivalently, the smallest side of a cube that contains R_w and B is
+  1 − w⁴/8 + o(w⁴). A turn about the z-axis does not help in the first step, because it makes the x-side of R_w count
+  against the y-extent at first order.
+- **F1 is not robust.** The path cube of the family at s = 1 − 10⁻⁶ contains three vertices B, C, D of the face
+  x = 1 and the edge from B to the fourth vertex A except a piece of length 0.0014 ≈ √(2(1−s)) next to A, yet it
+  covers 1.896 of the four x-edges. Theorem 11 gives less than 1 when A is in the cube too. So any argument that uses
+  F1 for cubes which only nearly contain a face has to work at the scale √(1−s).
 
 ## 7. What is missing
 
@@ -542,7 +560,9 @@ covering (`configs/four_cubes_cover_s0.95.json`).
    exclude FLV.) For FDD, statements about one direction of edges are not enough. A two-cube statement about the
    x-edges and the edges of the face x = 1 would be enough (6.5). Numerically it holds, but only with a margin of
    about 3.3(1−s)^{1/4}, and its extremal pairs are degenerate: a cube that almost contains the face x = 1 and a path
-   cube that almost contains a side face.
+   cube that almost contains a side face. A first step would be the one-cube statement behind the family (6.5): *a cube
+   of side s that contains B = (1,1,0) and the rectangle [w,1] × [0,1] × {1} has w ≥ c(1−s)^{1/4}*; numerically the
+   best constant is 8^{1/4}, and the heuristic of 6.5 shows which three slab conditions are responsible.
 2. A classification of the limit configurations (three closed unit cubes covering Q) that satisfy Lemma 9 in all
    three directions. We expect that at least two of the three cubes must be translates of Q, but have not proved it.
 3. For the limits in which two or three cubes are translates of Q, a second-order analysis at the scale √(1−s):
@@ -574,6 +594,7 @@ Longer searches (minutes to an hour, results depend on the seed):
     python3 pat_strict.py 1 0.9995 30 11      # pattern, side, runs, seed (section 6.2)
     python3 fddpair.py 0.9999 2 2             # side, runs per start type, seed (section 6.5; writes out/fddpair_0.9999.npy)
     python3 fddfam.py build 0.9999 exact      # side (section 6.5; uses out/fddpair_0.9999.npy, writes configs/fdd_family_s0.9999.json)
+    python3 lrect.py 0.9999 0.999999          # sides (section 6.5: smallest w for a cube containing R_w and B)
     python3 show.py configs/fee_skeleton_cover_s0.9995.json
     python3 draw.py configs/fee_skeleton_cover_s0.9995.json out.png
 
