@@ -1,0 +1,32 @@
+s=0.999: pair from fddpair.py: union 2.40116, face edges 4.000000, strict penalty 0.0e+00
+   pair after enforcing the vertex conditions: union 2.40136, face edges 4.000000, strict penalty 0.0e+00
+s=0.999: K2 u K3 cover the x-edges from [0.2744 0.0637 0.2605 1.    ] on (sum 1.5986); K1 has to reach these points
+   assembled: uncovered skeleton 0.74597, penalty 0.0e+00
+   polished: uncovered skeleton 0.74389 = 4.18 (1-s)^(1/4), per edge [0.2739 0.0636 0.2603 0.1452 0.     0.     0.     0.     0.     0.
+ 0.0009 0.    ], strict penalty 0.0e+00
+   saved configs/fdd_family_s0.999.json
+
+s=0.9999: pair from fddpair.py: union 2.66728, face edges 4.000000, strict penalty 1.1e-12
+   pair after enforcing the vertex conditions (vertex sets exactly {100,111}, {101,110}): union 2.66728, face edges 4.000000, strict penalty 1.1e-12
+s=0.9999: K2 u K3 cover the x-edges from [0.1575 0.1551 0.02   1.    ] on (sum 1.3327); K1 has to reach these points
+   assembled: uncovered skeleton 0.38044, penalty 1.1e-12
+   polished: uncovered skeleton 0.38019 = 3.80 (1-s)^(1/4), per edge [1.575e-01 1.551e-01 2.010e-02 4.740e-02 0.000e+00 0.000e+00 1.000e-04
+ 0.000e+00 0.000e+00 0.000e+00 0.000e+00 0.000e+00], strict penalty 0.0e+00
+   saved configs/fdd_family_s0.9999.json
+
+s=0.99999: pair from fddpair.py: union 2.81265, face edges 4.000000, strict penalty 1.5e-12
+   pair after enforcing the vertex conditions (vertex sets exactly {100,111}, {101,110}): union 2.81265, face edges 4.000000, strict penalty 1.0e-12
+s=0.99999: K2 u K3 cover the x-edges from [0.0903 1.     0.0907 0.0063] on (sum 1.1874); K1 has to reach these points
+   assembled: uncovered skeleton 0.20256, penalty 1.0e-12
+   polished: uncovered skeleton 0.20249 = 3.60 (1-s)^(1/4), per edge [0.0903 0.0151 0.0907 0.0063 0.     0.     0.     0.     0.     0.
+ 0.     0.    ], strict penalty 5.8e-12
+   saved configs/fdd_family_s0.99999.json
+
+s=0.999999: pair from fddpair.py: union 2.89526, face edges 3.999999, strict penalty 1.1e-06
+   pair after enforcing the vertex conditions: union 2.89430, face edges 3.999999, strict penalty 0.0e+00
+s=0.999999: K2 u K3 cover the x-edges from [0.002  0.0519 1.     0.0518] on (sum 1.1057); K1 has to reach these points
+   assembled: uncovered skeleton 0.11052, penalty 0.0e+00
+   polished: uncovered skeleton 0.11051 = 3.49 (1-s)^(1/4), per edge [0.002  0.0519 0.0048 0.0518 0.     0.     0.     0.     0.     0.
+ 0.     0.    ], strict penalty 0.0e+00
+   saved configs/fdd_family_s0.999999.json
+

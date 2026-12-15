@@ -8,9 +8,12 @@ W. Kuperberg 추측의 3차원 경우에 대한 부분 결과와 탐색 기록.
 
 English: partial results on W. Kuperberg's conjecture that three unit cubes cannot cover a cube of edge 1+ε
 (equivalently, three cubes of side < 1 cannot cover the unit cube). **Not a proof.** Proved lemmas, two facts verified
-in exact rational arithmetic, and numerical evidence are kept apart. New: the statement F1 (a cube of side < 1 that
-contains a face of Q meets the four perpendicular edges in total length < 1) is proved, which rules out one of the
-seven vertex patterns (FF). Statements and proofs are in `note-en.md`.
+in exact rational arithmetic, and numerical evidence are kept apart. Proved so far: F1 (a cube of side s < 1 that
+contains a face of Q meets the four perpendicular edges in total length < 1, in fact at most 1 − (2/5)√(1−s)), which
+rules out one of the seven vertex patterns (FF), and the opposite-face bound (such a cube stays within distance s of
+the face). Numerically, the remaining patterns have skeleton covers or configurations with small skeleton gaps; for
+FDD the gap of a constructed family tends to 0 like (1−s)^{1/4}. So the remaining cases need estimates that are sharp
+as s → 1. Statements and proofs are in `note-en.md`.
 
 ## 문제
 
@@ -36,11 +39,14 @@ W. Kuperberg는 C(d) = d+1이라고 추측했고, C(1) = 2, C(2) = 3은 알려�
 | 증명 | **극한 이중덮기 보조정리.** s → 1 극한에서, 어떤 좌표축과 나란한 정육면체는 그 축 방향으로 마주 보는 두 면의 같은 자리를 혼자 다 맡을 수 없다(직선 몇 개 위는 예외). | 노트 4절 |
 | 증명 | **F1.** 한 면을 통째로 담은 정육면체(변 < 1)가 그 면에 수직인 모서리 4개에서 덮는 길이의 합은 1 미만이다. 따라서 7가지 유형 중 FF(마주 보는 두 면을 하나씩 담는 경우)는 불가능하다. 증명은 손으로 하는 해석적 추정이고, 계산기는 항등식의 기호 검증(sympy)과 1변수 부등식 몇 개의 유리수 검증에만 쓴다. | 노트 5절, `f1proof.py` |
 | 증명 | **반대쪽 면(정리 16).** 한 면을 담은 정육면체(변 s < 1)의 모든 점은 그 면의 평면에서 거리 s 미만이다. 따라서 반대쪽 면에 닿지 않는다. 면을 담는 정육면체가 있는 유형(FLV, FEE, FDD)에서는 반대쪽 면과 그 네 모서리, 나아가 두께 1 − s의 판 전체를 나머지 두 정육면체가 덮어야 한다(따름정리 18). 계산기는 항등식의 기호 검증과 유리수 부등식 검증에만 쓴다. | 노트 5.6절, `f2proof.py` |
+| 증명 | **F1의 여유(정리 19).** F1의 합은 실제로 1 − (2/5)√(1−s) 이하다. 수치로 본 최댓값은 약 1 − 4.8√(1−s)이므로 여유의 크기(√(1−s))는 맞고 상수만 덜 좋다. 이 저장소에서 처음으로 s → 1의 2차 크기를 증명한 추정이다. 계산기는 1변수 부등식의 유리수 검증과 다항식의 근 개수(Sturm)에만 쓴다. | 노트 5.7절, `f1margin.py` |
 | 정확한 계산 | **모서리 12개는 덮인다.** 변 1999/2000인 정육면체 3개(유형 FEE), 변 9999/10000인 정육면체 3개(유형 LLE(a))가 각각 Q의 모서리 12개를 모두 덮는다. 따라서 꼭짓점과 모서리만 보는 논법으로는 추측을 증명할 수 없다. | 노트 2절, `rat_skel.py`, `configs/*_rational.json` |
 | 수치 | F1의 상한 1은 Q와 거의 나란한 정육면체에서만 가까워지고, 최댓값은 대략 1 − 4.8√(1−s)이다. | 노트 6.1절, `f1num.py`, `f1opt.py` |
 | 수치 | 7가지 중 모서리 12개가 다 덮이는 것은 FEE와 LLE(a) 둘뿐이었다. 나머지는 탐색에서 모서리도 다 덮지 못했다. | 노트 6.2절, `logs/` |
 | 수치 | 모서리를 다 덮은 배치들은 한 면의 8~9%를 덮지 못한다. s를 1에 붙여도 8~9%에 머문다. | 노트 6.3절, `figures/` |
 | 수치 | 전체를 덮는 배치는 168회 탐색(s = 0.9995, 0.9999)에서 나오지 않았다. | 노트 6.4절, `logs/campaign_*.log` |
+| 수치 | **FDD도 간격이 0으로 간다.** 면 x = 0을 담는 정육면체와 대각선 정육면체 둘로 된 FDD 배치에서 덮이지 않은 모서리 길이가 s = 1 − 10⁻³, …, 1 − 10⁻⁶에서 0.744, 0.380, 0.202, 0.111, 대략 3.5(1−s)^{1/4}이다. 강한 벌점 탐색의 1.036은 탐색 실패였다. | 노트 6.5절, `fddfam.py`, `configs/fdd_family_s*.json` |
+| 수치 | FDD를 막는 데 충분한 두 정육면체 명제("100, 111을 담는 정육면체와 101, 110을 담는 정육면체가 면 x = 1의 네 모서리를 덮으면, 둘의 합집합은 x방향 모서리를 3 이하로 덮는다")는 수치로는 참이지만 여유가 약 3.3(1−s)^{1/4}뿐이다(합집합 최댓값 2.401, 2.667, 2.813, 2.895). | 노트 6.5절, `fddpair.py`, `logs/fddpair.log` |
 | 수치 | FDD는 x방향 모서리만으로는 막을 수 없다. 꼭짓점 100, 111만 담는 정육면체가 x방향 모서리 4개를 1.688(s = 0.9999), 1.896(s = 0.999999) 덮고, s → 1이면 2에 가까워지는 것으로 보인다. 같은 정육면체가 면 x = 1의 모서리도 약 3을 덮으므로, 모서리에 가중치를 두는 선형 인증서도 통하지 않는다. | 노트 6.5절, `diagcov.py`, `logs/diagcov_*.log` |
 
 유형 표기: F는 면(꼭짓점 4개), L은 꼭짓점 3개짜리 경로, E는 모서리, D는 면의 대각선, V는 꼭짓점 하나.
@@ -53,15 +59,17 @@ W. Kuperberg는 C(d) = d+1이라고 추측했고, C(1) = 2, C(2) = 3은 알려�
 | FF | 0.063 | 0.214 | **불가능** (노트 따름정리 12) |
 | FLV | 0.063 | 0.104 | 강한 벌점 탐색 30회는 0.225, 0.104는 겨냥한 시작점에서 나옴 |
 | FEE | **0** | 0.022 | 0은 정확한 계산으로 확인 |
-| FDD | 0.71 | 1.036 | |
+| FDD | 0.71 | 1.036 | 실제로는 이보다 작음: s = 0.999에서 이미 0.744인 배치가 있음(간격은 s가 커지면 줄거나 같음, 노트 6.5절) |
 | LLE(a) | 0.0075 | | s = 0.9999에서는 **0**, 정확한 계산으로 확인 |
 | LLD | 0.036 | 0.030 | |
-| LLE(b) | 0.063 | 0.292 | |
+| LLE(b) | 0.063 | 0.292 | 이 배치의 한 정육면체는 면 z = 1을 통째로 담음. 즉 FEE 배치이기도 함 |
 
 약한 벌점(`pat_skel.py`)에서는 최선점이 정해진 꼭짓점을 살짝 벗어나 다른 유형으로 흘러간다. 예를 들어 FF의 0.063은
 실제로는 FEE 꼴 배치의 값이다. FF의 실제 간격은 정리 11과 따름정리 7 때문에 약 0.21 이상이고, 강한 벌점
 (`pat_strict.py`)에서는 꼭짓점 조건이 정확히 지켜진다(노트 6.2절). 0.063 = 2√(2(1−s))은 모든 탐색에서 되풀이되는
 퇴화 배치의 값이다. s → 1에서 0으로 가지만 0이 되지는 않는다. 탐색은 해를 놓칠 수 있으므로 이 표는 하한이 아니다.
+강한 벌점은 정해진 꼭짓점이 들어 있는지만 강제하므로, 찾은 배치가 다른 유형에도 속할 수 있다(LLE(b)가 그 예).
+FF를 빼면 간격이 s → 1에서 0으로 가지 않는다고 알려진 유형은 없다.
 
 ## 그림
 
@@ -75,13 +83,15 @@ W. Kuperberg는 C(d) = d+1이라고 추측했고, C(1) = 2, C(2) = 3은 알려�
 
 1. F1과 같은 종류의 다른 한 정육면체 명제 가운데 FLV, LLD, LLE(b)를 막을 만큼 강한 것. (예전에 열린 문제로 적었던
    "꼭짓점 3개짜리 경로를 담은 정육면체가 수직 모서리 3개에서 덮는 길이의 합 < 2"는 대각 보조정리에서 바로 나온다.
-   경로의 양 끝 꼭짓점이 대각 쌍이기 때문이다. 다만 FLV를 막기에는 약하다.) FDD는 한 방향 모서리만으로는 막히지
-   않으므로 두 방향 이상의 모서리를 묶어야 한다.
+   경로의 양 끝 꼭짓점이 대각 쌍이기 때문이다. 다만 FLV를 막기에는 약하다.) FDD는 위 표의 두 정육면체 명제로
+   막을 수 있지만, 그 명제는 여유가 (1−s)^{1/4} 크기라서 F1처럼 극한에서 날카로운 추정이 필요하다.
 2. 극한 배치(닫힌 단위 정육면체 3개가 Q를 덮는 배치) 가운데 이중덮기 조건을 세 방향 모두 만족하는 것의 분류.
    적어도 둘은 Q를 평행이동한 것이어야 한다고 예상하지만 증명하지 못했다.
-3. 그런 극한 근처에서 √(1−s) 크기의 2차 해석.
+3. 그런 극한 근처에서 √(1−s) 크기의 2차 해석. 정리 19가 이런 추정의 첫 예다.
+4. 남은 유형 가운데 FEE와 LLE(a)는 간격이 0이고, FDD는 간격이 (1−s)^{1/4} 크기로 0에 가는 배치가 있으며, FLV와 LLD는
+   s = 0.9995에서 √(1−s)의 몇 배다. LLE(b)는 믿을 만한 값이 없다. 그러므로 고정된 양을 잃는 추정으로는 끝낼 수 없다.
 
-이 가운데 1번의 일부(F1과 반대쪽 면 정리)만 해결했다. F1로 FF는 제외된다. 나머지는 열려 있다. 따라서 이 저장소 기준으로 추측의 참·거짓은 여전히 열려 있다.
+이 가운데 1번의 일부(F1, 그 정량판인 정리 19, 반대쪽 면 정리)만 해결했다. F1로 FF는 제외된다. 나머지는 열려 있다. 따라서 이 저장소 기준으로 추측의 참·거짓은 여전히 열려 있다.
 모은 증거는 참 쪽을 가리킨다.
 
 ## 다시 확인하는 법
@@ -90,7 +100,8 @@ W. Kuperberg는 C(d) = d+1이라고 추측했고, C(1) = 2, C(2) = 3은 알려�
     sh verify.sh          # 약 1분. 출력을 verify.log와 비교 (부동소수 마지막 자리는 환경에 따라 다를 수 있음)
 
 `verify.sh`가 하는 일: 7가지 유형 열거, 두 모서리 덮개의 유리수 검증, 대각 보조정리 증명의 각 단계 수치 점검,
-F1과 반대쪽 면 정리(정리 16) 증명의 기호 검증과 유리수 검증, F1 수치, 저장된 배치들의 덮이지 않은 길이와 넓이.
+F1, 반대쪽 면 정리(정리 16), F1의 여유(정리 19) 증명의 기호 검증과 유리수 검증, F1 수치, 저장된 배치들의 덮이지 않은
+길이와 넓이(FDD 배치 넷 포함).
 
 오래 걸리는 탐색(결과는 시드에 따라 달라짐):
 
@@ -100,6 +111,8 @@ F1과 반대쪽 면 정리(정리 16) 증명의 기호 검증과 유리수 검�
     python3 f1opt.py 400 0                   # 변마다 시작점 수, 시드 (노트 6.1절)
     python3 diagcov.py 0.9999 60 1           # 변, 실행 횟수, 시드 (노트 6.5절)
     python3 pat_strict.py 1 0.9995 30 11     # 유형 번호, 변, 실행 횟수, 시드 (노트 6.2절)
+    python3 fddpair.py 0.9999 2 2            # 변, 시작 유형마다 실행 횟수, 시드 (노트 6.5절, out/fddpair_0.9999.npy에 저장)
+    python3 fddfam.py build 0.9999 exact     # 위 결과로 FDD 배치를 만들어 configs/fdd_family_s0.9999.json에 저장
     python3 show.py configs/fee_skeleton_cover_s0.9995.json
     python3 draw.py configs/fee_skeleton_cover_s0.9995.json out.png
 
@@ -116,6 +129,8 @@ Python 3.13, numpy 2.5, scipy 1.18, shapely 2.2, cma 4.6, matplotlib 3.11, sympy
 | `dlcheck.py` | 대각 보조정리 증명의 각 단계를 무작위 틀에서 점검 |
 | `f1proof.py` | F1 증명(노트 5절)에 쓰는 항등식의 기호 검증과 1변수 보조정리의 유리수 검증 |
 | `f2proof.py` | 반대쪽 면 정리(노트 5.6절)에 쓰는 항등식의 기호 검증과 부등식의 유리수 검증 |
+| `f1margin.py` | F1의 여유(정리 19, 노트 5.7절)에 쓰는 보조정리 20의 유리수 검증과 근 개수 검증 |
+| `fddpair.py`, `fddfam.py` | FDD의 두 정육면체 탐색과 간격이 작은 FDD 배치 만들기·점검(수치, 노트 6.5절) |
 | `f1num.py`, `f1check.py`, `f1opt.py` | F1 수치(상한 1에 얼마나 가까워지는지) |
 | `diagcov.py` | FDD에서 대각선 두 꼭짓점만 담는 정육면체가 x방향 모서리를 얼마나 덮는지(수치) |
 | `skel.py` | 덮이지 않은 모서리 길이(구간 계산) |

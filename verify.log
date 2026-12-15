@@ -53,6 +53,12 @@ ALL EXACT CHECKS PASSED: True
 (c) floating-point spot checks (not part of the proof): {'frames': 6143, 'min_E': 5.174472345492731e-06, 'cubes': 6227, 'max_of_highest_point_minus_s': -0.011936883046359759}
 ALL EXACT CHECKS PASSED: True
 
+== 5b. Theorem 19 (F1 with a margin of order sqrt(1-s)): exact checks of Lemma 20
+tau in [0,1/2]: P_i(1/2,37/100) > 0: True ; h_k(1/2,37/100) = 1099/10000 = 0.10990
+tau in [1/2,13/20]: 60 intervals; on each T < T0 and h_k(tau_b,T0) >= 0; smallest value 0.03262 (interval [107/200,43/80], T0 = 3823/10000)
+tau in [13/20,1): n(tau) = 25*x**4 + 738*x**3/25 + 2688*x**2/25 - 50*x - 25 has 0 roots in [13/20,1], n(1) = 2176/25
+all exact checks of Lemma 20 pass
+
 == 6. F1: numerics (how close the sum comes to 1)
 s=1.000: 597 frames in which the square fits; largest sum of the four heights = 0.96513  (heights [0.0084 0.0055 0.0019 0.9494])
 s=0.999: 376 frames in which the square fits; largest sum of the four heights = 0.81682  (heights [0.0076 0.0349 0.0116 0.7627])
@@ -60,6 +66,22 @@ s=0.990: 123 frames in which the square fits; largest sum of the four heights = 
 frames tested: 1081 ; largest value of the reduced bound = 0.97654 ; largest sum of the four heights = 0.97654  (both should stay below 1)
 
 == 7. stored configurations (floating point)
+configs/fdd_family_s0.999.json: side 0.999, uncovered skeleton length 0.74389 = 4.18 (1-s)^(1/4)
+   cube 1: prescribed ['000', '001', '010', '011'], largest margin -1.3e-08 (<= 0: inside); vertices inside ['000', '001', '010', '011']
+   cube 2: prescribed ['100', '111'], largest margin -1.3e-08 (<= 0: inside); vertices inside ['100', '110', '111']
+   cube 3: prescribed ['101', '110'], largest margin -4.7e-09 (<= 0: inside); vertices inside ['101', '110']
+configs/fdd_family_s0.9999.json: side 0.9999, uncovered skeleton length 0.38019 = 3.80 (1-s)^(1/4)
+   cube 1: prescribed ['000', '001', '010', '011'], largest margin -1.1e-08 (<= 0: inside); vertices inside ['000', '001', '010', '011']
+   cube 2: prescribed ['100', '111'], largest margin -3.7e-07 (<= 0: inside); vertices inside ['100', '111']
+   cube 3: prescribed ['101', '110'], largest margin -2.8e-08 (<= 0: inside); vertices inside ['101', '110']
+configs/fdd_family_s0.99999.json: side 0.99999, uncovered skeleton length 0.20249 = 3.60 (1-s)^(1/4)
+   cube 1: prescribed ['000', '001', '010', '011'], largest margin -5.3e-10 (<= 0: inside); vertices inside ['000', '001', '010', '011']
+   cube 2: prescribed ['100', '111'], largest margin -1.7e-09 (<= 0: inside); vertices inside ['100', '111']
+   cube 3: prescribed ['101', '110'], largest margin -1.1e-09 (<= 0: inside); vertices inside ['100', '101', '110']
+configs/fdd_family_s0.999999.json: side 0.999999, uncovered skeleton length 0.11051 = 3.49 (1-s)^(1/4)
+   cube 1: prescribed ['000', '001', '010', '011'], largest margin -2.4e-11 (<= 0: inside); vertices inside ['000', '001', '010', '011']
+   cube 2: prescribed ['100', '111'], largest margin -1.9e-10 (<= 0: inside); vertices inside ['100', '111']
+   cube 3: prescribed ['101', '110'], largest margin -1.9e-11 (<= 0: inside); vertices inside ['101', '110', '111']
 configs/fee_skeleton_cover_s0.9995.json
    side 0.9995, 3 cubes, vertices per cube [2, 4, 2]
    uncovered skeleton length 0.000000 ; uncovered boundary area 0.085964 ; per face (x0,x1,y0,y1,z0,z1) [0.    0.    0.    0.    0.    0.086]
