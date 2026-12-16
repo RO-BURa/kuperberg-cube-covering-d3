@@ -1,0 +1,4 @@
+(a) branch and bound over SO(3) at s = 1 (exact rational arithmetic): 653760 boxes excluded, 11980 boxes in the regime Reg(3/16), 663692 splits, smallest box side 2^-8
+(b) local step in Reg(3/16): d >= 0.96420; Step A: r < 0.09723; Step B: |c2| <= 0.34631 alpha (c2 >= 0), <= 0.10553 alpha (c2 < 0),
+    b1^2 + c1^2 <= 2.34428 alpha^2, kappa' = 0.53319, 1 + b2 >= 1.97995, hence r + r' <= s - 0.09927 alpha - (1-s)/alpha
+all checks of Lemma 25 pass

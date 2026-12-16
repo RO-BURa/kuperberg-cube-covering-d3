@@ -1,3 +1,4 @@
 s = 1 - 1e-04: w_min = 0.15711
 variant 1: l_A, l_D, l_B, l_C = [0.     0.8453 0.8429 0.8453], sum 2.5335; uncovered on AB, DC, AD, BC: [0.0141 0.     0.     0.    ]; prescribed vertices inside (margin <= 1e-12): True
 variant 2: l_A, l_D, l_B, l_C = [0.8429 0.     0.8453 0.8453], sum 2.5335; uncovered on AB, DC, AD, BC: [0.     0.     0.0141 0.    ]; prescribed vertices inside (margin <= 1e-12): True
+variant 3: l_A, l_D, l_B, l_C = [0.8453 0.8453 0.8429 0.8429], sum 3.3763; uncovered on AB, DC, AD, BC: [0. 0. 0. 1.]; prescribed vertices inside (margin <= 1e-12): True

@@ -1,0 +1,6 @@
+(a) branch and bound over SO(3) at s = 1 (exact rational arithmetic): 841989 boxes excluded, 9196 boxes in the regime Reg(1/8), 849137 splits, smallest box side 2^-10
+(b) an axis within 1/30 of +-e2: rho + l - m <= max(rho, l) + 2.7139/30 = max(rho, l) + 0.09046 for s < 1
+(c) local step in Reg(1/8): d >= 0.98425, kappa' = 0.51203, k2 = 0.52049, m0 = 0.15551
+    brackets (positive) I-A 0.2046, I-B2a 0.1157, II-A-i 0.1385, II-A-ii 0.0760, II-B-ii 0.2728
+    small values (< 4/5) I-B1 0.1395, I-B2b 0.5488, II-A-iii 0.1663; Case II-B-i: m < 0.0793 < m0
+all checks of Lemma 27 pass

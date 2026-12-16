@@ -1,0 +1,42 @@
+{
+ "side": 0.9999,
+ "note": "pattern LLE(b) (000,001,010; 100,101,110; 011,111): the 12 edges are covered (floating point; exact certificate lleb_skeleton_cover_9999_10000_rational.json). The third cube also contains 001, so it is a path cube 001,011,111 and the configuration is of type LLE(a) as well; 8.7% of the face y=0 is not covered. Made by lleblp.py (see its docstring).",
+ "cubes": [
+  {
+   "centre": [
+    0.19297938228357228,
+    0.5098596036902685,
+    0.4954948912630528
+   ],
+   "rotvec": [
+    -1.4841830823302526,
+    -0.560043904897727,
+    0.5945635928792086
+   ]
+  },
+  {
+   "centre": [
+    0.7537223818925918,
+    0.46297805905972333,
+    0.38393169066129074
+   ],
+   "rotvec": [
+    3.1662848709431453,
+    -0.03496537028556517,
+    0.6948837625471809
+   ]
+  },
+  {
+   "centre": [
+    0.512798372452631,
+    0.5075260403393987,
+    0.5218365766001792
+   ],
+   "rotvec": [
+    0.015737758578778478,
+    -0.027378988039433047,
+    -0.00019639101041821024
+   ]
+  }
+ ]
+}

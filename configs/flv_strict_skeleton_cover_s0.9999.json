@@ -1,0 +1,42 @@
+{
+ "side": 0.9999,
+ "note": "pattern FLV, strict (cube 1 contains exactly the face x=0, cube 2 exactly 100,101,110, cube 3 exactly 111): the 12 edges are covered at side 0.9999 with an edge of Q lying in a face of a cube; as cubes of side 99991/100000 they have room (exact certificate flv_strict_skeleton_cover_99991_100000_rational.json). Made by skelsearch.py (see its docstring).",
+ "cubes": [
+  {
+   "centre": [
+    0.1553157867424739,
+    0.4789388653414352,
+    0.4897558765312525
+   ],
+   "rotvec": [
+    -1.535321982193629,
+    0.5564467890452272,
+    -0.44393395870059726
+   ]
+  },
+  {
+   "centre": [
+    0.6551348418901394,
+    0.48708995277040606,
+    0.40447616122270597
+   ],
+   "rotvec": [
+    0.027085663123792007,
+    1.2911645588143013,
+    0.021081400585030125
+   ]
+  },
+  {
+   "centre": [
+    0.5180612231763034,
+    0.5068754413017679,
+    0.5229975808964475
+   ],
+   "rotvec": [
+    -1.5562099875430526,
+    0.0274554941402976,
+    0.027855328051770212
+   ]
+  }
+ ]
+}

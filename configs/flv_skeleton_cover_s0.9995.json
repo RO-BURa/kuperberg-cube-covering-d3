@@ -1,0 +1,42 @@
+{
+ "side": 0.9995,
+ "note": "pattern FLV (face x=0; path 100,101,110; vertex 111): the 12 edges are covered (floating point; exact certificate flv_skeleton_cover_1999_2000_rational.json). The third cube also contains 110, so this is an FEE configuration as well. The face cube is turned by about 45 degrees about the y-axis.",
+ "cubes": [
+  {
+   "centre": [
+    0.18946695487314888,
+    0.493531726403965,
+    0.4999999999999993
+   ],
+   "rotvec": [
+    -0.7635144981956441,
+    -1.757293367565273,
+    -1.7824803359479402
+   ]
+  },
+  {
+   "centre": [
+    0.7247679375367824,
+    0.3844670151903038,
+    0.4687857185388773
+   ],
+   "rotvec": [
+    0.6033960631617031,
+    -3.0687291450702547,
+    0.12661558845460805
+   ]
+  },
+  {
+   "centre": [
+    0.5002519999999999,
+    0.5163728680191475,
+    0.5153605407094103
+   ],
+   "rotvec": [
+    -0.031750449342671155,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

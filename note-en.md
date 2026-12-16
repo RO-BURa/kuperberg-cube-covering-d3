@@ -1,10 +1,16 @@
 # Three cubes of side < 1 and the unit cube
 
 Partial results on W. Kuperberg's covering conjecture in dimension 3.
-Written 2026-12-16, extended the same day by section 5. **This is not a proof of the conjecture.** Sections 1–5 contain
-statements with complete proofs (Proposition 5 rests on exact rational computations, Theorems 11, 16 and 19 and
-Lemma 21 on exact symbolic and rational checks; anyone can rerun them; Lemmas 23 and 24 are proved by hand). Section 6 is numerical evidence only and is labelled as such. Nothing here has
-been reviewed by a mathematician. The computations and the text were produced with an AI Assistant.
+Written 2026-12-16, extended the same day by section 5. **This is not a proof of the conjecture.** Sections 1–5
+contain statements with complete proofs (Proposition 5 rests on exact rational computations, Theorems 11, 16 and 19
+and Lemma 21 on exact symbolic and rational checks; anyone can rerun them; Lemmas 23, 24, 29, 32, 34, 35, 43, 44, 46
+and 48, Corollaries 30, 31, 36, 38, 40, 42 and 49, Examples 33 and 41 and Propositions 37, 39, 45 and 47 are proved by
+hand (the few exact computations they use are rechecked by `corners.py` and `prisms.py`), Lemmas 25 and 27 by hand
+together with a branch and bound in outward-rounded interval arithmetic). Two of the seven vertex patterns, FF and
+FDD, are excluded (Corollary 12, Theorem 28); for each of the other five the twelve edges can be covered (Proposition
+5), so the faces will have to be used (see 7 for an order of exclusion that could still let edge arguments handle some
+of them). Section 6 is numerical evidence only and is labelled as such. Nothing here has been reviewed by a
+mathematician. The computations and the text were produced with an AI Assistant.
 
 ## 0. The problem
 
@@ -79,13 +85,35 @@ choices (a,b,c).
 **Proposition 5.**
 (a) There are three cubes of side 1999/2000 whose union contains all 12 edges of Q (pattern FEE).
 (b) There are three cubes of side 9999/10000 whose union contains all 12 edges of Q (pattern LLE(a)).
+(c) There are three cubes of side 1999/2000 whose union contains all 12 edges of Q, the first containing the face
+    x = 0, the second the vertices 100, 101, 110 and the third the vertex 111 (pattern FLV). The third cube also
+    contains 110, so the configuration is of type FEE as well.
+(d) There are three cubes of side 1999/2000 whose union contains all 12 edges of Q, containing the vertices 000, 001,
+    010, the vertices 100, 110, 111 and the vertices 011, 101 respectively (pattern LLD). The second cube also contains
+    101, i.e. the whole face x = 1, so the configuration is of type FLV as well.
+(e) There are three cubes of side 9999/10000 whose union contains all 12 edges of Q, containing the vertices 000, 001,
+    010, the vertices 100, 101, 110 and the vertices 011, 111 respectively (pattern LLE(b)). The third cube also
+    contains 001, i.e. the path 001, 011, 111, so the configuration is of type LLE(a) as well.
+(f) There are three cubes of side 99991/100000 whose union contains all 12 edges of Q and which contain exactly the
+    vertices of the face x = 0, exactly the vertices 100, 101, 110 and exactly the vertex 111 respectively (pattern
+    FLV, and no other assignment exists).
 
-*Proof.* The cubes are listed in `configs/fee_skeleton_cover_1999_2000_rational.json` and
-`configs/lle_skeleton_cover_9999_10000_rational.json`: rational centres and, for each cube, a rational quaternion
+*Proof.* The cubes are listed in `configs/fee_skeleton_cover_1999_2000_rational.json`,
+`configs/lle_skeleton_cover_9999_10000_rational.json`, `configs/flv_skeleton_cover_1999_2000_rational.json`,
+`configs/lld_skeleton_cover_1999_2000_rational.json`, `configs/lleb_skeleton_cover_9999_10000_rational.json` and
+`configs/flv_strict_skeleton_cover_99991_100000_rational.json`: rational centres and, for each cube, a rational quaternion
 (w,x,y,z). The rotation matrix of a non-zero quaternion, computed with the division by w²+x²+y²+z², has rational
 entries and is exactly orthogonal. `rat_skel.py` computes with Python fractions, for every edge and every cube, the
-exact parameter interval of the edge inside the cube, and checks that the intervals cover [0,1]
-(consecutive intervals overlap by at least 3.2·10⁻⁴ in (a) and 3.6·10⁻⁴ in (b)). ∎
+exact parameter interval of the edge inside the cube, and checks that the intervals cover [0,1] (consecutive intervals
+overlap by at least 3.2·10⁻⁴, 3.6·10⁻⁴, 2.0·10⁻³, 5.8·10⁻⁵, 6.8·10⁻³ and 1.8·10⁻⁴ in (a)–(f)); it also lists,
+exactly, the vertices of Q in each cube. ∎
+
+The covers (c)–(f) were found late (`flvcover.py` builds (c) from three explicit pieces; (d) and (f) come from the
+targeted search `skelsearch.py`, (e) from the linear-programming search `lleblp.py`); the earlier searches of 6.2 had
+missed them. In (c), (d), (e) a cube contains a vertex outside its part of the pattern; (f) shows that for FLV this is
+not needed (see 7, item 1, for what this means for an order in which the patterns could be excluded). The cubes of (f)
+were built for the side 0.9999, where one edge of Q lies in a face of a cube; as cubes of side 99991/100000 they have
+room.
 
 By the remark in Section 0 the skeleton can then be covered for every side in [1999/2000, 1).
 **Consequence: no argument that looks only at vertices and edges can prove the conjecture**; the two-dimensional
@@ -176,6 +204,296 @@ alternative and the same indices, and use that the cubes are closed. ∎
 In words: in the limit s → 1, a cube with an axis along e_j cannot be the only cube that takes care of both ends of
 the chords in direction e_j. For example, if K₁⁰ = Q, then K₂⁰ ∪ K₃⁰ must contain at least one point of each pair of
 opposite boundary points {p, p + e_j} (j = 1,2,3). This is the mechanism behind the holes described in 6.3.
+
+Lemma 9 alone does not force two of the limit cubes to be translates of Q (7, item 2). The cube that tends to Q
+carries first-order information that Lemma 9 does not use:
+
+**Lemma 32 (first order).** Let Kⁿ = cₙ + Rₙ[−sₙ/2, sₙ/2]³ (sₙ < 1) tend to Q, with the axes labelled so that
+Rₙ → I. Put
+Wₙ(p) = (I − Rₙᵀ)(p − m) + Rₙᵀ(cₙ − m) with m = (1/2,1/2,1/2), so that p ∈ Kⁿ exactly when
+|(p − m)_j − Wₙ,j(p)| ≤ sₙ/2 for j = 1, 2, 3, and εₙ = max(sup_Q |Wₙ|, 1 − sₙ) → 0. After passing to a subsequence,
+Wₙ/εₙ → W uniformly on Q and (1 − sₙ)/εₙ → λ ∈ [0, 1], where W(p) = D + Ω × (p − m) is an infinitesimal rigid motion
+and (W, λ) ≠ (0, 0). If p lies on the face x_j = 0 and W_j(p) > −λ/2, or on the face x_j = 1 and W_j(p) < λ/2, then
+p ∉ Kⁿ for all large n, uniformly for p in compact subsets of these sets.
+
+*Proof.* Let ωₙ be the rotation vector of Rₙ. As Wₙ(p) − Wₙ(m) = (I − Rₙᵀ)(p − m) and I − Rₙᵀ = ω̂ₙ + O(|ωₙ|²)
+(ω̂ the matrix of ω ×), |ωₙ| ≤ Cεₙ, so (I − Rₙᵀ)/εₙ has antisymmetric limits Ω̂ and Wₙ(m)/εₙ is bounded; pass to a
+subsequence. (W, λ) ≠ (0, 0) because one of sup|Wₙ|/εₙ and (1 − sₙ)/εₙ is 1. On the face x_j = 1 the j-th condition
+reads Wₙ,j(p) ≥ (1 − sₙ)/2; divided by εₙ it tends to W_j(p) ≥ λ/2, and a strict reverse inequality at p persists
+uniformly near p. The face x_j = 0 is the same with the sign reversed. ∎
+
+**Example 33 (Lemma 9 is not enough).** Let P and P' be the reflections of Q in the planes x + y + z = 1 and
+x + y + z = 2 (unit cubes turned by 60° against Q). A direct computation shows that on each face x_j = 0 the cube P
+covers exactly the triangle {q_a + q_b ≤ 1} (q_a, q_b the other two coordinates) and on the face x_j = 1 only the
+vertex at q = (0, 0); symmetrically P' covers on x_j = 1 exactly {q_a + q_b ≥ 1} and on x_j = 0 only the vertex at
+(1, 1). So (Q, P, P') covers Q and satisfies the conclusion of Lemma 9 in all three directions for every q (one end of
+each chord lies in P or P', the other in Q), with only one translate of Q. It is nevertheless not a limit of
+coverings. Suppose K₁ⁿ → Q, K₂ⁿ → P, K₃ⁿ → P' cover Q, and apply Lemma 32 to K₁ⁿ. A point of the face x_j = 0 with
+W_j > −λ/2 lies outside K₁ⁿ for large n, so in P ∪ P' in the limit; hence W_j ≤ −λ/2 where q_a + q_b > 1, and
+likewise W_j ≥ λ/2 where q_a + q_b < 1. As W_j is continuous, λ = 0, and as W_j is affine on the square,
+W_j = c_j(1 − q_a − q_b) with c_j ≥ 0. But for a rigid motion W₁(y, z) = D₁ + Ω₂(z − 1/2) − Ω₃(y − 1/2) and
+W₂(x, z) = D₂ + Ω₃(x − 1/2) − Ω₁(z − 1/2), which forces Ω₃ = c₁ and Ω₃ = −c₂; so c₁ = c₂ = 0, likewise c₃ = 0, and
+then D = Ω = 0, contradicting (W, λ) ≠ (0, 0). (At s = 1 the vertex sets of unit cubes are not restricted by Lemma 1:
+P contains 000 and its three neighbours, which do not lie in one face.)
+
+For limit cubes that are not translates of Q two of the earlier lemmas survive at s = 1.
+
+**Lemma 34 (Diagonal Lemma at s = 1).** Let K be a closed unit cube that is not a translate of Q, and let A, B and
+the segments be as in Lemma 6 (heights [a, b], [a', b'] intersecting). Then (b − a) + (b' − a') < 1. The same holds
+with (1, −1, 0) in place of (1, 1, 0) and for the other coordinate directions.
+
+*Proof.* Follow the proof of Lemma 6 with s = 1; it uses |μ_k| ≤ 1, Σμ_k² = 2, Σc_k² = 1, Σμ_kc_k = 0.
+If all μ_k ≠ 0, steps (a)–(c) go through unchanged (in (b), (t₊c_l − ν)² ≥ 2 + t₊² − 2 = t₊²), and
+t₊ + t₋ ≤ f := ν/(1+c_l) + (1−ν)/c_l with c_l > 0 and c_l² ≥ 1 − ν². Now f < 1 exactly when c_l² > 1 − ν. For
+0 < ν < 1 this holds because 1 − ν² > 1 − ν; for ν = 1 it holds because c_l > 0. If some μ_m = 0, the other two
+satisfy |μ_i| = |μ_j| = 1. If μ_i = μ_j (say = 1), then μ_ic_i + μ_jc_j = 0 gives c_i = c_j = 0, so u_i, u_j are
+horizontal unit vectors with u·(1,1,0) = 1, i.e. {u_i, u_j} = {e₁, e₂}, and K is a translate of Q. If μ_i = −μ_j,
+then c_i = c_j =: c; if c = 0, the same argument shows that K is a translate of Q, and if c > 0 the conditions
+|μ_i + t₊c_i| ≤ 1 and |μ_j − t₋c_j| ≤ 1 (or the same with i, j exchanged) force t₊ = t₋ = 0. ∎
+
+For Q itself the sum is 2, so the bound jumps at the frame of Q; numerically its maximum over cubes turned by an angle
+θ is about 1 − θ/2 for small θ (for a rotation by θ about e₂ it is (1 + T²)/(1 + T), T = tan(θ/2)).
+
+**Lemma 35 (vertices of a unit cube).** A closed unit cube K that is not a translate of Q contains, of the vertices
+of Q, either a subset of the vertices of one face, or exactly two antipodal vertices, or exactly a vertex v and its
+three neighbours; in the last case K = P_v, the reflection of Q in the plane through the three neighbours of v (P of
+Example 33 is P₀₀₀).
+
+*Proof.* If K contains antipodal vertices v, v' of Q, these are at distance √3, the diameter of K, so they are
+opposite vertices of K. In the frame of K with origin v a point of K is Σ c_k u_k with c ∈ [0,1]³; distance 1 from v
+and √2 from v' means Σc_k² = 1 and Σ(1 − c_k)² = 2, so Σc_k = Σc_k² = 1 and c is a unit vector: the point is a vertex
+of K next to v. So if K contained a third vertex w of Q (at distance 1 from v and √2 from v', or the other way round),
+the edge of K from v to w would be w − v = ±e_j; the other two edges from v are orthogonal to e_j and add up to
+(v' − v) − (w − v), whose j-th entry is 0 and whose other two entries are ±1, which forces them to be ±e's; so K would
+be a translate of Q. If K contains three vertices pairwise at distance
+√2, the inequality in the proof of Lemma 1(ii) is an equality, which for three numbers in an interval of length 1
+means two at one end and one at the other; so in every coordinate of K's frame the three points sit at the ends of
+K's range, i.e. they are vertices of K. A cube is determined by three of its vertices that are pairwise at distance
+√2 together with the side on which its fourth such vertex lies; the two choices give Q and its reflection P_v in the
+plane of the three points, where v is the vertex of Q next to all three. P_v contains v (for v = 000 the reflection
+of 000 in x + y + z = 1 is (2/3, 2/3, 2/3) ∈ Q) and no other vertex of Q (direct check). Otherwise there is no antipodal
+pair and no such triple, and the combinatorial part of Lemma 1 puts the vertices in one face. ∎
+
+**Corollary 36 (tripod at s = 1).** Two closed unit cubes that are not translates of Q do not cover a tripod T(w).
+
+*Proof.* Take w = 000; T(000) has the seven vertices other than 111. By Lemma 35 a cube contains at most four of
+them, four only as a face of T(000) or as the set of a corner cube P_v (v ∈ {000, 100, 010, 001}), and a cube with an
+antipodal pair contains only two; so one cube, M, contains four and the other, E, the remaining three.
+(F) M contains a face, by symmetry x = 0, and E contains 100, 110, 101. The x-edges e₁₀ = {(x,1,0)} and
+e₀₁ = {(x,0,1)} lie in T(000) and are diagonally opposite. M meets them in segments containing x = 0, so by
+Lemma 34 these have total length < 1; E meets them in segments containing x = 1, total length < 1. But covering the
+two edges needs total length 2.
+(C) M = P_v. If v = 000, E contains the three neighbours of 111, so E = P₁₁₁ by Lemma 35. If v = 100 (010, 001 are
+symmetric), E contains 010, 001, 011, so E has the vertices of the face x = 0 only, or E = P₀₁₁. A direct computation
+gives: on e₁₀, P₀₀₀ and P₀₁₁ contain only the point x = 0 and P₁₁₁ and P₁₀₀ only the point x = 1; on e₀₁, P₁₀₀ contains
+only x = 1. So in the subcases (P₀₀₀, P₁₁₁) and (P₁₀₀, P₀₁₁) the interior of e₁₀ is not covered, and in the subcase
+(P₁₀₀, E with vertices in the face x = 0) the cube E would have to contain e₁₀ and e₀₁ up to their ends at x = 1,
+hence (being closed) 110 and 101, which do not lie in the face x = 0. ∎
+
+**Proposition 37 (one translate of Q and a tripod).** Let cubes K₁ⁿ, K₂ⁿ, K₃ⁿ of side sₙ < 1 (sₙ → 1) cover Q and
+converge to K₁⁰, K₂⁰, K₃⁰, where K₂⁰ and K₃⁰ are not translates of Q. Let U be the set of points of ∂Q that lie
+outside K₁ⁿ for all large n. Then the closure of U contains no tripod T(w). In particular, if K₁⁰ = Q, then in the
+first-order data (W, λ) of K₁ⁿ (Lemma 32) some W_j takes both signs on the open square, or W_j ≡ 0 and λ = 0.
+
+*Proof.* A point of U lies in K₂ⁿ ∪ K₃ⁿ for all large n, hence in K₂⁰ ∪ K₃⁰; so the closure of U lies in K₂⁰ ∪ K₃⁰,
+and Corollary 36 applies. If K₁⁰ = Q and for every j the function W_j is ≥ 0 or ≤ 0 on the square and not (≡ 0 with
+λ = 0), then by Lemma 32 the set U contains a dense subset of the face x_j = 0 (if W_j ≥ 0) or x_j = 1 (if W_j ≤ 0),
+because a non-zero affine function vanishes only on a line; these three faces form a tripod. ∎
+
+**Corollary 38 (a diagonal pair at s = 1).** If two closed unit cubes M, E, neither a translate of Q, cover two
+diagonally opposite parallel edges e, e' of Q, then one of them contains e and does not meet e', and the other
+contains e' and does not meet e.
+
+*Proof.* If M meets both edges, its two segments have total length < 1: by Lemma 34 if their height ranges intersect,
+and because they leave a gap of positive length in [0, 1] if not. If M meets only one edge, the total is at most 1,
+with equality only if M contains that edge. The same holds for E. Covering the two edges needs total length 2. ∎
+
+**Proposition 39 (one translate of Q, stronger form).** In the situation of Proposition 37 with K₁⁰ = Q, suppose that
+for every direction i the closure of U contains two diagonally opposite edges of direction i. Then we have a
+contradiction.
+
+*Proof.* By Corollary 38, for each i one of K₂⁰, K₃⁰ contains one of the two edges of direction i and the other cube
+the opposite edge. So K₂⁰ contains a whole edge of each direction and K₃⁰ the three opposite edges, and by Lemma 35 (a face contains edges of two directions only, and an antipodal pair no edge) K₂⁰ = P_v and these are
+the three edges at v; K₃⁰ contains the three opposite edges, which meet at the antipode v̄, so K₃⁰ = P_v̄. By a
+symmetry of Q (symmetries map infinitesimal rigid motions to infinitesimal rigid motions) we may take v = 000, and
+then the argument of Example 33 applies word for word: it gives λ = 0 and W_j = c_j(1 − q_a − q_b) with c_j ≥ 0 for
+every j (c_j = 0 if W_j ≡ 0), and the equations for Ω force all c_j = 0, so W = 0 and λ = 0, which is excluded. ∎
+
+The hypothesis holds when the closure of U contains a tripod (Proposition 37), and also, for example, when λ > 0 and
+the cube near Q is a rotation of Q_s about a coordinate axis (then U contains the two faces perpendicular to that
+axis). If it fails, then for some direction i each of the two diagonal pairs of i-edges has an edge that is not
+contained in the closure of U. These two edges are adjacent; up to symmetry they are {(x, 0, 0)} and {(x, 1, 0)}, and
+they contain segments, at heights x ∈ I and x ∈ J, outside the closure of U. A point outside the closure of U satisfies
+the face conditions of Lemma 32 weakly (otherwise it would lie in U), so W₂(x, 0) ≤ −λ/2 on I (face y = 0) and
+W₂(x, 0) ≥ λ/2 on J (face y = 1). As W₂(·, 0) is affine, either it changes sign, with I and J on opposite sides of its
+zero (the cube near Q keeps the lower part of one edge and the upper part of the other), or λ = 0 and W₂(·, 0) ≡ 0.
+These are the cases that Propositions 37 and 39 leave open.
+
+**Corollary 40 (the cube near Q contains no face).** If coverings converge to (K₁⁰, K₂⁰, K₃⁰) with K₁⁰ a translate of Q
+and K₂⁰, K₃⁰ not translates of Q, then K₁ⁿ contains no face of Q for all large n.
+
+*Proof.* Suppose K₁ⁿ contains the face x = 0 for infinitely many n; pass to that subsequence. By Theorem 16, K₁ⁿ does
+not meet the face x = 1, so this face lies in U. As K₁⁰ is a translate of Q, the axes of K₁ⁿ tend to the coordinate
+axes, so the widths w₂ⁿ, w₃ⁿ of Corollary 31 tend to 0 (w < tan(τ/2)). Passing to a further subsequence, Corollary 31
+gives fixed y₀, z₀ such that K₁ⁿ meets the face y = y₀ only where x ≤ 2w₂ⁿ and the face z = z₀ only where x ≤ 2w₃ⁿ.
+So U contains these two faces minus the plane x = 0, and its closure contains the tripod T((1, y₀, z₀)), against
+Proposition 37. ∎
+
+In particular, in such a limit the face of the patterns FLV and FEE belongs to one of the two turned cubes, as in all
+stored skeleton covers (6.6).
+
+So the structure of all stored skeleton covers (6.6) — one cube close to Q that covers the three faces at a vertex v,
+and two cubes turned by fixed angles — cannot persist as s → 1. Precisely: there is no sequence of coverings with
+sₙ → 1 in which two of the cubes converge to cubes that are not translates of Q and the third converges to Q with
+first-order data (W, λ) such that each W_j is ≥ 0 or ≤ 0 on its square and λ > 0 or no W_j vanishes identically.
+(The argument gives no explicit bound on s.) What remains in the limit with exactly one translate of Q are the cases
+described after Proposition 39: in some direction the cube near Q keeps segments of two adjacent parallel edges, and
+W_j changes sign along the line of their common face, or W_j vanishes there and λ = 0 (the degenerate cases need the
+next order), and by Propositions 45, 47 and Corollary 49 below only two vertex structures are left for the two turned
+cubes.
+If K₁⁰ = Q + t with all t_j ≠ 0, the faces of Q away from Q + t lie outside K₁ⁿ for large n and Proposition 37
+applies directly; a component t_j = 0 leads back to the first-order analysis in that direction. Limits with two or
+three translates of Q are not touched.
+
+Limits without a translate of Q cannot be excluded by statements at s = 1 alone:
+
+**Example 41 (three turned unit cubes cover Q).** For c ∈ {1/6, 1/2, 5/6} let K_c be the unit cube with centre
+(1/2, c, 1/2) and axes u = (21, 20, 0)/29, v = (−20, 21, 0)/29 and e₃. For a vertex p of the box
+B_c = [0,1] × [c − 1/6, c + 1/6] × [0,1] we have p − (1/2, c, 1/2) = (±1/2, ±1/6, ±1/2), so
+|u·(p − centre)| ≤ 21/58 + 20/174 = 83/174, |v·(p − centre)| ≤ 20/58 + 21/174 = 27/58 and |e₃·(p − centre)| = 1/2;
+hence B_c ⊂ K_c, and the three boxes make up Q. So three closed unit cubes, none of them a translate of Q, cover Q
+(`prisms.py` checks this exactly). The same works with any angle close to 45°; a unit square turned by 45° contains a
+1 × b rectangle for b ≤ √2 − 1, and three such squares of side 2√2/3 already cover the unit square in the plane.
+This covering is not a limit of coverings by smaller cubes, by the following consequence of Corollary 10.
+
+**Corollary 42 (a thick cube in every direction).** In a limit of coverings (Lemma 9) in which no limit cube is a
+translate of Q, every direction e_j has a limit cube that is thick in direction e_j.
+
+*Proof.* Suppose all three limit cubes have the axis e_j. Then each meets the planes x_j = h in one and the same unit
+square D_i (in the other two coordinates), whenever it meets them at all, and D_i is not parallel to the axes, as
+K_i⁰ is not a translate of Q. By Corollary 10 the two endpoints of each of the four edges of direction j lie in two
+different limit cubes, so each corner of the square [0,1]² lies in at least two of D₁, D₂, D₃. But a unit square that
+is not parallel to the axes contains at most two corners of [0,1]²: it cannot contain two opposite corners, because
+their distance √2 is its diameter, so they would be opposite vertices of it and it would be [0,1]². So the three
+squares give at most six of the eight incidences needed. ∎
+
+Back to limits with exactly one translate of Q. Lemma 9 alone already restricts the vertices and edges there:
+
+**Lemma 43 (edges, one translate).** Suppose that exactly one limit cube, K₁⁰, is a translate of Q, and put M = K₂⁰,
+E = K₃⁰. Then every chord of Q parallel to a coordinate axis has an endpoint in M ∪ E. In particular, for every
+direction j and every height h ∈ [0, 1], M ∪ E contains both points at height h of one of the two diagonal pairs of
+j-edges, and the vertices of Q in M ∪ E meet every edge of Q (they form a vertex cover of the graph of the cube).
+
+*Proof.* K₁⁰ has every e_j as an axis, so in Lemma 9 alternative (a) needs M or E, and alternative (b) needs two
+different cubes; either way an endpoint lies in M ∪ E. Chords over the boundary of the square are handled by the
+approximation in the proof of Corollary 10. For the second statement take j = 1: the four chords in the faces
+y = 0, y = 1, z = 0, z = 1 at height h have the endpoint pairs {(h,0,0), (h,0,1)}, {(h,1,0), (h,1,1)},
+{(h,0,0), (h,1,0)}, {(h,0,1), (h,1,1)}, and a set of points meeting these four pairs contains (h,0,0) and (h,1,1) or
+(h,1,0) and (h,0,1). The case h ∈ {0, 1} gives the last statement. ∎
+
+**Lemma 44 (vertices, one translate).** In the situation of Lemma 43 either
+(I) one of M, E is a corner cube P_v and the other contains v̄, or
+(II) the vertices of Q in M lie in a face F and those in E in the opposite face F'; each of the two sets contains a
+diagonal of its face, and every edge from F to F' has its endpoint in F in M or its endpoint in F' in E.
+If moreover K₁⁰ = Q with first-order data (W, λ) (Lemma 32), the vertices outside M ∪ E do not form, or contain, a
+whole tetrahedral class, and if they are an antipodal pair {u, ū}, then λ = 0 and W(u) = W(ū) = 0, i.e. W is an
+infinitesimal rotation about the diagonal uū.
+
+*Proof.* The complement of a vertex cover of the graph of the cube is independent: part of one tetrahedral class, or
+an antipodal pair (a vertex is adjacent to every vertex of the other class except its antipode). By Lemma 35 each of
+M, E contains part of the vertices of a face, exactly an antipodal pair, or a vertex and its three neighbours. If
+M = P_v, the vertices outside M are v̄ and its three neighbours, so E contains v̄ or the three neighbours of v̄, and in
+the second case E = P_v̄ by Lemma 35. If neither cube is a corner cube: two antipodal pairs leave four vertices that
+would have to form a class, while each antipodal pair has one vertex in each class; an antipodal pair and part of a
+face F leave at least three vertices of the opposite face, two of them adjacent; two parts of faces leave an edge
+unless the faces are opposite. The edges of F have both endpoints in F, where only M has vertices, so M contains a
+vertex cover of the 4-cycle of F, i.e. a diagonal; likewise for E. For the last part let v be outside M ∪ E. Then v
+has a neighbourhood in ∂Q outside the closure of U ⊆ M ∪ E (Proposition 37), so by Lemma 32 v satisfies the three
+face conditions weakly: n_k(v) W_k(v) ≥ λ/2 for k = 1, 2, 3, with n(v) = 2(v − m). For the rigid motion W,
+n(v)·W(v) = 2(v − m)·D, which sums to 0 over a tetrahedral class and changes sign under v ↦ v̄. A whole class outside
+M ∪ E therefore gives λ = 0 and W = 0 at four affinely independent points, i.e. W = 0, which is excluded; an antipodal
+pair gives λ = 0 and n_k W_k = 0 at both vertices. ∎
+
+**Proposition 45 (no corner cube with one translate).** In a limit of coverings with exactly one translate of Q among
+the limit cubes, neither of the other two limit cubes is a corner cube. So case (II) of Lemma 44 holds.
+
+*Proof.* Suppose M = P₀₀₀ (by symmetry); by Lemma 44, E ∋ 111. P₀₀₀ contains the x-edge e₀₀ = {(x,0,0)}, meets
+e₁₀ = {(x,1,0)} and e₀₁ = {(x,0,1)} only at x = 0, and does not meet e₁₁ = {(x,1,1)} (`corners.py`). Let
+H = {x : (x,1,1) ∈ E}, a closed interval containing 1. If H ≠ [0, 1], Lemma 43 forces (x,1,0) and (x,0,1) into E for
+0 < x < min H, hence 010, 001 ∈ E; together with 111 these are three vertices pairwise at distance √2, so E = P₀₁₁ by
+Lemma 35, and P₀₁₁ contains e₁₁ — a contradiction. So E contains e₁₁, and since permuting the coordinates fixes P₀₀₀
+and 111, E also contains the edges from 101 and from 110 to 111. Thus E contains 111 and its three neighbours, and
+E = P₁₁₁ by Lemma 35. The translate K₁⁰ = Q + t has to cover the triangles {q_a + q_b > 1} of the faces x_j = 0 and
+{q_a + q_b < 1} of the faces x_j = 1, which P₀₀₀ ∪ P₁₁₁ leaves free (Example 33); this forces t = 0, and Example 33
+shows that (Q, P₀₀₀, P₁₁₁) is not a limit of coverings. ∎
+
+In case (II) the first-order data of the cube near Q give more.
+
+**Lemma 46 (two free vertices at distance √2).** In the situation of Lemma 44 with K₁⁰ = Q, let u, w be vertices
+outside M ∪ E at distance √2, and let e_c be the coordinate direction in which they agree. Then λ = 0 and W = d e_c
+for some d ≠ 0 (an infinitesimal translation), and every vertex outside M ∪ E lies in the face x_c = 1 if d > 0 and
+in the face x_c = 0 if d < 0.
+
+*Proof.* By symmetry u = 000, w = 011, c = 1. The x-edges from u and w are diagonally opposite. As in the proof of
+Lemma 44, all points of these two edges near x = 0 satisfy the face conditions weakly: for x in an interval I of
+positive length, −W₂(x,0) ≥ λ/2 and −W₃(x,0) ≥ λ/2 at (x,0,0), and W₂(x,1) ≥ λ/2 and W₃(x,1) ≥ λ/2 at (x,1,1). For
+the rigid motion W, W₂(x,1) = W₂(x,0) − Ω₁ and W₃(x,1) = W₃(x,0) + Ω₁. Hence Ω₁ ≤ W₂(x,0) − λ/2 ≤ −λ and
+Ω₁ ≥ λ/2 − W₃(x,0) ≥ λ, so λ = 0, Ω₁ = 0 and W₂(x,0) = W₃(x,0) = 0 on I. Since
+W₂(x,0) = D₂ + Ω₃(x − 1/2) and W₃(x,0) = D₃ − Ω₂(x − 1/2) when Ω₁ = 0, also Ω₂ = Ω₃ = D₂ = D₃ = 0. So W = D₁e₁, and
+D₁ ≠ 0 because (W, λ) ≠ (0, 0). A vertex v outside M ∪ E satisfies n₁(v)D₁ ≥ 0. ∎
+
+**Proposition 47 (case (II): what is left).** In the situation of Lemma 44 with K₁⁰ = Q and case (II), with F the
+face x = 0, up to symmetry (and exchanging M and E) the vertex sets of M and E are one of:
+(1) all of F and all of F';
+(2) a path of three vertices of F, and all of F';
+(3) a diagonal of F, and all of F'; then λ = 0 and W = d e₁ with d < 0;
+(4) the paths {000, 001, 010} and {100, 101, 111}; then λ = 0 and W = d e₂ with d > 0.
+
+*Proof.* If M has all of F, E has a diagonal of F': all of F' (1), three vertices of F' (2, with M and E exchanged
+and x ↦ 1 − x), or exactly a diagonal (3, likewise). If M has a path of three vertices missing u ∈ F, the x-edge at u
+forces u + e₁ ∈ E. If E has all of F', this is (2). If E has exactly a diagonal of F' (through u + e₁), the vertices
+outside M ∪ E are u and the other diagonal of F', three vertices of one class at pairwise distance √2: Lemma 46
+applied to the two vertices in F' gives W = d e₁, and applied to u and one of them gives W = d' e₂ or d' e₃, so W = 0,
+which is excluded. If E has a path of three vertices missing w ∈ F', w ≠ u + e₁, the vertices outside are u and w: at
+distance √2 this is (4) up to symmetry, with Lemma 46; antipodal, Lemma 44 gives λ = 0 and W = Ω × (p − m) with
+Ω ≠ 0 parallel to w − u. In that last case, by symmetry u = 011, w = 100 and Ω = ω(1, −1, −1); on the face x = 1 then
+W₁ = ω(y − z), which is negative at points of that face arbitrarily close to w, so w is in the closure of the set of
+points eventually outside K₁ⁿ, hence in M ∪ E — a contradiction. Finally, if M has exactly a diagonal of F, the two
+other vertices of F force the opposite diagonal of F' (of the other class) into E; if E has nothing more, the four
+vertices outside form a class (excluded by Lemma 44); if E has three vertices of F', the vertices outside are three
+of one class, excluded as above; if E has all of F', this is (3), with Lemma 46 for the two vertices of F outside. ∎
+
+In (3) and (4) the first-order motion of the cube near Q is a translation, so two directions carry no first-order
+information. They carry it at the next order:
+
+**Lemma 48 (the next order).** In the situation of Lemma 32 suppose λ = 0, and let J ≠ ∅ be the set of directions j
+with W_j ≡ 0 on Q (J ≠ {1, 2, 3} since (W, λ) ≠ (0, 0)). Then after passing to a subsequence there are an
+infinitesimal rigid motion W' and λ' ∈ [0, 1] such that λ' and the W'_j (j ∈ J) are not all zero and, for j ∈ J, a
+point p on the face x_j = 0 with W'_j(p) > −λ'/2, or on the face x_j = 1 with W'_j(p) < λ'/2, lies outside Kⁿ for all
+large n (uniformly on compact subsets of these sets).
+
+*Proof.* Let ωₙ → 0 be the rotation vector of Rₙ and δₙ = Rₙᵀ(cₙ − m), so that
+Wₙ(p) = ωₙ × r + δₙ + qₙ(r) with r = p − m and a quadratic remainder qₙ(r) = O(|ωₙ|·|ωₙ × r|). Put
+ε'ₙ = max(max_{j∈J} sup_Q |Wₙ,j|, 1 − sₙ); then ε'ₙ/εₙ → 0. For j ∈ J the component Wₙ,j is an affine function of r
+whose coefficients of r_k, k ≠ j, are ±ωₙ,l (l ∉ {j, k}) up to O(|ωₙ|²), and the oscillation of an affine function
+over Q is the sum of the absolute values of its coefficients; hence |ωₙ,k| ≤ 3ε'ₙ for all k ≠ j, j ∈ J, for large n,
+and qₙ,j = o(ε'ₙ). Pass to a subsequence along which these components of ωₙ/ε'ₙ and δₙ,j/ε'ₙ (j ∈ J) converge, and
+let Ω' and D' have these limits as components (the other components, which do not enter, set to 0). Then
+Wₙ,j/ε'ₙ → W'_j := D'_j + (Ω' × r)_j uniformly for j ∈ J, (1 − sₙ)/ε'ₙ → λ', and one of the W'_j or λ' has sup norm 1.
+The face conditions follow as in Lemma 32. ∎
+
+**Corollary 49.** Cases (3) and (4) of Proposition 47 do not occur.
+
+*Proof.* In (3), W = d e₁ and λ = 0, so J = {2, 3}. The vertices 000 and 011 lie outside M ∪ E, so the points of the
+x-edges from them near x = 0 lie outside the closure of the set of points eventually outside K₁ⁿ, and they satisfy
+the face conditions of Lemma 48 weakly. The computation in the proof of Lemma 46 uses only the second and third
+components of a rigid motion and λ; with (W', λ') in place of (W, λ) it gives λ' = 0 and W'₂ ≡ W'₃ ≡ 0, which is
+excluded. In (4), W = d e₂ and J = {1, 3}; the same computation for the y-edges from 011 and 110 near y = 1 (a
+diagonal pair) gives λ' = 0 and W'₁ ≡ W'₃ ≡ 0. ∎
+
+So in the limit with exactly one translate of Q only the cases (1) and (2) of Proposition 47 are left: the two turned
+cubes contain two opposite faces F, F' of Q, or one contains F' and the other exactly a path of three vertices of F;
+the first-order data of the cube near Q are further restricted by Proposition 39 and Corollary 40.
 
 ## 5. A cube containing a face (proved)
 
@@ -538,9 +856,283 @@ bound is not sharp: numerically the largest r is about 1 − 4.8√(1−s) (6.5)
 face x = 1 with one long segment on e_A, the extreme cubes of Theorem 11. At s = 1 the cube Q gives r = 1, so the
 statement is of the same rigid kind as Theorem 11. Lemma 24 limits the reach of one cube on one edge. For two edges
 the searches of 6.5 find much more: no cube containing B, D, (1 − r, 0, 0) and (1 − r', 1, 1) with r + r' more than
-2·10⁻⁴ above the largest single reach. If "r + r' ≤ 1 for s < 1" were proved, Lemma 23 would reduce FDD to the case
-in which K₃ continues exactly one of the segments on e_A, e_C and K₂ exactly one of those on e_B, e_D: if K₃ continued
-both, ℓ_A + ℓ_C would be at most its reaches r + r' ≤ 1, and Σℓ_v ≤ 3 would contradict (5.8).
+2·10⁻⁴ above the largest single reach. The next lemma proves the weaker bound r + r' < 1, which is what FDD needs.
+
+**Lemma 25 (two reaches past a face diagonal).** Let K be a cube of side s < 1 that contains B = (1,1,0), D = (1,0,1),
+P = (1 − r, 0, 0) and P' = (1 − r', 1, 1), where r, r' ∈ [0, 1]. Then r + r' < 1. The same holds, after a symmetry of
+Q, for any face, either diagonal of it and the two edges perpendicular to the face at the other two vertices.
+
+*Proof.* Let u_k = (a_k, b_k, c_k) be the axes of K. The six differences B − D = (0,1,−1), B − P = (r,1,0),
+D − P = (r,0,1), P' − D = (−r',1,0), P' − B = (−r',0,1) and P' − P = (r − r',1,1) of the four points give, for k = 1, 2, 3,
+
+    (BD) |b_k − c_k| ≤ s,     (BP) |ra_k + b_k| ≤ s,     (DP) |ra_k + c_k| ≤ s,
+    (DP') |r'a_k − b_k| ≤ s,   (BP') |r'a_k − c_k| ≤ s,   (PP') |(r − r')a_k + b_k + c_k| ≤ s,
+
+and K contains the four points exactly when these eighteen inequalities hold. They get weaker when s grows. Since
+|B − D| = √2 is at most the diameter s√3 of K, s ≥ √(2/3) > 0.81. As in the proof of Lemma 21, Reg(ε) denotes the set
+of rotations whose matrix, after a permutation of the axes, has all off-diagonal entries of absolute value at most ε.
+
+*Far from the parallel positions.* The computer checks (`twoedge.py`, part (a)) that for every rotation outside
+Reg(3/16) the eighteen inequalities with s = 1 have no solution (r, r') ∈ [0,1]² with r + r' ≥ 1. Since the
+inequalities for s < 1 imply those for s = 1, this proves the lemma for these rotations.
+
+*Near the parallel positions.* Let the rotation lie in Reg(ε), ε = 3/16. Number the axes so that the matrix M with rows
+u_k has off-diagonal entries of absolute value at most ε, and orient them so that a₁, b₂, c₃ > 0. Then a₁, b₂, c₃ ≥
+d := √(1 − 2ε²) > 0.964, and det M ≥ d³ − 3ε² − 2ε³ > 0, so det M = 1 and every row is the cross product of the next
+two (cyclically). The reflection (y, z) ↦ (1 − y, 1 − z) exchanges B and D and the roles of r and r'; the reflection
+y ↔ z exchanges B and D and fixes P and P'. Both map Reg(ε) to itself, so we may assume r ≥ r' and |a₂| ≥ |a₃|.
+Put η = 1 − s and x₂ = 1 − b₂, so that x₂(1 + b₂) = a₂² + c₂².
+
+*Step A: if a₂ ≥ 0, then r + r' < 1/5.* By (PP')₂ and r ≥ r', c₂ ≤ s − b₂ − (r − r')a₂ ≤ x₂ − η, and by (BD)₂,
+c₂ ≥ b₂ − s = η − x₂. So |c₂| ≤ x₂ − η; in particular x₂ ≥ η, and x₂(1 + b₂) ≤ a₂² + (x₂ − η)² ≤ a₂² + x₂² − η²,
+i.e. 2b₂x₂ ≤ a₂² − η² < a₂². Hence a₂ > 0, and (BP)₂ gives r ≤ (s − b₂)/a₂ < x₂/a₂ < a₂/(2b₂) ≤ ε/(2d) < 0.098.
+So r + r' ≤ 2r < 1/5.
+
+*Step B: a₂ = −α < 0.* (i) |c₂| ≤ γα with γ < 0.347. If c₂ < 0, (BD)₂ gives |c₂| ≤ s − b₂ < x₂ ≤ (α² + ε|c₂|)/(1 + d),
+so |c₂| ≤ εα/(1 + d − ε). If c₂ ≥ 0, the cofactor b₃ = c₁a₂ − a₁c₂ = −αc₁ − a₁c₂ (from u₃ = u₁ × u₂) gives
+−b₃ ≥ dc₂ − εα and |b₃| ≤ εα + c₂, while (BD)₃ gives −b₃ ≤ s − c₃ < 1 − c₃ = (a₃² + b₃²)/(1 + c₃)
+≤ (εα + ε(εα + c₂))/(1 + d), because a₃² ≤ α² ≤ εα and b₃² ≤ ε|b₃|. Hence
+c₂ ≤ α·(ε + (ε + ε²)/(1 + d))/(d − ε/(1 + d)).
+(ii) From u₁ = u₂ × u₃, b₁ = αc₃ + a₃c₂ and c₁ = −αb₃ − b₂a₃; with |a₃| ≤ α and |b₃| ≤ α|c₁| + |c₂| ≤ α(ε + γ) this
+gives b₁ ≥ α(d − γε) > 0 and f := b₁² + c₁² ≤ Fα² with F := (1 + γε)² + (1 + ε(ε + γ))² < 2.35.
+(iii) By (BP)₁, r ≤ (s − b₁)/a₁ = (s − b₁)(1 − f)^{−1/2} ≤ (s − b₁)(1 + κ'f) ≤ s − α(d − γε) + κ'Fεα, where
+f₀ := Fε², κ' := ((1 − f₀)^{−1/2} − 1)/f₀ < 0.534 (the chord of the convex function (1 − f)^{−1/2} on [0, f₀]), and
+0 < s − b₁ ≤ 1.
+(iv) (DP')₂ reads r'α + b₂ ≤ s, so r' ≤ (x₂ − η)/α, and x₂ = (α² + c₂²)/(1 + b₂) ≤ α²(1 + γ²)/m, where
+m := 2 − ε²(1 + γ²)/(1 + d) ≤ 2 − x₂ = 1 + b₂.
+Adding (iii) and (iv),
+
+    r + r' ≤ s − α·[d − (γ + κ'F)ε − (1 + γ²)/m] − η/α ≤ s − 0.099α − η/α < s.
+
+So in Reg(3/16) even r + r' < s. ∎
+
+*What the computer checks* (`twoedge.py`, about a minute, run by `verify.sh`). (a) A branch and bound over all
+rotations at s = 1, with the four quaternion charts of `pathcube.py`. For a box of rotations, interval bounds of the
+entries give, from the axes whose first component a_k has a fixed sign, intervals for r (from (BP), (DP)), for r'
+(from (DP'), (BP')) and for r − r' (from (PP')); (BD) and (PP') are then checked on all three axes. The box is excluded
+if these intervals are inconsistent or show r + r' < 1 (using r + r' ≤ r_max + r'_max, 2r_max − (r − r')_min and
+2r'_max + (r − r')_max), accepted if it lies in Reg(3/16), and bisected otherwise. The interval arithmetic is in double
+precision with every result rounded outwards (`math.nextafter`); the box corners are dyadic and exact. The result is
+653760 excluded boxes and 11980 boxes in Reg(3/16), the smallest of side 2⁻⁸. The same branch and bound in exact
+rational arithmetic (`twoedge.py exact 3/16`, about 15 minutes, not part of `verify.sh`) gives exactly the same
+numbers (`logs/twoedge_exact.log`). (b) The constants of Steps A and B, as rational bounds.
+
+*Remarks.* The local step uses only (BD)₂, (BD)₃, (PP')₂, (BP)₁, (BP)₂ and (DP')₂. Lemma 25 is far from sharp in the
+middle: numerically the largest r + r' is the largest single reach plus at most 2·10⁻⁴, and for r = r' = 0.3 no cube
+of side below 1 was found (6.5). What the lemma gives for FDD is:
+
+**Corollary 26.** In an FDD covering, K₃ continues the segment of K₂ on exactly one of the edges e_A, e_C, and K₂ the
+segment of K₃ on exactly one of e_B, e_D. Up to the symmetries of the square A B C D that keep its two diagonals, K₃
+continues the segment on e_A and K₂ the one on e_D; then ℓ_B = ρ_B, ℓ_C = ρ_C and
+
+    ρ_C + ℓ_D + ℓ_A + ρ_B ≥ 3 + (2/5)√(1−s),    ℓ_A, ℓ_D ≤ 1 − √(1−s),    ρ_B + ρ_C ≥ 1 + (12/5)√(1−s),
+
+and the two pieces that each cube adds to the segment of the other have total length
+
+    (ℓ_A − ρ_A) + (ℓ_D − ρ_D) ≥ 1 + (2/5)√(1−s) + 2(1−s).
+
+*Proof.* If K₃ continued both segments, the far ends (1 − ℓ_A, 0, 0) and (1 − ℓ_C, 1, 1) of the two longest segments
+would lie in K₃: if such an end were in K₂, then K₂, which contains A and C, would contain the whole segment, and
+ℓ_v = ρ_v. Lemma 25 would give ℓ_A + ℓ_C < 1, so Σℓ_v < 3, against (5.8). With Lemma 23, K₃ continues exactly one of
+the two segments, and in the same way K₂. The reflection y ↔ z exchanges B and D and fixes A and C; the reflection
+(y, z) ↦ (1 − z, 1 − y) exchanges A and C and fixes B and D; they bring the two continued segments to e_A and e_D.
+Then ℓ_B = ρ_B and ℓ_C = ρ_C, and (5.8) is the first inequality. Lemma 24 for K₃ (diagonal B, D, point (1 − ℓ_A, 0, 0))
+and for K₂ (diagonal A, C, point (1 − ℓ_D, 0, 1)) gives the second, and the first two give the third. For the last,
+Lemma 6 gives ρ_A + ρ_C ≤ s (segments of K₂ on e_A and e_C, both containing the points with x = 1) and ρ_B + ρ_D ≤ s
+(segments of K₃ on e_B and e_D), so the first inequality gives
+(ℓ_A − ρ_A) + (ℓ_D − ρ_D) = Σℓ_v − (ρ_A + ρ_C) − (ρ_B + ρ_D) ≥ 3 + (2/5)√(1−s) − 2s. ∎
+
+So in an FDD covering, after a symmetry: K₂ contains A, C and the segment [1 − ρ_C, 1] of e_C and covers e_D from
+1 − ℓ_D up to the point 1 − ρ_D where the segment of K₃ begins; K₃ contains B, D and the segment [1 − ρ_B, 1] of e_B and
+covers e_A from 1 − ℓ_A up to 1 − ρ_A; K₂ ∪ K₃ covers the four edges of the face x = 1 (Corollary 18). Since each of the
+four numbers ρ_C, ℓ_D, ℓ_A, ρ_B is at most 1, every two of them add up to at least 1 + (2/5)√(1−s); and the piece
+[1 − ℓ_A, 1 − ρ_A] of e_A covered by K₃ and the piece [1 − ℓ_D, 1 − ρ_D] of e_D covered by K₂, which lie on the two
+opposite edges of the face y = 0, have total length more than 1. We call this the *remaining case* of FDD; Theorem 28
+below shows that it does not occur. The edges of the face x = 1 are essential: two cubes of Lemma 21 type, K₂ with
+its rectangle on the face z = 1 and extra vertex A and K₃ with its rectangle on the face z = 0 and extra vertex D,
+satisfy all the other conditions above, with Σℓ_v = 3.376 at s = 0.9999, but each meets the edge BC only in its own
+end point (`twopath.py`, variant 3).
+
+### 5.10 Pattern FDD is impossible
+
+The edge BC of the face x = 1 is covered by K₂ ∪ K₃, so its midpoint lies in K₂ or in K₃. The next lemma says what
+this costs the cube that contains it.
+
+**Lemma 27 (half an edge of the face).** Let K be a cube of side s < 1 that contains A = (1,0,0), C = (1,1,1), the
+midpoint M = (1,1,1/2) of the edge from C to B, the segment {(x,1,1) : 1 − ρ ≤ x ≤ 1} of e_C and a segment
+{(x,0,1) : 1 − ℓ ≤ x ≤ 1 − m} of the line of e_D, where 0 ≤ ρ ≤ 1 and 0 ≤ m ≤ ℓ ≤ 1. Then
+
+    ρ + (ℓ − m) < 1.
+
+So a cube that contains a face diagonal AC and the half of the edge CB next to C meets the two x-edges e_C, e_D of the
+side face z = 1 in total length less than 1, as long as its piece of e_C ends at C.
+
+*Proof.* Put P = (1 − ρ, 1, 1), D₁ = (1 − ℓ, 0, 1), D₂ = (1 − m, 0, 1), T = ρ + ℓ − m and η = 1 − s. K contains the six
+points A, C, M, P, D₁, D₂ exactly when |u·(X − Y)| ≤ s for every axis u = (a, b, c) and every pair X, Y; for a pair,
+u·(X − Y) = ±aF + b·Δy + c·Δz, where F is one of ρ, ℓ, m, ℓ − ρ, m − ρ, ℓ − m. The conditions get weaker when s grows.
+
+*Far from the parallel positions* (computer, `halfedge.py`, part (a)). Every rotation satisfies one of: (i) at s = 1
+the conditions have no solution, or all solutions have T < 1; (ii) the rotation lies in Reg(1/8); (iii) it has an
+axis u = (a, b, c) with |a|, |c| ≤ δ := 1/30, and all solutions at s = 1 have max(ρ, ℓ) + C_δδ < 1, where C_δ < 2.72 is
+the constant of the next paragraph. In case (i) the lemma follows by monotonicity in s, in case (iii) from the next
+paragraph (max(ρ, ℓ) can only decrease when s decreases), in case (ii) from the local step below.
+
+*An axis near ±e₂.* Let u = (a, b, c) be an axis with |a|, |c| ≤ δ, oriented so that b > 0; then b ≥ d_δ := √(1 − 2δ²).
+Put x = 1 − b, so that x(1 + b) = a² + c². The pairs C − A, M − D₁, M − D₂, C − D₁ and P − D₂, which have Δy = 1, give
+
+    c ≤ x − η,   aℓ − c/2 ≤ x − η,   am − c/2 ≤ x − η,   aℓ ≤ x − η,   a(m − ρ) ≤ x − η.               (5.9)
+
+If a = 0, then x ≥ η > 0 and |c| ≤ 2(x − η) < 2x, so x(1 + b) = c² < 4x², i.e. 1 + b < 4x, which is absurd. If a > 0,
+then |c| ≤ 2x, so x(1 + b) ≤ a² + 4x², i.e. x(2 − 5x) ≤ a², hence x ≤ a²/(5d_δ − 3) and ℓ ≤ x/a ≤ δ/(5d_δ − 3) < 0.52δ.
+If a < 0, then |c| ≤ 2x + 2|a| and x ≤ (a² + δ|c|)/(1 + d_δ) give |c| ≤ K|a| with K = (q + 2)/(1 − q), q = 2δ/(1 + d_δ),
+and ρ − m ≤ x/|a| ≤ C_δδ with C_δ := (1 + K²)/(1 + d_δ) < 2.72. In both cases T = ρ + ℓ − m ≤ max(ρ, ℓ) + C_δδ.
+
+*Near the parallel positions.* Let the rotation lie in Reg(ε), ε = 1/8. Number the axes so that the matrix with rows
+u_k = (a_k, b_k, c_k) has off-diagonal entries of absolute value at most ε, and orient them so that a₁, b₂, c₃ > 0.
+As in Lemma 25, a₁, b₂, c₃ ≥ d := √(1 − 2ε²) > 0.984, the determinant is 1, and every row is the cross product of the
+next two; f := b₁² + c₁² ≤ 2ε² and 1/a₁ = (1 − f)^{−1/2} ≤ 1 + κ'f with κ' := ((1 − 2ε²)^{−1/2} − 1)/(2ε²) < 0.513.
+Put x₂ = 1 − b₂ and x₃ = 1 − c₃. Besides (5.9) for u = u₂ we use
+
+    b₃ ≤ x₃ − η (C − A),   −a₃ℓ ≤ x₃ − η (D₁ − A),   −a₃m ≤ x₃ − η (D₂ − A),   b₃ − a₃ρ ≤ x₃ − η (P − A)   on u₃,
+    a₁ρ ≤ s + b₁ + c₁ (P − A),   a₁ℓ ≤ s − b₁ (C − D₁),   a₁ℓ ≤ s + c₁ (D₁ − A)   on u₁,
+
+the relations b₁ = c₂a₃ − a₂c₃, c₁ = a₂b₃ − b₂a₃, b₃ = c₁a₂ − a₁c₂ and u₂·u₃ = 0, and T ≤ ρ + ℓ, T = (ρ − m) + ℓ.
+In the bounds below for ρ and ℓ via u₁, the right sides lie in [0, 1], so dividing by a₁ costs at most κ'f. By the
+previous paragraph a₂ ≠ 0.
+
+Case I: a₂ > 0. As there, |c₂| ≤ 2x₂, x₂ ≤ k₂a₂² with k₂ := 1/(5d − 3) < 0.521, and ℓ ≤ k₂a₂.
+(I-A) a₃ ≥ 0. Then b₁ + c₁ = −a₂(c₃ − b₃) − a₃(b₂ − c₂) ≤ −(d − ε)(a₂ + a₃), and |b₁| ≤ a₂(1 + 2k₂ε²), |c₁| ≤ εa₂ + a₃
+give f ≤ F₁(a₂ + a₃)² with F₁ = (1 + 2k₂ε²)² + ε². So T ≤ ρ + ℓ ≤ s − (a₂ + a₃)(d − ε − 2εκ'F₁ − k₂) < s.
+(I-B) a₃ = −β < 0. From u₂·u₃ = 0, b₃ = (a₂β − c₂c₃)/b₂, so b₃ ≥ a₂β − 2k₂a₂²/d and |b₃| ≤ (a₂β + 2k₂a₂²)/d, and the
+bound for P − A on u₃ becomes βρ ≤ x₃ − b₃ ≤ (β² + b₃²)/(1 + d) − a₂β + 2k₂a₂²/d. If β ≥ a₂, this gives ρ < 0.075 and
+T ≤ ρ + ℓ < 0.14. If β ≤ a₂/4, then b₁ + c₁ = −a₂(c₃ − b₃) + β(b₂ − c₂) ≤ −a₂(d − ε²(1/4 + 2k₂)/d − (1 + 2k₂ε²)/4) and
+f ≤ F₄a₂² with F₄ = (1 + k₂ε²/2)² + (ε + 1/4)², so T ≤ s − a₂(d − ε²(1/4 + 2k₂)/d − (1 + 2k₂ε²)/4 − κ'F₄ε − k₂) < s.
+If a₂/4 < β < a₂, the bound for βρ gives ρ < 0.49 and T < 0.55.
+Case II: a₂ = −α < 0. By (5.9) for u₂, ρ − m ≤ (x₂ − η)/α, c₂ ≤ x₂ − η and −c₂ ≤ 2(x₂ − η) + 2αm.
+(II-A) c₂ ≥ −α/2. Then |c₂| ≤ α/2 (if c₂ > 0, then c₂ < x₂ ≤ (α² + c₂²)/(1 + d) gives c₂ < α²/(1 + d − ε)), so
+x₂ ≤ (5/4)α²/(1 + d) and ρ − m ≤ (5/4)α/(1 + d). If |a₃| ≤ α: b₁ = c₂a₃ + αc₃ ≥ α(d − ε/2) and f ≤ F₂α² with
+F₂ = (1 + ε/2)² + (1 + ε)², so T ≤ s − α(d − ε/2 − (5/4)/(1 + d) − κ'F₂ε) < s. If a₃ > α: c₁ = −αb₃ − b₂a₃ ≤ αε − da₃
+and f ≤ F₂a₃², so T ≤ s − a₃(d − (5/4)/(1 + d) − ε − κ'F₂ε) < s. If a₃ < −α: |b₃| = |αc₁ + a₁c₂| ≤ α(ε + 1/2), and
+the bound for D₁ − A on u₃ gives ℓ ≤ x₃/|a₃| ≤ |a₃|(1 + (ε + 1/2)²)/(1 + d) < 0.09, so T < 0.17.
+(II-B) c₂ < −α/2. From −c₂ ≤ 2x₂ + 2αm and x₂ ≤ (α² + ε|c₂|)/(1 + d) we get |c₂| ≤ α(q₂ + 2m)/(1 − q₂), q₂ = 2ε/(1 + d),
+hence m > m₀ := ((1 − q₂)/2 − q₂)/2 > 0.155, and also |c₂| ≤ K₁α with K₁ = (q₂ + 2)/(1 − q₂). Next
+b₃ = −αc₁ − a₁c₂ ≥ α(d/2 − ε) > 0, and b₃ < x₃ ≤ (a₃² + b₃²)/(1 + c₃) gives a₃² > b₃(1 + d − ε) ≥ q'α with
+q' := (d/2 − ε)(1 + d − ε). If a₃ < 0, the bound for D₂ − A on u₃ gives |a₃|m < (a₃² + b₃²)/(1 + d), hence
+m < |a₃|/(1 + d) + b₃^{3/2}/((1 + d)√(1 + d − ε)) ≤ ε/(1 + d) + ε^{3/2}/((1 + d)√(1 + d − ε)) < 0.08 < m₀, a
+contradiction. If a₃ > 0, then c₁ ≤ −da₃, α < a₃²/q' ≤ (ε/q')a₃, ρ − m ≤ α(1 + K₁²)/(1 + d) and
+f ≤ F₅a₃² with F₅ = (ε + ε/q')² + (1 + ε²/q')², so T ≤ s − a₃(d − κ'F₅ε − (1 + K₁²)ε/((1 + d)q')) < s.
+
+In every case the bracket is positive and the small values are below 4/5 < √(2/3) ≤ s (the diameter of K is at least
+|A − C| = √2); `halfedge.py`, part (c), recomputes all these constants as rational bounds. So T < s in Reg(1/8). ∎
+
+*What the computer checks* (`halfedge.py`, about five minutes, run by `verify.sh`). (a) The branch and bound of
+`twoedge.py` with six forms instead of two: for a box of rotations, the axes whose first component a has a fixed
+sign give intervals for the six forms; T is bounded by its six expressions ρ + ℓ − m, ρ + (ℓ − m), ℓ − (m − ρ),
+(ℓ − ρ) + 2ρ − m, 2ℓ − m − (ℓ − ρ), 2(ℓ − m) − (ℓ − ρ) + m; on the axes where a may vanish every pair is checked with
+the forms in their intervals; and an axis with |a|, |c| ≤ 1/30 on the whole box allows the test of case (iii).
+Outward-rounded double precision as in `twoedge.py`. Result: 841994 excluded boxes, 9195 boxes in Reg(1/8), 849141
+splits, smallest box side 2⁻¹⁰. The same branch and bound in exact rational arithmetic (`halfedge.py exact`, about 40 minutes,
+not part of `verify.sh`) also decides every box: 841989 excluded, 9196 in Reg(1/8), 849137 splits, smallest side 2⁻¹⁰
+(`logs/halfedge_exact.log`); the counts differ slightly from the floating-point run because the exact bounds are a
+little sharper. (b), (c): the constants above.
+
+*Remarks.* Numerically the largest T is about 1 − 2.7√(1−s) (`logs/remlp.log`-type searches, 6.5): a cube that
+almost contains the face x = 1 with a long segment at C. So the bound 1 is sharp as s → 1, as in Theorem 11. At s = 1
+the lemma fails in two ways: the cube Q itself, and the cubes with one axis along e₂ and the other two turned by θ in
+the plane y = 0, which give T = 2(1 − sin θ)/cos θ > 1 for θ < 36.87°, because both e_C and e_D then lie in the same
+slab of width 1. For s < 1 the axis near e₂ must tilt, and the tilt costs one of ℓ and ρ − m (the paragraph on an
+axis near ±e₂). Without M the statement is false: a path cube on the face z = 1 has T close to 2.
+
+**Theorem 28 (pattern FDD is impossible).** If three cubes of side < 1 cover Q, no two of them contain the two
+diagonals of one face while the third contains the opposite face. In particular pattern 3 of Lemma 2 does not occur.
+
+*Proof.* Suppose K₁ contains the face x = 0, K₂ contains A and C, and K₃ contains B and D. By Corollary 26, after a
+symmetry, K₃ continues the segment of K₂ on e_A, K₂ continues that of K₃ on e_D, and
+
+    ρ_C + ℓ_D + ℓ_A + ρ_B ≥ 3 + (2/5)√(1−s),   ρ_A + ρ_C ≤ s,   ρ_B + ρ_D ≤ s                         (5.10)
+
+(the last two by Lemma 6). By Corollary 18, K₂ ∪ K₃ covers the edge BC; K₂ ∩ BC and K₃ ∩ BC are segments that contain
+C and B, so the midpoint M = (1,1,1/2) lies in K₂ or in K₃.
+If M ∈ K₂: K₂ contains A, C, M, the segment [1 − ρ_C, 1] of e_C and the segment [1 − ℓ_D, 1 − ρ_D] of e_D, so
+Lemma 27 gives ρ_C + ℓ_D − ρ_D < 1. But by (5.10) and ℓ_A ≤ 1,
+ρ_C + ℓ_D − ρ_D ≥ ρ_C + ℓ_D + ρ_B − s ≥ 3 + (2/5)√(1−s) − ℓ_A − s ≥ 2 − s > 1.
+If M ∈ K₃: the reflection z ↦ 1 − z maps K₃ to a cube that contains C, A, M, the segment [1 − ρ_B, 1] of e_C (the
+image of e_B) and the segment [1 − ℓ_A, 1 − ρ_A] of the line of e_D (the image of e_A). Lemma 27 gives
+ρ_B + ℓ_A − ρ_A < 1, while ρ_B + ℓ_A − ρ_A ≥ ρ_B + ℓ_A + ρ_C − s ≥ 3 + (2/5)√(1−s) − ℓ_D − s ≥ 2 − s > 1. ∎
+
+Together with Corollary 12, two of the seven patterns of Lemma 2 are now excluded: FF and FDD. The proof of
+Theorem 28 uses Corollary 18, Theorem 19 (through (5.8)), Lemma 6, Lemma 23, Lemma 25 and Lemma 27; Lemmas 21 and 24
+are not needed for it.
+
+### 5.11 Traces on opposite faces
+
+Lemma 9 is a statement about limits. At a fixed side s < 1 its content is the following elementary bound, which
+explains the holes of 6.3 but is not used in any exclusion so far.
+
+**Lemma 29 (traces on opposite faces).** Let K be a cube of side s < 1 and j ∈ {1, 2, 3}. Let τ be the angle between
+e_j and the axis of K closest to it, and put w = (s − cos τ)/sin τ if cos τ ≤ s and w = 0 otherwise (so w < tan(τ/2)).
+Identify the two faces of Q perpendicular to e_j with [0,1]², and let T⁰, T¹ be the traces of K on them. Then
+(a) T⁰ ∩ T¹ lies in a strip of width w (it is empty if w = 0), and the areas satisfy |T⁰| + |T¹| ≤ 1 + √2·w;
+(b) if K contains the rectangle {(x, 0, z) : a ≤ x ≤ b, 0 ≤ z ≤ 1} (j = 3, ℓ = b − a > 0) and w ≤ (√3/2)ℓ, then T⁰ or
+    T¹ lies in the strip {y ≤ 2w/ℓ} along the edge y = 0 of the square.
+
+*Proof.* (a) A point q lies in T⁰ ∩ T¹ exactly when K contains both ends of the chord of Q over q, hence, by convexity,
+the whole chord; by Lemma 8 these q lie in a strip of width w. The strip meets [0,1]² in area at most √2·w, so
+|T⁰| + |T¹| = |T⁰ ∪ T¹| + |T⁰ ∩ T¹| ≤ 1 + √2·w. (b) Both traces contain the segment [a, b] × {0}. Suppose p ∈ T⁰ and
+q ∈ T¹ have y-coordinates p_y, q_y > 0. The triangle with base [a, b] × {0} and apex p lies in T⁰ (convexity), and over
+the midpoint m of the base it has height at least p_y·ℓ/2 (if the apex lies over the base, at least p_y/2; otherwise
+the apex is at horizontal distance at most 1 from the far end of the base). The same holds for q and T¹. So T⁰ ∩ T¹
+contains the base and the vertical segment of height h = min(p_y, q_y)·ℓ/2 over m, hence the triangle they span. Its
+smallest width is h if h ≤ (√3/2)ℓ and larger than (√3/2)ℓ otherwise; since it lies in a strip of width w ≤ (√3/2)ℓ,
+h ≤ w, i.e. min(p_y, q_y) ≤ 2w/ℓ. So T⁰ or T¹ has no point with y > 2w/ℓ. ∎
+
+For a cube close to Q (τ of order √(1−s)) the strip has width of order √(1−s), so such a cube covers, up to this width,
+at most one unit of area on each pair of opposite faces, and by (b) it covers essentially only one of the two faces
+next to a long rectangle it contains. `traces.py` lists, for the six covers of Proposition 5, the traces of every
+cube (6.3).
+
+### 5.12 Two cubes and the three faces at a vertex
+
+For a vertex w of Q let T(w) be the union of the three faces of Q that contain w (a "tripod" of faces). Its seven
+vertices are all vertices of Q except the one opposite to w.
+
+**Corollary 30 (tripod).** Two cubes of side s < 1 do not cover T(w). More precisely, if they contain the seven
+vertices of T(w), then T(w) contains three parallel edges of Q of which the two cubes leave uncovered a total length
+of more than (1 − s) + (2/5)√(1−s).
+
+*Proof.* By symmetry w = 000. Let K_a, K_b contain the seven vertices other than 111. By Lemma 1 each cube contains at
+most four vertices, and four only if they are the vertices of a face, so one of them, say K_a, contains the four
+vertices of a face that does not contain 111, i.e. of one of the three faces of T(000). T(000) is invariant under
+permutations of the coordinates, so we may assume that this face is x = 0; by convexity K_a contains it, and K_b
+contains the other three vertices 100, 110, 101. The x-edges e₀₀, e₁₀, e₀₁ at (y, z) = (0,0), (1,0), (0,1) lie in
+T(000). By Theorem 19, K_a meets the four x-edges in total length at most 1 − (2/5)√(1−s). K_b meets e₁₀ and e₀₁ in
+segments that both contain the points with x = 1, and these two edges are diagonally opposite (offset (0, −1, 1)), so
+by Lemma 6 the two segments have total length at most s; K_b ∩ e₀₀ has length at most 1. So the two cubes cover at
+most 2 + s − (2/5)√(1−s) of the total length 3 of e₀₀ ∪ e₁₀ ∪ e₀₁. ∎
+
+So in a covering of Q by three cubes of side < 1, each of the eight tripods T(w) needs all three cubes. The point of
+the statement is how it fails when the closed tripod is replaced by a slightly smaller set: the next corollary shows
+that a cube that contains a face and is close to Q leaves exactly such a set to the other two cubes.
+
+**Corollary 31 (a face cube leaves a tripod to the other two cubes).** Let K₁ be a cube of side s < 1 that contains
+the face x = 0, and for j = 2, 3 let w_j be the width of Lemma 29 for K₁ and the direction e_j. Then there are
+y₀, z₀ ∈ {0, 1} such that every point of K₁ on the face y = y₀ has x ≤ 2w₂, every point of K₁ on the face z = z₀ has
+x ≤ 2w₃, and (Theorem 16) K₁ does not meet the face x = 1. Consequently, if K₁, K₂, K₃ cover Q, then K₂ ∪ K₃ covers
+the face x = 1, the part of the face y = y₀ with x > 2w₂ and the part of the face z = z₀ with x > 2w₃: the tripod
+T((1, y₀, z₀)) without two strips along the face x = 0.
+
+*Proof.* The closest axis to e_j makes an angle τ ≤ arccos(1/√3) with e_j, so w_j < tan(τ/2) < 0.52 < √3/2. Apply
+Lemma 29(b) to K₁, with the coordinates permuted so that the rectangle is the face x = 0 itself (ℓ = 1): for j = 3
+one of the traces of K₁ on z = 0, z = 1 lies in {x ≤ 2w₃}, and for j = 2 one of the traces on y = 0, y = 1 lies in
+{x ≤ 2w₂}. The rest is Theorem 16. ∎
+
+For a cube that contains a face and is tilted against Q by an angle of order √(1−s), w₂ and w₃ are of order √(1−s)
+(Lemma 29), so the other two cubes must cover the tripod at a vertex of the opposite face up to two strips of width
+O(√(1−s)); by Corollary 30 they cannot cover the whole closed tripod, so they depend on these strips. In the best
+near-cover with three cubes close to Q (6.6, s = 0.9999) the cube that contains the face x = 0 is of this kind, and
+its uncovered edge length (about 3.2√(1−s)) lies on the face x = 1 of that tripod. In the skeleton covers of
+Proposition 5 the cube close to Q does not contain a face, but it covers the three faces at a vertex up to thin strips
+in the same way, and the large hole lies on a face of the opposite tripod (6.6).
 
 ## 6. Numerical evidence (not proved)
 
@@ -564,12 +1156,12 @@ slightly. Smallest uncovered length found:
 | pattern | s = 0.9995 | remark |
 |---|---|---|
 | 0 FF– | 0.063 | impossible (Corollary 12) |
-| 1 FLV | 0.063 | |
+| 1 FLV | 0.063 | **0**: exact certificate, Proposition 5(c) (built by `flvcover.py`; this search did not find it) |
 | 2 FEE | **0** | exact certificate, Proposition 5(a) |
-| 3 FDD | 0.71 | |
+| 3 FDD | 0.71 | impossible (Theorem 28) |
 | 4 LLE(a) | 0.0075 | **0** at s = 0.9999, exact certificate, Proposition 5(b); at s = 0.9995 the search also returned skeleton covers of type FEE |
-| 5 LLD | 0.036 | |
-| 6 LLE(b) | 0.063 | |
+| 5 LLD | 0.036 | **0**: exact certificate, Proposition 5(d) (found by `skelsearch.py`) |
+| 6 LLE(b) | 0.063 | **0** at s = 0.9999: exact certificate, Proposition 5(e) (found by `lleblp.py`; not by this search) |
 
 The value 0.063 = 2√(2(1−s)) belongs to a family that recurs in all searches: two flat cubes almost parallel to Q and
 a third cube containing a face (`configs/near_degenerate_s0.9995.json`). Its gap tends to 0 with 1−s but is not 0.
@@ -587,25 +1179,34 @@ configuration then belongs to other patterns as well:
 | pattern | weight 20 (table above) | weight 10⁴ |
 |---|---|---|
 | 0 FF– | 0.063 | 0.214 |
-| 1 FLV | 0.063 | 0.225; **0.104** from a targeted start (`configs/flv_strict_s0.9995.json`) |
+| 1 FLV | 0 | 0.225; 0.104 from a targeted start (`configs/flv_strict_s0.9995.json`); **0** by Proposition 5(c) |
 | 2 FEE | 0 | 0.022 (0 exists, Proposition 5(a)) |
-| 3 FDD | 0.71 | 1.036 (far from the smallest gap: see 6.5) |
-| 5 LLD | 0.036 | 0.030 |
-| 6 LLE(b) | 0.063 | 0.292 (one cube contains the face z = 1, so this is also an FEE configuration) |
+| 3 FDD | 0.71 | 1.036 (far from the smallest gap: see 6.5; impossible by Theorem 28) |
+| 5 LLD | 0 | 0.030; **0** by Proposition 5(d) |
+| 6 LLE(b) | 0 | 0.292 (one cube contains the face z = 1, so this is also an FEE configuration); 0.218 with `skelsearch.py`; **0** at s = 0.9999 by Proposition 5(e) |
 
 The FF value 0.214 agrees with the lower bound above, so for FF the argument of Corollary 12 is sharp on the edges.
-For FLV the 30-run search missed the configuration with 0.104 (a moderate face-cube, the path-cube lying along the
-face y = 0, and an almost parallel cube containing 110 and 111), so none of these values should be read as a lower
-bound. The FDD value is far off: 6.5 gives FDD configurations with uncovered skeleton length 0.744, 0.380, 0.202, 0.111
-at s = 1 − 10⁻³, 1 − 10⁻⁴, 1 − 10⁻⁵, 1 − 10⁻⁶, about 3.5(1−s)^{1/4}. Apart from FF, no pattern is known to keep a gap
-as s → 1: FEE and LLE(a) have skeleton covers, the values found for FLV and LLD at s = 0.9995 are 4.7 and 1.3 times
-√(1−s), FDD has the family just mentioned, and for LLE(b) the strict search returned an FEE configuration, so no value
-specific to LLE(b) is known. For FF, Theorem 19 proves a gap of at least (4/5)√(1−s); the value found, 0.214, is about
-9.6√(1−s).
+For FLV and LLD the searches missed the skeleton covers of Proposition 5(c), (d), so none of these values should be
+read as a lower bound. In both covers a cube contains a vertex outside its part of the pattern: in (c) the cube of the
+vertex 111 also contains 110, which makes the configuration one of type FEE as well; in (d) the path cube 100, 110, 111
+also contains 101, i.e. the face x = 1, which makes it one of type FLV as well. The FDD value is far off: 6.5 gives FDD
+configurations with uncovered skeleton length 0.744, 0.380, 0.202, 0.111 at s = 1 − 10⁻³, 1 − 10⁻⁴, 1 − 10⁻⁵, 1 − 10⁻⁶,
+about 3.5(1−s)^{1/4}. Apart from FF and FDD, which are excluded, no pattern is known to keep a gap as s → 1: FEE,
+LLE(a), FLV, LLD and LLE(b) have skeleton covers. For LLE(b) the cover was hard to find: `skelsearch.py` (150 runs)
+gives 0.218 at s = 0.9995. `lleblp.py` fixes the natural covering structure: the x-edges at (y,z) = (0,0), (0,1), (1,0)
+are covered by the two path cubes from their ends and by the third cube in the middle of one of them (the third cube
+cannot meet the x-edge at (0,0) at all, by Lemma 6, since it contains the whole x-edge at (1,1)), and the edges at 011
+and 111 by the third cube from 011, 111 and by a path cube from the other end. For given rotations it solves a linear
+program for the largest common overlap m, and it searches the rotations. At s = 0.9995 the best m found is −0.0115
+(40 runs, `logs/lleblp_s0.9995.log`; a local refinement gives −0.0114): with those rotations every placement leaves a
+gap of at least 0.0114 on some edge, and the best one leaves gaps of that size on seven edges at once. Started from
+these rotations at s = 0.9999, the search finds m = +0.0086, i.e. a skeleton cover; rebuilt with room for an exact
+check, this is Proposition 5(e) (the steps are listed in the docstring of `lleblp.py`). (In the cover the third cube is a path cube 001, 011, 111, so it is also an LLE(a) configuration.)
+For FF, Theorem 19 proves a gap of at least (4/5)√(1−s); the value found, 0.214, is about 9.6√(1−s).
 
 ### 6.3 The holes
 
-Both skeleton covers leave one macroscopic hole in a face (uncovered area computed by polygon clipping, `exact.py`):
+The skeleton covers (a), (b) of Proposition 5 leave one macroscopic hole in a face (uncovered area computed by polygon clipping, `exact.py`):
 
 - FEE, s = 0.9995: 8.6 % of the face z = 1 (`figures/fee-hole.png`). Minimising the area from there gives 6.35 %,
   at the price of a gap of 7·10⁻⁶ in the skeleton (`configs/fee_area_polished_s0.9995.json`).
@@ -617,6 +1218,10 @@ and over most of the hole no other cube reaches either end of the chords perpend
 almost parallel cube covers only one of the two ends — the situation that Lemma 9 forbids in a limit of coverings.
 The hole does not close as s approaches 1: for the stored FEE configurations it is 8.6 % at s = 0.9995 and 8.2 % at
 s = 0.9998 (`configs/fee_skeleton_cover_s0.9998.json`).
+At fixed s this is Lemma 29: in the FEE cover the cube near Q covers 95.6 % of the face z = 0, so by Lemma 29(a) it can
+cover at most 1 + √2·w − 0.956 = 0.048 of the face z = 1 (w = 0.003 for it); it covers 0.3 %. In all six covers of
+Proposition 5 a cube near Q covers almost all of one face of each pair and almost nothing of the opposite one
+(`traces.py`).
 
 ### 6.4 Search for a full covering
 
@@ -629,9 +1234,15 @@ covering (`configs/four_cubes_cover_s0.95.json`).
 
 ### 6.5 Other observations
 
-- All skeleton covers found are built from cubes of "two-dimensional type": a square containing a unit chord
-  (for which the two reaches h, h' at the ends of the chord satisfy h + h' + hh' ≤ 1), times an interval, with the
-  three intervals along three different coordinate axes.
+- The skeleton covers of Proposition 5(a), (b) are built from cubes of "two-dimensional type": a square containing a
+  unit chord (for which the two reaches h, h' at the ends of the chord satisfy h + h' + hh' ≤ 1), times an interval,
+  with the three intervals along three different coordinate axes. In (c) and (d) the cubes are close to this type.
+- **A face cube can reach about √2 − 1 along two adjacent edges.** Theorem 11 bounds the sum of the four heights of a
+  cube containing a face by 1, and its extreme cubes have one long height and three short ones. Two adjacent heights
+  can both be large: `adjheight.py` finds cubes containing the face x = 0 and the points (h,0,0), (h,0,1) with
+  h = 0.382 at s = 0.9995 and h = 0.400 at s = 0.9999, close to √2 − 1 = 0.414. They are turned by about 45° about an
+  axis close to e₂, and their heights on the x-edges at y = 1 are almost 0. The face cube of Proposition 5(c) is of this
+  kind (heights 0.379 at y = 0 and 0.0026 at y = 1); the earlier FLV searches never reached this position.
 - Linear certificates on the edges (weights w_e ≥ 0 with Σ_i max_K Σ_e w_e·|K ∩ e| < Σ_e w_e) are too weak: they only
   see the convex hull of what a single cube can do.
 - **The x-edges alone do not exclude FDD.** In an FDD configuration that admits no FLV assignment, K₂ contains
@@ -653,7 +1264,7 @@ covering (`configs/four_cubes_cover_s0.95.json`).
   2.895 for s = 1 − 10⁻³, 1 − 10⁻⁴, 1 − 10⁻⁵ and 1 − 10⁻⁶, that is 3 − 3.3(1−s)^{1/4} each time. So the statement
   looks true, but with a margin that tends to 0. In the maximisers one cube almost contains the whole face x = 1 and
   covers about 1 of the x-edges, as in Theorem 11. The other is a path cube that almost contains a side face of Q
-  (y = 0 or z = 0) and covers almost 2.
+  (y = 0 or z = 0) and covers almost 2. (Theorem 28 excludes FDD without proving this two-cube statement.)
 - **FDD is not separated from coverings by a fixed amount.** `fddfam.py` adds to these pairs a cube containing the
   face x = 0 that reaches as far as possible into what the pair leaves of the x-edges, and polishes the three cubes on
   the whole skeleton. The resulting FDD configurations leave 0.744, 0.380, 0.202 and 0.111 of the skeleton uncovered at
@@ -693,7 +1304,9 @@ covering (`configs/four_cubes_cover_s0.95.json`).
   the rectangle of K₃, and covering even a short piece from a corner of the rectangle is expensive (next bullet).
   Replacing the first cube by one with extra vertex C and its rectangle on e_A, e_B leaves the same piece of AD
   uncovered next to A (`twopath.py`, `logs/twopath.log`). The largest values of Σℓ found remain those of the face cube
-  plus a path cube.
+  plus a path cube. A third pair, K₂ with extra vertex A and its rectangle on e_C, e_D and K₃ with extra vertex D and
+  its rectangle on e_A, e_B, gives Σℓ = 3.376, but the edge BC is then uncovered except for its end points; this is
+  the configuration of the remaining case of Corollary 26 without the face edges.
 - **Covering from a corner of the rectangle.** If the path cube of Lemma 21 must also contain (1, 0, 1 − h), i.e.
   cover a piece of length h of the edge of the face x = 1 that leaves the corner (1,0,1) of R_w towards the fourth
   vertex (1,0,0), the smallest w found grows quickly with h: 0.157, 0.162, 0.213, 0.394, 0.537 for h = 0, 0.001, 0.01,
@@ -706,8 +1319,9 @@ covering (`configs/four_cubes_cover_s0.95.json`).
   Theorem 11), against the bounds 0.967 and 0.990 of Lemma 24. The largest r + r' found exceeds it by at most 2·10⁻⁴
   and is reached with one of r, r' almost 0. Reaching on both lines is much harder than the sum suggests: the smallest
   cubes found that contain B, D, (1 − r, 0, 0) and (1 − r, 1, 1) have sides 0.954, 0.965, 0.987 and 1 for
-  r = 0.05, 0.1, 0.2 and 0.3 (for r = 0.3 no cube of side below 1 was found). If "r + r' ≤ 1 for s < 1" were proved, Lemma 23 would leave only the case in which
-  each cube continues exactly one segment of the other, with Σℓ = ρ_C + ℓ_D + ℓ_A + ρ_B after a symmetry.
+  r = 0.05, 0.1, 0.2 and 0.3 (for r = 0.3 no cube of side below 1 was found). Lemma 25 proves the weaker bound
+  r + r' < 1; with Lemma 23 it leaves only the case in which each cube continues exactly one segment of the other,
+  with Σℓ = ρ_C + ℓ_D + ℓ_A + ρ_B after a symmetry (Corollary 26).
 - **F1 is robust if the cube keeps a fixed part of every edge of the face.** `robustf1.py` (`logs/robustf1.log`,
   s = 0.9999) maximises the length in which a cube meets the four x-edges when it contains only A, C and the points at
   distance θ from A and from C on the four edges of the face x = 1 (for θ = 1/2: the four midpoints of these edges).
@@ -720,55 +1334,138 @@ covering (`configs/four_cubes_cover_s0.95.json`).
   x = 1 and the edge from B to the fourth vertex A except a piece of length 0.0014 ≈ √(2(1−s)) next to A, yet it
   covers 1.896 of the four x-edges. Theorem 11 gives less than 1 when A is in the cube too. So any argument that uses
   F1 for cubes which only nearly contain a face has to work at the scale √(1−s).
+- **The remaining case of FDD (Corollary 26; Theorem 28 settles it, the numbers are kept as a check).** `remlp.py`
+  (`logs/remlp.log`) writes this case as a linear programme for fixed rotations of K₂ and K₃ (the containments listed
+  after Corollary 26, a common point of K₂ and K₃ on each edge of the face x = 1, ρ_A ≤ ℓ_A and ρ_D ≤ ℓ_D) and
+  searches the two rotations with CMA-ES. At s = 0.9999 the largest Σ = ρ_C + ℓ_D + ℓ_A + ρ_B found is 2.658 = 3 −
+  3.4(1−s)^{1/4}: K₂ is a path cube on the face z = 1 and K₃ almost contains the face x = 1 with a long segment at B,
+  and K₃ hardly continues e_A (ℓ_A ≈ 0). A covering needs every two of the four numbers to add up to more than 1. With
+  ρ_B + ρ_C ≥ 1 the largest Σ found is still 2.658; with ρ_B + ρ_C ≥ 1 and ℓ_A + ℓ_D ≥ 1 it is 2.539 (2.842 = 3 −
+  5.0(1−s)^{1/4} at s = 1 − 10⁻⁶; there the search without extra conditions found only 2.832, so the searches at s = 1
+  − 10⁻⁶ are less reliable); with ρ_C + ℓ_D ≥ 1 and ℓ_A + ρ_B ≥ 1 it is 2.536. With all six conditions no feasible
+  pair of rotations was found at s = 0.999 and 0.9999; the smallest violation found is (1 − s)/2, the violation of K₂
+  = K₃ = Q. The largest value found of the smallest of the six sums is 0.916 = 1 − 0.84(1−s)^{1/4} at s = 0.9999 and
+  0.947 = 1 − 1.67(1−s)^{1/4} at s = 1 − 10⁻⁶. In these configurations K₃ is a path cube on the face z = 0 and K₂ is
+  turned about the z-axis by an angle φ (sin φ ≈ 0.18 at s = 0.9999) and covers almost all of the edges BC and CD,
+  which the path cube cannot cover from the corner B of its rectangle. The constraints with non-zero dual values are
+  only the slabs of the two axes of K₂ nearest to e₁ and e₂ at the four points A, C, (1 − ρ_C, 1, 1), (1 − ℓ_D, 0, 1).
+  For the axes (cos φ, −sin φ, 0) and (sin φ, cos φ, 0) these slabs give ρ_C ≤ (s − sin φ)/cos φ and ℓ_D ≤ (s − cos
+  φ)/sin φ, whose sum is at most (1 + t²)/(1 + t) < 1, t = tan(φ/2): a two-dimensional form of F1. Heuristically ℓ_D ≈
+  φ/2, ρ_C ≈ 1 − φ and ρ_B ≈ 1 − w with w the cost of the path cube; balancing ρ_C + ℓ_D against ℓ_D + ρ_B gives φ ≈ w
+  and a smallest pair sum of about 1 − w/2 ≈ 1 − 0.85(1−s)^{1/4}, which fits s = 0.9999 (at s = 1 − 10⁻⁶ the search is
+  again less reliable). So, numerically, the remaining case is impossible, but the smallest pair sum seems to tend to
+  1 as s → 1. The proof of Theorem 28 does not go through these pair conditions: the midpoint of BC puts one of the
+  two cubes into the rigid situation of Lemma 27.
+
+### 6.6 How the near-covers are built
+
+`frames.py` prints, for a stored configuration, the angle between each cube's frame and the nearest frame of Q (the
+minimum over the 24 rotations of the cube), the vertices each cube contains, the faces on which its trace has area at
+least 0.9, and the uncovered area of each face. For the six skeleton covers of Proposition 5 (floating-point
+configurations; angles in units of √(1−s) in brackets):
+
+| cover | cube near Q | cube turned ≈ 45° | third cube | main hole |
+|---|---|---|---|---|
+| FEE, s = 0.9995 | 2.0° (1.6): 110, 111; traces x=1, y=1, z=0 | 43.0°: face y=0 | 24.9°: 010, 011 | z=1, 8.6 % |
+| LLE(a), s = 0.9999 | 1.8° (3.2): 000, 001, 010; x=0, y=0, z=1 | 43.9°: 100, 110; trace z=0 1.000 | 25.1°: 011, 101, 111 | y=1, 8.4 % |
+| FLV, s = 0.9995 | 1.8° (1.4): 110, 111; x=1, y=1, z=1 | 45.0°: face x=0 | 22.7°: 100, 101, 110 | z=0, 7.4 % |
+| LLD, s = 0.9995 | 2.0° (1.6): 011, 101; x=0, y=1, z=1 | 42.9°: face x=1 | 25.3°: 000, 001, 010 | y=0, 8.9 % |
+| LLE(b), s = 0.9999 | 1.8° (3.2): 001, 011, 111; x=1, y=1, z=1 | 42.4°: 000, 001, 010; trace x=0 1.000 | 25.4°: 100, 101, 110 | y=0, 8.7 % |
+| FLV strict, s = 0.9999 | 2.2° (3.8): 111; x=1, y=1, z=1 | 36.7°: face x=0 | 16.1°: 100, 101, 110 | y=0, 4.5 % |
+
+So every skeleton cover found has the same structure. Exactly one cube is close to Q (tilted by 1.4–3.8 √(1−s)); its
+traces cover at least 94 % of each of the three faces at some vertex v. A second cube is turned by 37–45° and covers
+(at least 99.9 % of) one of the three faces at the opposite vertex −v; the third is turned by 16–25°. The main hole
+lies on one of the faces at −v: the two turned cubes have to cover the tripod T(−v) of 5.12 except thin strips that
+the cube near Q reaches, which by Corollary 30 they cannot do for the closed tripod. On the edges the strips suffice,
+on the faces they do not.
+
+The best near-covers of the area search (6.4) are different: all three cubes are close to Q. At s = 0.9999 the
+angles are 3.9°, 0.9°, 1.5° (6.9, 1.6, 2.7 √(1−s)); the first cube contains the face x = 0, the second 100 and 110,
+the third 101 and 111 (pattern FEE), the uncovered area is 0.0046 and the uncovered edge length 0.032 ≈ 3.2√(1−s), on
+the edges of the face x = 1 near the vertices 101 and 110. There every gap is of order √(1−s). For instance, the
+second cube covers the face y = 0 up to height z ≈ 0.985–0.993, and the third covers it from z ≈ 0.991 up; so the
+second cube contains 110 and the face y = 0 up to two strips of width of order √(1−s) (along z = 1 and along x = 0),
+and Lemma 21, which forces a strip of width of order (1−s)^{1/4} when only the strip along x = 0 is allowed, is not in
+force.
+
+*A heuristic for cubes close to Q (not a proof).* Consider the four edges of a given direction, say the x-edges, at a
+height x = t. If three cubes cover them, one cube contains two of the four points at height t (pigeonhole), hence the
+segment between them, which has length at least 1 and is perpendicular to e₁. A cube tilted against Q by a small angle
+can contain such a segment only if the corresponding axis is tilted by at least arccos s ≈ √(2(1−s)), and it can do so
+for all heights in an interval of fixed length only if its rotation about the normal of the face that contains these
+segments is of order (1−s): it then contains a strip of that face of full width. Writing the rotation of each cube as
+√(1−s)·Ω and keeping only first-order terms, each cube covers at a given height at most one of the four parallel edges
+unless it is in this "strip" position, and the three directions together, with Lemma 1, leave few arrangements; the
+one found by the search consists of two cubes that contain (up to strips of width O(√(1−s))) two adjacent faces and a
+third cube that would have to contain four vertices not in one face. The deviations from the first-order picture are
+of order √(1−s), which is why the gaps of the cubes-close-to-Q regime are of that order and why the estimates needed
+there must be sharp at that order, like Theorem 19.
 
 ## 7. What is missing
 
-1. Other one-cube statements of the kind of Theorem 11, strong enough to exclude FLV, LLD or LLE(b). The tools of
-   section 5 (sign normal form, the relations (5.3), Lemma 14, the coordinates θ, φ, λ) should apply to such
-   statements. (An earlier version listed "for a cube containing a path of 3 vertices the three perpendicular
-   segments have total length < 2" as open. It follows at once from Lemma 6: the two end vertices of the path form a
-   diagonal pair, so their two segments have total length ≤ s, and the third segment has length ≤ 1. It is too weak to
-   exclude FLV.) For FDD, statements about one direction of edges are not enough. A two-cube statement about the
-   x-edges and the edges of the face x = 1 would be enough (6.5). Numerically it holds, but only with a margin of
-   about 3.3(1−s)^{1/4}, and its extremal pairs are degenerate: a cube that almost contains the face x = 1 and a path
-   cube that almost contains a side face. The one-cube statement behind the family is now Lemma 21 (a path cube that
-   covers two x-edges almost entirely pays (6/5)(1−s)^{1/4}); what is missing is the two-cube part, i.e. that the pair
-   cannot do better than one near-face cube plus one such path cube. Lemma 23 shows that each cube of the pair must
-   continue a segment of the other. A proof of the two-edge form of Lemma 24 ("r + r' ≤ 1 for s < 1", 5.9) would leave
-   one case: up to symmetry Σℓ_v = ρ_C + ℓ_D + ℓ_A + ρ_B, where K₂ continues the segment of K₃ on e_D and K₃ that of K₂
-   on e_A. In that case the connection matters: K₂ must cover e_D from its far end up to the point where the segment
-   of K₃ begins, and vice versa. Without the connection, ρ_C + (reach of K₂ on e_D) reaches 1.83 at s = 0.9999, and
-   still 1.83 if K₂ must also cover 0.9 of the face edge from C to B, and 1.71 if it contains B (`bracket.py`,
-   `logs/bracket.log`); so the one-cube bounds have to carry the connection. The numerically extremal pairs of this case are again a cube containing the face x = 1 plus a path
-   cube, so the missing estimates are a robust form of F1 for cubes that miss a thin part of the face and the cost of
-   covering an edge of the face x = 1 from a corner of the rectangle of a path cube (6.5). The numbers of 6.5 suggest
-   the following split. If one of K₂, K₃ covers at least 1/5 of every edge of the face x = 1 from its own two vertices,
-   it seems to cover less than 1 of the x-edges ("robust F1"); a proof of "at most 1 + (2/5)√(1−s)" for such cubes
-   would finish this case with Corollary 7 for the other cube. Otherwise each cube leaves more than 4/5 of some face
-   edge to the other, each contains most of a path of three face vertices, and estimates of the kind of Lemma 21,
-   with the overlap of the two cubes on the x-edges taken into account, are needed.
-2. A classification of the limit configurations (three closed unit cubes covering Q) that satisfy Lemma 9 in all
-   three directions. We expect that at least two of the three cubes must be translates of Q, but have not proved it.
+1. Other one-cube statements of the kind of Theorem 11 and Lemma 27, and an order of exclusion. All five remaining
+   patterns have skeleton covers (Proposition 5), so edge arguments cannot exclude any of them as they stand. They
+   could still exclude the strict forms that remain once other patterns are excluded. A covering may admit assignments
+   of several types, so the patterns can be excluded in an order in which each step assumes that the covering has no
+   assignment of an earlier type. In the covers (c), (d), (e) of Proposition 5 a cube contains an extra vertex that
+   gives an assignment of type FEE, FLV and LLE(a) respectively. Once FEE is excluded, one may assume in FLV that the
+   cube of the vertex 111 contains no other vertex of the face x = 1 (110 or 101 would give an FEE assignment, 100 an
+   FDD assignment); once FLV is excluded, one may assume in LLD that no cube contains a face; once FEE, LLE(a) and FLV
+   are excluded, one may assume in LLE(b) that the cube of 011, 111 contains no other vertex and that no cube contains
+   a face (a third vertex such as 001 or 101 would give an LLE(a) assignment, a face an F assignment). FEE, LLE(a) and
+   FLV have strict skeleton covers (Proposition 5(a), (b), (f)), so they need the faces in any case; for the strict
+   forms of LLD and LLE(b) no skeleton cover is known (at s = 0.9999 `skelsearch.py` in strict mode reached 0.0155 for
+   LLD and 0.19 for LLE(b); searches, not bounds). The tools of section 5 (sign normal form, the
+   relations (5.3), Lemma 14, the coordinates θ, φ, λ; the branch and bound over rotations with a local step near the
+   parallel positions of Lemmas 21, 25 and 27) should apply to such statements. (An earlier version listed "for a cube
+   containing a path of 3 vertices the three perpendicular segments have total length < 2" as open. It follows at once
+   from Lemma 6: the two end vertices of the path form a diagonal pair, so their two segments have total length ≤ s,
+   and the third segment has length ≤ 1.) FDD is now excluded (Theorem 28). How it went may be a guide: statements
+   about one direction of edges were not enough, and the skeleton gap of the FDD family of 6.5 tends to 0 like
+   (1−s)^{1/4}; what worked was to use the edges of the face x = 1 through a single point, the midpoint of BC, which
+   forces one of the two cubes into the situation of the rigid one-cube statement Lemma 27, sharp like Theorem 11.
+   The two-cube structure entered only through the crossing lemmas (23, 25) and the bookkeeping (5.10). For the other
+   patterns the same kind of point is available: by Lemma 27 (after a symmetry), a path cube 000, 001, 010 that also
+   contains the midpoint of the edge from 001 to 011 meets the x-edges at 000 and 001 in total length less than 1.
+2. A classification of the limits of coverings (three closed unit cubes covering Q). We expect that at least two of
+   the three cubes must be translates of Q, but have not proved it. Lemma 9 alone does not give this: Example 33 is a
+   configuration with one translate of Q and two cubes turned by 60° that satisfies Lemma 9 in all three directions;
+   it is excluded only by the first-order information of Lemma 32 (the displacement of the cube near Q is an
+   infinitesimal rigid motion). With exactly one translate of Q, Propositions 37 and 39 exclude the case in which the
+   cube near Q covers one face of each pair (the structure of all stored skeleton covers, 6.6) and more generally every
+   case in which, for each direction, the set it leaves to the other two cubes contains two diagonally opposite edges
+   of that direction. Left open there: the cube near Q keeps parts of two adjacent parallel edges in some direction,
+   and translates Q + t with some t_j = 0.
+   The stored near-covers (6.6) suggest splitting by the number of cubes close to Q. With exactly one such cube, it
+   covers a tripod T(v) up to thin strips, the other two are turned by large angles and leave a hole of several per
+   cent on a face of T(−v): there an estimate that loses a fixed amount (for example a branch and bound at s = 1 away
+   from the frame of Q, as for Lemmas 25 and 27) might suffice, with Corollaries 30 and 31 as the starting point. With
+   two or three cubes close to Q the gaps are of order √(1−s) (item 3).
 3. For the limits in which two or three cubes are translates of Q, a second-order analysis at the scale √(1−s):
    a cube tilted by an angle τ against Q can contain unit chords only over a strip of width about τ/2 − (1−s)/τ,
    while it loses slivers of width about τ elsewhere. Theorem 11 is an estimate of this kind: its margin (5.6) is of
    first order in the tilt, and Theorem 19 turns it into a margin (2/5)√(1−s). Lemma 21 is an estimate of the same kind
-   at the scale (1−s)^{1/4}.
-4. In the remaining patterns the smallest gaps found are 0 (FEE, LLE(a)), tend to 0 (FDD, 6.5), or are small
-   multiples of √(1−s) at s = 0.9995 (FLV, LLD); for LLE(b) no reliable value is known (6.2). So the remaining cases
-   need estimates that are sharp in the limit s → 1, like Theorem 11; a bound that loses a fixed amount will not do.
-   The rates differ: √(1−s) for the near-degenerate family of 6.2, (1−s)^{1/4} for the FDD family of 6.5.
+   at the scale (1−s)^{1/4}. The heuristic at the end of 6.6 describes the first-order picture for three cubes close
+   to Q: at every height, for each of the three directions, one cube must contain a full-width strip of a face.
+4. All five remaining patterns have skeleton covers (Proposition 5). So the remaining cases need estimates that are
+   sharp in the limit s → 1, like Theorem 11 and Lemma 27; a bound that loses a fixed amount will not do. FDD had a
+   gap that tends to 0 as well (like (1−s)^{1/4}) and is nevertheless excluded by such rigid estimates (Theorem 28).
+   For FEE, LLE(a) and FLV the edges are not enough even with the order of item 1 (Proposition 5(a), (b), (f)), and
+   for LLD and LLE(b) unless that order is used; the faces have to be used.
 
 Of these, only part of item 1 is done: F1 (Theorem 11, which excludes FF), its quantitative form (Theorem 19), the
-opposite-face bound (Theorem 16), the path-cube bound (Lemma 21), and for FDD the crossing lemma (Lemma 23) and the
-reach bound past a face diagonal (Lemma 24). The
-truth of the conjecture for d = 3 is therefore still open as far as this repository is concerned; the evidence
-collected here points towards it being true.
+opposite-face bound (Theorem 16), the path-cube bound (Lemma 21), and for FDD the crossing lemma (Lemma 23), the
+reach bounds past a face diagonal (Lemmas 24 and 25) and the half-edge lemma (Lemma 27), which exclude FDD
+(Theorem 28); for items 2 and 3 there are only first steps (Lemmas 29, 32, 34, 35, 43, 44, 46, 48, Corollaries
+30, 31, 36, 38, 40, 42, 49, Examples 33, 41, Propositions 37, 39, 45 and 47). So two of the seven patterns of Lemma 2, FF and FDD, are excluded; FLV, FEE, LLE(a), LLD and LLE(b)
+remain, and all of them can cover the twelve edges. The truth of the conjecture for d = 3 is therefore still open as far as this repository is concerned; the
+evidence collected here points towards it being true.
 
 ## 8. Reproducing
 
     pip install -r requirements.txt
-    sh verify.sh                      # about a minute; compare with verify.log
+    sh verify.sh                      # about eight minutes; compare with verify.log
 
 Longer searches (minutes to an hour, results depend on the seed):
 
@@ -785,6 +1482,18 @@ Longer searches (minutes to an hour, results depend on the seed):
     python3 twopath.py 0.9999                 # side (section 6.5: two path cubes)
     python3 diagreach.py 0.999 0.9999         # sides (sections 5.9, 6.5: reach of a cube containing B and D)
     python3 bracket.py 0.9999 0 0.5 1         # side, values of g (section 7: reaches without the connection)
+    python3 remlp.py 0.9999 28 5 all          # side, runs, seed, extra conditions (section 6.5: the remaining case of FDD, about 7 minutes)
+    python3 twoedge.py exact 3/16             # Lemma 25: the same branch and bound in exact rational arithmetic (about 15 minutes)
+    python3 halfedge.py exact                 # Lemma 27: the same branch and bound in exact rational arithmetic (about 40 minutes)
+    python3 flvcover.py out/flv.json          # Proposition 5(c): how the FLV skeleton cover was built (a few minutes)
+    python3 skelsearch.py search 5 0.9995 10 1 out/a.json   # Proposition 5(d), then: skelsearch.py polish 5 out/a.json out/b.json
+    python3 lleblp.py 0.9995 40 11 4000 10    # 6.2: LLE(b) with a fixed covering structure (about an hour; the further
+                                              # steps that lead to Proposition 5(e) are in its docstring)
+    python3 skelsearch.py search 6 0.9995 150 2 out/lleb.json   # 6.2: LLE(b) with this search: best 0.218, no cover (about 15 minutes)
+    python3 adjheight.py 0.9995,0.9999        # 6.5: two adjacent heights of a face cube (a few minutes)
+    python3 traces.py configs/fee_skeleton_cover_s0.9995.json   # 6.3: traces on opposite faces and the bound of Lemma 29 (run by verify.sh)
+    python3 frames.py configs/*_skeleton_cover_s0.999*.json      # 6.6: angles to the frame of Q, vertices, large traces, holes (run by verify.sh)
+    python3 corners.py                        # Example 33, Lemma 35, Corollary 36: the corner cubes P_v in exact arithmetic (run by verify.sh)
     python3 show.py configs/fee_skeleton_cover_s0.9995.json
     python3 draw.py configs/fee_skeleton_cover_s0.9995.json out.png
 

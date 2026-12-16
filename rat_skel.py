@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""rat_skel.py -- exact (rational) verification that k cubes of side s cover the 12 edges of the unit cube.
+"""rat_skel.py -- exact (rational) verification that k cubes of side s cover the 12 edges of the unit cube; also lists, exactly, the
+   vertices of the unit cube contained in each cube.
    Each cube: centre c (rationals), rotation matrix from a rational quaternion q (exactly orthogonal with rational entries), side s (rational)."""
 import sys, json, itertools
 from fractions import Fraction as Fr
@@ -42,5 +43,13 @@ def verify(cert,verbose=True):
                 ok=ok and good
                 if verbose: print("edge %s at (%d,%d): %s  %s"%("xyz"[ax],a,b,"covered" if good else "NOT COVERED",[(float(l),float(h)) for l,h in iv]))
     return ok,minov
+def vertices(cert):
+    """exact list, for each cube, of the vertices of [0,1]^3 that it contains"""
+    s=Fr(cert["side"]); out=[]
+    for cu in cert["cubes"]:
+        c=[Fr(v) for v in cu["centre"]]; R=rot([Fr(v) for v in cu["quaternion"]])
+        out.append(["".join(map(str,v)) for v in itertools.product((0,1),repeat=3)
+                    if all(abs(sum((v[k]-c[k])*R[k][j] for k in range(3)))<=s/2 for j in range(3))])
+    return out
 if __name__=="__main__":
-    cert=json.load(open(sys.argv[1])); ok,minov=verify(cert); print("ALL 12 EDGES COVERED (exact rational arithmetic):",ok,"; smallest overlap between consecutive intervals:",float(minov) if minov is not None else None)
+    cert=json.load(open(sys.argv[1])); ok,minov=verify(cert); print("vertices in each cube (exact):",vertices(cert)); print("ALL 12 EDGES COVERED (exact rational arithmetic):",ok,"; smallest overlap between consecutive intervals:",float(minov) if minov is not None else None)
