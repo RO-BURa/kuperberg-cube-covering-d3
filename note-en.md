@@ -4,13 +4,13 @@ Partial results on W. Kuperberg's covering conjecture in dimension 3.
 Written 2026-12-16, extended the same day by section 5. **This is not a proof of the conjecture.** Sections 1–5
 contain statements with complete proofs (Proposition 5 rests on exact rational computations, Theorems 11, 16 and 19
 and Lemma 21 on exact symbolic and rational checks; anyone can rerun them; Lemmas 23, 24, 29, 32, 34, 35, 43, 44, 46,
-48, 50 and 51, Corollaries 30, 31, 36, 38, 40, 42, 49 and 52, Examples 33 and 41 and Propositions 37, 39, 45, 47 and
-53 are proved by hand (the few exact computations they use are rechecked by `corners.py` and `prisms.py`, and
-`cornerlaw.py` evaluates the steps of Lemma 51 on random frames), Lemmas 25 and 27 by hand together with a branch and
-bound in outward-rounded interval arithmetic). Two of the seven vertex patterns, FF and FDD, are excluded (Corollary
-12, Theorem 28); for each of the other five the twelve edges can be covered (Proposition 5), so the faces will have to
-be used (see 7 for an order of exclusion that could still let edge arguments handle some of them). Section 6 is
-numerical evidence only and is labelled as such. Nothing here has been reviewed by a mathematician.
+48, 50 and 51, Corollaries 30, 31, 36, 38, 40, 42, 49 and 52, Examples 33 and 41 and Propositions 37, 39, 45, 47, 53
+and 55 are proved by hand (the few exact computations they use are rechecked by `corners.py` and `prisms.py`, and
+`cornerlaw.py` evaluates the steps of Lemma 51 on random frames), Lemmas 25, 27 and 54 by hand together with a branch
+and bound in outward-rounded interval arithmetic). Two of the seven vertex patterns, FF and FDD, are excluded
+(Corollary 12, Theorem 28); for each of the other five the twelve edges can be covered (Proposition 5), so the faces
+will have to be used (see 7 for an order of exclusion that could still let edge arguments handle some of them).
+Section 6 is numerical evidence only and is labelled as such. Nothing here has been reviewed by a mathematician.
 The computations and the text were produced with an AI Assistant.
 
 ## 0. The problem
@@ -350,8 +350,9 @@ first-order data (W, λ) such that each W_j is ≥ 0 or ≤ 0 on its square and 
 (The argument gives no explicit bound on s.) What remains in the limit with exactly one translate of Q are the cases
 described after Proposition 39: in some direction the cube near Q keeps segments of two adjacent parallel edges, and
 W_j changes sign along the line of their common face, or W_j vanishes there and λ = 0 (the degenerate cases need the
-next order), and by Propositions 45, 47, 53 and Corollary 49 below only one vertex structure is left for the two
-turned cubes (one contains a face, the other exactly a path of three vertices of the opposite face).
+next order), and by Propositions 45, 47, 53, 55 and Corollary 49 below only one vertex structure is left for the two
+turned cubes (one contains a face, the other exactly a path of three vertices of the opposite face and meets the edge
+through the fourth vertex).
 If K₁⁰ = Q + t with all t_j ≠ 0, the faces of Q away from Q + t lie outside K₁ⁿ for large n and Proposition 37
 applies directly; a component t_j = 0 leads back to the first-order analysis in that direction. Limits with two or
 three translates of Q are not touched.
@@ -514,9 +515,12 @@ G₁₀ ∩ G₀₁ = ∅. ∎
 
 With P(x) = (W₂(x,0), W₃(x,0)) and ω = Ω₁, the face conditions put P(x) for x ∈ G_e in a quarter-plane:
 P ∈ {α ≤ −λ/2, β ≤ −λ/2} on G₀₀, {α ≥ λ/2, β + ω ≤ −λ/2} on G₁₀, {α − ω ≤ −λ/2, β ≥ λ/2} on G₀₁ and
-{α − ω ≥ λ/2, β + ω ≥ λ/2} on G₁₁ (when W₂, W₃ do not vanish identically). P is affine in x, so it meets these
-quarter-planes in an order compatible with a straight line, and at most three of them. Case (1) needs none of this:
-it is excluded by the following bound on the reaches of a cube that contains a face, sharper than Lemma 34.
+{α − ω ≥ λ/2, β + ω ≥ λ/2} on G₁₁ (when W₂, W₃ do not vanish identically). For λ > 0 the four quarter-planes are
+pairwise disjoint, and P is affine in x, so the sets of x where P lies in each of them are disjoint intervals, met in
+an order compatible with a straight line; when |ω| < λ/2 the quarter-planes lie in the four open quadrants and P meets
+at most three of them. (An earlier version claimed this for all ω; it is false: for ω = 3λ the line α = x,
+β = 2.5(x − 2) in units of λ meets all four.) Case (1) needs none of this: it is excluded by the following bound on
+the reaches of a cube that contains a face, sharper than Lemma 34.
 
 **Lemma 51 (corner law).** Let K be a closed unit cube that contains the face F = {x = 0} of Q and is not a translate
 of Q, and write K ∩ e_ab = [0, r_ab] for the x-edges e_ab = {(x, a, b)}. For every corner p of F, with neighbours
@@ -592,8 +596,90 @@ same with y and z exchanged. ∎
 
 So when K₁⁰ = Q is the only translate of Q among the limit cubes, only case (2) of Proposition 47 is left: one turned
 cube contains the face {x = 1} and the other exactly the vertices 000, 001, 010 (up to symmetry). Proposition 53 uses
-only Lemma 9, through Lemma 43, and no first-order data. The same argument would exclude case (2) if the path cube M
-satisfied Corollary 52 with r₁₁ replaced by the largest height of M ∩ e₁₁ (0 if M misses e₁₁); see 6.7.
+only Lemma 9, through Lemma 43, and no first-order data. The same argument excludes case (2) as soon as the path cube M
+satisfies Corollary 52 with r₁₁ replaced by the largest height of M ∩ e₁₁ (0 if M misses e₁₁). When M misses e₁₁, this
+needs only the corner law at 000:
+
+**Lemma 54 (corner law for a path cube).** Let K be a closed unit cube that contains 000, 010 and 001, is not a
+translate of Q and does not contain 100, and let r_ab be its reach along the x-edge e_ab from x = 0 (ab = 00, 10, 01).
+Then r₀₀ + min(r₁₀, r₀₁) < 1. (For P₀₀₀, which contains 100, the sum is 1.)
+
+*Proof* (computer-assisted). With the axes u_k signed so that α_k ≥ 0 and β_k, γ_k, m_k = max(β_k⁻, γ_k⁻) as in
+Lemma 51, the width of {000, 010, 001} in the direction u_k is max(|β_k|, |γ_k|, |β_k − γ_k|), so the three points fit
+exactly when |β_k − γ_k| ≤ 1 for all k; pushing each slab of K as far in the direction +e₁ as they allow (the three
+slabs move independently) gives the largest reaches for the frame of K,
+x = min_k (1 − m_k)/α_k, η = min_k (1 − m_k − β_k)/α_k, ζ = min_k (1 − m_k − γ_k)/α_k (axes with α_k > 0; capped at 1).
+If K has the frame of P₀₀₀, the axes (2, −1, 2)/3 and (2, 2, −1)/3 give ζ = η = 0, and r₀₀ < 1 because K ≠ P₀₀₀
+(Lemma 35). Otherwise it suffices to show x + min(η, ζ) < 1 for the cube K* of this frame in the extreme position;
+K* is not a translate of Q. By Lemma 34, η + ζ < 1, so as in Lemma 51 we may assume x > max(η, ζ) and
+x + min(η, ζ) ≥ 1, put t = 1 − x, and seek a contradiction; then 0 < t < 1/2 (x = 1 would put 100 into K*, and K*
+would be P₀₀₀ by Lemma 35), and K* contains (x, 0, 0), (t, 1, 0), (t, 0, 1). For every k this gives
+
+    (A) α_k x + m_k ≤ 1,   (B) α_k t + max(β_k, 0, β_k − γ_k) ≤ 1,   (C) α_k t + max(γ_k, 0, γ_k − β_k) ≤ 1,
+    (H) |β_k − γ_k| ≤ 1.
+
+(a) `pathlaw.py` runs a branch and bound over all rotations (quaternion charts and outward-rounded interval arithmetic
+as for Lemmas 25 and 27). Every box of rotations is either excluded (the three points do not fit, or upper bounds give
+x + min(η, ζ) < 1, or x < 1/2, when Lemma 34 gives min(η, ζ) < 1/2), or lies in the regime Reg(1/10) (after a
+permutation of the axes all off-diagonal entries of the frame are at most 1/10 in absolute value; Step Q), or in one of
+the boxes of Step P around the frames of P₀₀₀.
+(b) Step P. For each rotation q₀ of a frame of P₀₀₀ and each chart that contains it (32 pairs), on the box
+q₀ + [−1/1024, 1/1024]³ of chart coordinates the axes keep the roles they have at q₀, u₁ ≈ (1, −2, −2)/3,
+u₂ ≈ (2, −1, 2)/3, u₃ ≈ (2, 2, −1)/3, with α_k > 0, and since m_k ≥ max(−β_k, −γ_k),
+x ≤ (1 + β₁)/α₁, (1 + γ₁)/α₁, (1 + β₂)/α₂, (1 + γ₃)/α₃, η ≤ (1 + γ₃ − β₃)/α₃, ζ ≤ (1 + β₂ − γ₂)/α₂.
+These six functions are smooth on the box and equal 1, 1, 1, 1, 0, 0 at q₀ (exactly). With interval enclosures G_f
+of their gradients over the box (forward differentiation in interval arithmetic), the mean value theorem gives
+x + min(η, ζ) ≤ 1 + H(q − q₀), where H(v) is the minimum over the four bounds for x of max_{g∈G_f} g·v plus the minimum
+of the same expressions for η and ζ; H is positively homogeneous, and it is negative on the surface |v|_∞ = 1 (by
+subdivision; each max_{g∈G_f} g·v is convex, so its maximum on a square is at a corner). So x + min(η, ζ) < 1 on the
+box except at q₀. (At first order, in rotation coordinates ω about P₀₀₀, the bounds for x drop by at least
+(3/2) max(|ω₂|, |ω₃|), and the bounds for η and ζ have gradients ∓(3/2)e₁, so that the three points fit only if ω₁ is
+of second order.)
+(c) Step Q. Let the frame lie in Reg(ε), ε = 1/10, numbered so that u_k is close to ±e_k: |β₁|, |γ₁|, α₂, |γ₂|, α₃,
+|β₃| ≤ ε and α₁, |β₂|, |γ₃| ≥ d := √(1 − 2ε²). Put δ₂ = 1 − |β₂| = (α₂² + γ₂²)/(1 + |β₂|),
+δ₃ = 1 − |γ₃| = (α₃² + β₃²)/(1 + |γ₃|) and κ = 1/(1 + d − ε). If β₂γ₂ < 0, (H) gives |γ₂| ≤ δ₂, hence |γ₂| ≤ κα₂²;
+likewise |β₃| ≤ κα₃² if β₃γ₃ < 0.
+(Q1) β₂ < 0 is impossible. (A) for u₂ (m₂ ≥ |β₂|) gives α₂x ≤ δ₂; with x > 1/2 this forces γ₂ ≠ 0 and
+α₂ < c₁γ₂², c₁ = 2/(1 + d − 2ε). If γ₂ > 0, then |γ₂| ≤ κα₂² < κc₁²γ₂⁴, impossible as |γ₂| ≤ ε; so γ₂ < 0. If
+γ₃ < 0, the same argument for u₃ gives β₃ < 0, and then α₂α₃ + β₂β₃ + γ₂γ₃ > 0, against u₂ ⊥ u₃; so γ₃ > 0.
+Orthogonality now gives |β₂|β₃ < α₂α₃. If β₃ ≥ 0, it gives |γ₂| ≤ α₂α₃/γ₃ ≤ εα₂/d, against α₂ < c₁γ₂²; so
+β₃ < 0, |β₃| ≤ κα₃², |γ₂| ≤ (α₂α₃ + κα₃²)/d, and with α₂ < c₁γ₂² this gives α₂ < c₂α₃⁴ with
+c₂ = 2c₁κ²/(d² − 2c₁ε³) (and α₃ > 0). Then α₁γ₁ = α₂|γ₂| − α₃γ₃ < 0, so (A) for u₁ gives
+x ≤ 1/α₁ − (α₃γ₃ − α₂|γ₂|)/α₁², and (C) for u₃ gives t ≤ δ₃/α₃ ≤ α₃(1 + κ²ε²)/(1 + d). The orthogonality relations
+bound β₁² + γ₁² by G_Aα₃², and the convexity of (1 − u)^(−1/2) gives 1/α₁ ≤ 1 + h_Aα₃²; together
+x + t ≤ 1 − α₃m_A with m_A = d − (1 + κ²ε²)/(1 + d) − h_Aε − c₂ε⁴/d² > 0.43, a contradiction.
+(Q2) γ₃ < 0 is impossible: exchange y and z.
+(Q3) β₂ > 0 and γ₃ > 0. If γ₂ ≥ 0 and β₃ ≥ 0, the orthogonality of u₂ and u₃ (a sum of nonnegative terms) forces
+γ₂ = β₃ = 0 and α₂α₃ = 0, so u₂ = e₂ or u₃ = e₃, and K* is a prism with η = x or ζ = x, against x > max(η, ζ).
+Otherwise, after exchanging y and z if necessary, γ₂ < 0; then α₂ > 0, and (B) for u₂ reads
+α₂t + β₂ + |γ₂| ≤ 1, which as in Lemma 51 gives α₂ ≥ 2t/(1 + t²), so t ≤ t₁ < 0.0502 because α₂ ≤ ε. If β₁ < 0 and
+γ₁ < 0, (A) for u₁ reads α₁x + max(|β₁|, |γ₁|) ≤ 1, so 1 − α₁² ≤ 2(1 − α₁x)², i.e. α₁ ∉ (a₋(x), a₊(x)) with
+a± = (2x ± √(2x² − 1))/(1 + 2x²); as α₁ ≥ d > a₋(x) for x ≥ 1 − t₁, α₁ ≥ a₊(x), and
+a₊(1 − t)² + (2t/(1 + t²))² > 1 for 0 < t ≤ 1/19 contradicts α₁² + α₂² ≤ 1. If γ₁ ≥ 0, then
+α₃γ₃ ≤ α₂|γ₂| ≤ κα₂³, so α₃ ≤ κα₂³/d, β₁ < 0 with |β₁| ≥ α₂(d − κε³/d)/α₁, and (A) for u₁ with (B) for u₂ give
+x + t ≤ 1 − α₂m_B, m_B = d − κε³/d − (1 + κ²ε²)/(1 + d) − h_Bε > 0.43. If β₁ ≥ 0, then α₃β₃ ≤ −α₂β₂ < 0, so u₃
+is mixed, α₂ ≤ κα₃³/d and γ₁ < 0, and the same bound holds with u₃ and α₃ in place of u₂ and α₂. ∎
+(`pathlaw.py` also checks the constants of Step Q exactly, with rational square-root bounds, and the inequality for
+a₊ in interval arithmetic.)
+
+**Proposition 55 (the path cube meets the edge through the free vertex).** In case (2) of Proposition 47 (E ⊇ {x = 1},
+the vertices of Q in M are exactly 000, 010, 001), M meets the x-edge e₁₁ = {(x, 1, 1)}.
+
+*Proof.* Suppose M ∩ e₁₁ = ∅. Write M ∩ e_ab = [0, r_ab] for ab = 00, 10, 01 and put r₁₁ = 0; the points of e₁₁ outside
+E form the interval [0, 1 − ρ₁₁), which contains (r₁₁, 1 − ρ₁₁). As in Proposition 53, Lemma 43 makes these gaps on
+adjacent x-edges disjoint, E satisfies Corollary 52, and the argument there needs only that M satisfies
+max(r₀₀, r₁₀) + max(r₀₁, r₁₁) < 1 or max(r₀₀, r₀₁) + max(r₁₀, r₁₁) < 1, i.e. max(r₀₀, r₁₀) + r₀₁ < 1 or
+max(r₀₀, r₀₁) + r₁₀ < 1. If r₀₀ ≤ r₁₀ the first holds and if r₀₀ ≤ r₀₁ the second, because r₁₀ + r₀₁ < 1
+(Lemma 34); otherwise Lemma 54 says that r₀₀ + min(r₁₀, r₀₁) < 1, which is one of the two. ∎
+
+So case (2) is left only with M ∩ e₁₁ = [p, q], 0 < p ≤ q < 1. There the argument of Proposition 53 works as soon as
+M satisfies the plane-sum law with r₁₁ replaced by q, for instance if r₀₀ + q < 1 and the corner laws with q at 11
+hold (as in the proof of Corollary 52); edge-level configurations show that Lemmas 34 and 54 alone do not suffice,
+even with the first-order structure below (6.7).
+For λ > 0 the first-order data give some of it: the quarter-planes of the remark after Lemma 50 are pairwise
+disjoint, so the convex hulls of the four uncovered sets are disjoint and, since the uncovered set of e₁₁ contains
+[0, p), all gaps of the other x-edges lie above p; if e₁₁ also has an uncovered part above q, they lie above 1 − ρ₁₁
+and the proof of Proposition 55 applies.
 
 ## 5. A cube containing a face (proved)
 
@@ -1524,13 +1610,24 @@ is not excluded at the level of the x-edges (`facereach.py gaps` finds reaches w
 has); with Corollary 52 it is (Proposition 53).
 
 For case (2) of Proposition 47 the corresponding object is a unit cube M that contains 000, 010 and 001 but not 011.
-Its reaches along e₀₀, e₁₀, e₀₁ are defined as before, and M ∩ e₁₁ is a segment [p, q] with p > 0 or empty; such
-cubes can meet e₁₁ (for h = 0.02, 0.1, 0.3, 0.6 a search found cubes containing 000, 010, 001 and (h, 1, 1) with an
-axis that separates 011 from them). The argument of Proposition 53 excludes case (2) if M satisfies Corollary 52 with
-r₁₁ replaced by q (0 if M misses e₁₁). `facereach.py paths 0.05` (frame angle ≥ 0.05) found 0.975 for the largest
-value of the smaller plane sum and 0.9998 for the largest r₀₀ + q, the latter next to the corner cube P₀₀₀, which
-contains e₀₀ and meets e₁₀ and e₀₁ only at x = 0. So this law, if true, is sharp both at the frame of Q and at P₀₀₀,
-and its proof will have to treat both; P₀₀₀ itself is not a path cube, as it contains 100. Not proved.
+Its reaches along e₀₀, e₁₀, e₀₁ are defined as before, and M ∩ e₁₁ is a segment [p, q] with p > 0 or empty; such cubes
+can meet e₁₁ (for h = 0.02, 0.1, 0.3, 0.6 a search found cubes containing 000, 010, 001 and (h, 1, 1) with an axis
+that separates 011 from them). The argument of Proposition 53 excludes case (2) if M satisfies Corollary 52 with r₁₁
+replaced by q (0 if M misses e₁₁). When M misses e₁₁ this follows from Lemma 54 (proved; Proposition 55). When M meets
+e₁₁ it suffices, besides Lemma 34, that r₀₀ + q < 1 and that the corner laws with q at 11 hold (q + min(r₁₀, r₀₁) < 1,
+r₁₀ + min(r₀₀, q) < 1, r₀₁ + min(r₀₀, q) < 1). `facereach.py paths 0.05` (frame angle ≥ 0.05, q = 0 when M misses e₁₁)
+found 0.975 for the largest value of the smaller plane sum and 0.9998 for the largest r₀₀ + q, both at cubes that miss
+e₁₁, the second next to the corner cube P₀₀₀ (which contains e₀₀ and meets e₁₀ and e₀₁ only at x = 0); so they concern
+Lemma 54. For cubes that meet e₁₁, `facereach.py meets 0.02` maximises each law over the positions by linear
+programming and over the frames by Nelder–Mead: it found 0.911 for r₀₀ + q, 0.986 for r₁₀ + min(r₀₀, q), 0.977 for
+r₀₁ + min(r₀₀, q) and 0.830 for q + min(r₁₀, r₀₁), the second and third at frame angles 0.029 and 0.020. So these
+laws, if true, are sharp at the frame of Q. (An earlier version said that they are also sharp at P₀₀₀; that came from
+cubes that miss e₁₁.) They cannot be dropped: M with (r₀₀, r₁₀, r₀₁) = (0.437, 0.714, 0.157), M ∩ e₁₁ =
+[0.157, 0.437], and E with (ρ₀₀, ρ₁₀, ρ₀₁, ρ₁₁) = (0.307, 0.311, 0.563, 0.563) satisfy Lemmas 34 and 54 and
+r₀₀ + q < 1 for M, Lemma 34, Lemma 51 and Corollary 52 for E, the disjointness of all four uncovered sets, and the
+first-order order of the remark after Lemma 50 for λ > 0 (uncovered set of e₁₁ lowest, then e₀₁, then e₀₀). Of the
+laws with q, only r₁₀ + min(r₀₀, q) < 1 fails, and the width search of `facereach.py example` finds no turned unit
+cube with these reaches of M (smallest largest width 1.006 for frame angle ≥ 0.02). Not proved.
 
 ## 7. What is missing
 
@@ -1568,10 +1665,11 @@ and its proof will have to treat both; P₀₀₀ itself is not a path cube, as 
    of that direction; Lemma 43 (Lemma 9 alone) with Lemma 35 and Propositions 45, 47 and Corollary 49 (first- and
    second-order data) leave for the two turned cubes only two vertex structures: they contain two opposite faces of Q,
    or one face and a path of three vertices of the opposite face. The first is excluded by Proposition 53, with the
-   corner law (Lemma 51), a sharp bound on the reaches of a turned cube containing a face. For the second the same
-   argument needs the analogous law for a turned cube containing exactly the path 000, 001, 010, with the segment it
-   cuts from the x-edge at 011 in place of a reach (6.7: true in the searches, sharp at the frame of Q and at the corner
-   cube P₀₀₀). Translates Q + t with some t_j = 0 are also left.
+   corner law (Lemma 51), a sharp bound on the reaches of a turned cube containing a face. In the second the cube with
+   the path must meet the x-edge e₁₁ through the free vertex (Lemma 54, the corner law for path cubes, and
+   Proposition 55); for the case in which it meets e₁₁ the same argument needs the analogous laws with the top of that
+   segment in place of a reach (6.7: true in the searches, sharp at the frame of Q).
+   Translates Q + t with some t_j = 0 are also left.
    The stored near-covers (6.6) suggest splitting by the number of cubes close to Q. With exactly one such cube, it
    covers a tripod T(v) up to thin strips, the other two are turned by large angles and leave a hole of several per
    cent on a face of T(−v): there an estimate that loses a fixed amount (for example a branch and bound at s = 1 away
@@ -1592,8 +1690,8 @@ and its proof will have to treat both; P₀₀₀ itself is not a path cube, as 
 Of these, only part of item 1 is done: F1 (Theorem 11, which excludes FF), its quantitative form (Theorem 19), the
 opposite-face bound (Theorem 16), the path-cube bound (Lemma 21), and for FDD the crossing lemma (Lemma 23), the
 reach bounds past a face diagonal (Lemmas 24 and 25) and the half-edge lemma (Lemma 27), which exclude FDD
-(Theorem 28); for items 2 and 3 there are only first steps (Lemmas 29, 32, 34, 35, 43, 44, 46, 48, 50, 51,
-Corollaries 30, 31, 36, 38, 40, 42, 49, 52, Examples 33, 41, Propositions 37, 39, 45, 47 and 53). So two of the seven patterns of Lemma 2, FF and FDD, are excluded; FLV, FEE, LLE(a), LLD and LLE(b)
+(Theorem 28); for items 2 and 3 there are only first steps (Lemmas 29, 32, 34, 35, 43, 44, 46, 48, 50, 51, 54,
+Corollaries 30, 31, 36, 38, 40, 42, 49, 52, Examples 33, 41, Propositions 37, 39, 45, 47, 53 and 55). So two of the seven patterns of Lemma 2, FF and FDD, are excluded; FLV, FEE, LLE(a), LLD and LLE(b)
 remain, and all of them can cover the twelve edges. The truth of the conjecture for d = 3 is therefore still open as far as this repository is concerned; the
 evidence collected here points towards it being true.
 
@@ -1633,8 +1731,11 @@ Longer searches (minutes to an hour, results depend on the seed):
     python3 facereach.py table 0.05           # 6.7: reaches of a turned cube that contains a face (a few minutes)
     python3 facereach.py tradeoff 0.02        # 6.7: reach along e01 when the reaches along e00, e10 are R (about 10 minutes)
     python3 cornerlaw.py                      # Lemma 51, Corollary 52, Proposition 53; product laws of 6.7 (run by verify.sh)
+    python3 pathlaw.py                        # Lemma 54: branch and bound and the local steps (about 40 seconds; run by verify.sh)
     python3 facereach.py gaps                 # 6.7: case (1) of Proposition 47 at the level of the x-edges (a few minutes)
     python3 facereach.py paths 0.05           # 6.7: path cubes for case (2) of Proposition 47 (about 10 minutes)
+    python3 facereach.py example              # 6.7: no path cube has the reaches of the edge-level example (a few minutes)
+    python3 facereach.py meets 0.02           # 6.7: the laws with q for path cubes that meet e11 (about two minutes)
     python3 show.py configs/fee_skeleton_cover_s0.9995.json
     python3 draw.py configs/fee_skeleton_cover_s0.9995.json out.png
 

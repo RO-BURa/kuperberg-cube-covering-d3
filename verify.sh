@@ -45,6 +45,9 @@ echo
 echo "== 5i. Lemma 51, Corollary 52, Proposition 53: the corner law, every step on random frames; the plane-sum law"
 python3 cornerlaw.py
 echo
+echo "== 5j. Lemma 54: the corner law for a path cube (branch and bound over all rotations, the local steps at P000 and near Q)"
+python3 pathlaw.py
+echo
 echo "== 6. F1: numerics (how close the sum comes to 1)"
 python3 f1num.py 60000
 python3 f1check.py 120000

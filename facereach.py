@@ -17,6 +17,11 @@ the search is only evidence that none does.
                                         # at any position; with q the largest height of M on e11 (0 if none), maximise
                                         # min(max(r00, r10) + max(r01, q), max(r00, r01) + max(r10, q)) and r00 + q;
                                         # then such cubes that meet e11 at (h, 1, 1)
+    python3 facereach.py example        # the edge-level example of section 6.7: is there a turned cube with these reaches?
+    python3 facereach.py meets [d0]     # case (2), cubes M that meet e11 in [p, q]: for each frame the largest value over
+                                        # the positions with p <= q (and c_j >= s_j for some axis, the closure of "011 not
+                                        # in M") is a linear programme; maximise over frames the laws r00 + q,
+                                        # r10 + min(r00, q), r01 + min(r00, q), q + min(r10, r01) of section 6.7
 """
 import sys
 import itertools
@@ -173,6 +178,90 @@ def paths(rng, d0, starts=200):
               % (h, best), flush=True)
 
 
+PTS = {'00': (0, 0), '10': (1, 0), '01': (0, 1), '11': (1, 1)}
+LAWS = [('r00 + q', '00', ['11']), ('r10 + min(r00, q)', '10', ['00', '11']), ('r01 + min(r00, q)', '01', ['00', '11']),
+        ('q + min(r10, r01)', '11', ['10', '01'])]
+
+
+def law_lp(U, x, ys):
+    """Largest value of r_x + min(r_y : y in ys) over the unit cubes with the axes U (columns, alpha_k = U[0, k] >= 0)
+    that contain 000, 010, 001 and meet e11, where r_11 means q = max(cube ∩ e11).  The cube is
+    {c_k <= u_k.y <= c_k + 1}; every reach is a minimum of affine functions of c, and p <= q is a set of linear
+    inequalities, so for each j (011 is cut off by the slab j: c_j >= s_j) this is a linear programme in (c, t1, t2)."""
+    from scipy.optimize import linprog
+    a, b, g = U[0], U[1], U[2]
+    s = b + g
+    lo_max = np.minimum(0, np.minimum(b, g))
+    lo_min = np.maximum(0, np.maximum(b, g)) - 1
+    if np.any(lo_min > lo_max + 1e-12):
+        return None, None
+    pos = [k for k in range(3) if a[k] > 1e-12]
+    best = (None, None)
+    for j in range(3):
+        A, B = [], []
+        for k in pos:
+            for t, keys in ((0, [x]), (1, ys)):
+                for key in keys:
+                    pk = PTS[key][0] * b[k] + PTS[key][1] * g[k]
+                    row = [0.0] * 5
+                    row[k], row[3 + t] = -1 / a[k], 1.0
+                    A.append(row)
+                    B.append((1 - pk) / a[k])
+            for l in pos:
+                row = [0.0] * 5
+                row[k] += 1 / a[k]
+                row[l] -= 1 / a[l]
+                A.append(row)
+                B.append(s[k] / a[k] + (1 - s[l]) / a[l])
+            row = [0.0] * 5
+            row[k] = 1 / a[k]
+            A.append(row)
+            B.append(1 + s[k] / a[k])
+            row = [0.0] * 5
+            row[k] = -1 / a[k]
+            A.append(row)
+            B.append((1 - s[k]) / a[k])
+        bounds = []
+        for k in range(3):
+            lo, hi = lo_min[k], lo_max[k]
+            if k not in pos:
+                lo, hi = max(lo, s[k] - 1), min(hi, s[k])
+            if k == j:
+                lo = max(lo, s[k])
+            if lo > hi + 1e-12:
+                break
+            bounds.append((lo, max(lo, hi)))
+        else:
+            res = linprog([0, 0, 0, -1, -1], A_ub=np.array(A), b_ub=np.array(B), bounds=bounds + [(None, 1), (None, 1)],
+                          method='highs')
+            if res.status == 0 and (best[0] is None or -res.fun > best[0]):
+                best = (-res.fun, res.x[:3])
+    return best
+
+
+def meets(d0, seed=1, starts=600, refine=8):
+    def f(v, x, ys):
+        R = Rot.from_rotvec(v).as_matrix()
+        fa = frame_angle(R)
+        if fa < d0:
+            return 5 + d0 - fa
+        val, _ = law_lp(R * np.where(R[0] < 0, -1, 1), x, ys)
+        return 3.0 if val is None else -val
+    V = Rot.random(starts, random_state=seed).as_rotvec()
+    for name, x, ys in LAWS:
+        cand = sorted((f(v, x, ys), i) for i, v in enumerate(V))[:refine]
+        best = (9, None)
+        for val, i in cand:
+            if val < 3:
+                r = minimize(f, V[i], args=(x, ys), method='Nelder-Mead',
+                             options=dict(xatol=1e-9, fatol=1e-11, maxiter=1500))
+                if r.fun < best[0]:
+                    best = (r.fun, r.x)
+        R = Rot.from_rotvec(best[1]).as_matrix()
+        print("cubes meeting e11, frame angle >= %g: largest %s = %.5f (at frame angle %.4f)"
+              % (d0, name, -best[0], frame_angle(R)), flush=True)
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "table"
     d0 = float(sys.argv[2]) if len(sys.argv) > 2 else (0.05 if mode == "table" else 0.02)
@@ -185,6 +274,12 @@ def main():
             print("reaches (e00, e10, e01, e11) = %s: smallest max-width %.5f" % (r, best_width(S, d0, rng)), flush=True)
     elif mode == "paths":
         paths(rng, d0)
+    elif mode == "meets":
+        meets(d0)
+    elif mode == "example":
+        S = np.array(L3.tolist() + [(0.437, 0, 0), (0.714, 1, 0), (0.157, 0, 1), (0.157, 1, 1), (0.437, 1, 1)], float)
+        print("path cube with reaches (0.437, 0.714, 0.157) and M ∩ e11 = [0.157, 0.437]: smallest largest width %.5f"
+              " (frame angle >= 0.02)" % best_width(S, 0.02, rng, tries=40), flush=True)
     elif mode == "gaps":
         print("largest min slack %.5f at reaches of M %s, of E %s" % gaps(rng))
     else:

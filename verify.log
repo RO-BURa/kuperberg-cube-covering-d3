@@ -253,6 +253,12 @@ all checks pass: True
 (c) 1967370 pairs of reach vectors satisfying the plane-sum law; with the four adjacent gaps pairwise disjoint: 0
 all checks pass: True
 
+== 5j. Lemma 54: the corner law for a path cube (branch and bound over all rotations, the local steps at P000 and near Q)
+(b) 32 (chart, rotation) pairs at the frames of P000; values 1,1,1,1,0,0 at q0 and alpha_k > 0 on the boxes of half-width 1/1024; H < 0 on |v|_inf = 1 (1080 squares, largest upper bound -0.4370): True
+(a) branch and bound over SO(3): 419724 boxes excluded, 5534 in Reg(1/10), 328 in the boxes of (b), 423538 splits, smallest box side 2^-13
+(c) Step Q with eps = 1/10: d >= 0.98995, kappa <= 0.52911, c1 <= 1.11735, c2 <= 0.63986; margins 0.43453 and 0.43401 (> 0); t1 <= 0.05013, alpha_- <= 0.3933 < d; min of F(t)/t^2 on (0, 1/19]: 1.7474 (> 0)
+all checks of Lemma 54 pass: True
+
 == 6. F1: numerics (how close the sum comes to 1)
 s=1.000: 597 frames in which the square fits; largest sum of the four heights = 0.96513  (heights [0.0084 0.0055 0.0019 0.9494])
 s=0.999: 376 frames in which the square fits; largest sum of the four heights = 0.81682  (heights [0.0076 0.0349 0.0116 0.7627])
