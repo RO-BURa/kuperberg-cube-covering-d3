@@ -242,6 +242,17 @@ D_c, c = 5/6, contains the corners [(0, 1), (1, 1)]
 corner incidences: 4 (Corollary 10 would need 8)
 all checks pass: True
 
+== 5i. Lemma 51, Corollary 52, Proposition 53: the corner law, every step on random frames; the plane-sum law
+(a) p(1/2) = 1/4, p' <= -3/2 on [0, 1/2]: True ; sqrt((sqrt2 - 1)/2) < 1/2: True
+(b) 11107 frames containing F (x 8 symmetries); reach formula = membership test: True
+    cases at the corner 00: prism 4800, an axis in (-,-) 63042, pattern (-,+),(+,-),(+,+) 21014
+    largest r00 in the pattern case 0.2674 (bound sqrt((sqrt2-1)/2) = 0.4551)
+    corner law: 1 - max(r_p + min(r_p', r_p'')) >= 5.39e-05 ; plane-sum law: 1 - max(min(...)) >= 5.08e-05
+    smallest (1 - largest of the two) / (angle between K and the frame of Q) = 0.2185
+    not proved, for 6.7: largest min{(1+max(r00,r10))(1+max(r01,r11)), (1+max(r00,r01))(1+max(r10,r11))} = 2.000000, largest (1+r00)(1+r11), (1+r10)(1+r01) = 2.000000
+(c) 1967370 pairs of reach vectors satisfying the plane-sum law; with the four adjacent gaps pairwise disjoint: 0
+all checks pass: True
+
 == 6. F1: numerics (how close the sum comes to 1)
 s=1.000: 597 frames in which the square fits; largest sum of the four heights = 0.96513  (heights [0.0084 0.0055 0.0019 0.9494])
 s=0.999: 376 frames in which the square fits; largest sum of the four heights = 0.81682  (heights [0.0076 0.0349 0.0116 0.7627])
