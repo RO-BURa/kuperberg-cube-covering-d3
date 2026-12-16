@@ -1,0 +1,7 @@
+s = 1 - 1e-04, h = 0.000: smallest w found 0.1571
+s = 1 - 1e-04, h = 0.001: smallest w found 0.1624
+s = 1 - 1e-04, h = 0.010: smallest w found 0.2134
+s = 1 - 1e-04, h = 0.050: smallest w found 0.3939
+s = 1 - 1e-04, h = 0.100: smallest w found 0.5372
+s = 1 - 1e-04, h = 0.250: smallest w found 0.5927
+s = 1 - 1e-04, h = 0.500: smallest w found 0.5927

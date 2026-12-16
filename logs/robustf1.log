@@ -1,0 +1,4 @@
+s = 1 - 1e-04, mode diag 0.500: largest total length on the x-edges found 0.9754 ; from the path cubes of transverse.py (h = h2 = 0.500, w = 0.5965): 0.9753
+s = 1 - 1e-04, mode diag 0.200: largest total length on the x-edges found 0.9788 ; from the path cubes of transverse.py (h = h2 = 0.200, w = 0.5944): 0.9787
+s = 1 - 1e-04, mode diag 0.100: largest total length on the x-edges found 1.0093 ; from the path cubes of transverse.py (h = h2 = 0.100, w = 0.5372): 1.0093
+s = 1 - 1e-04, mode diag 0.050: largest total length on the x-edges found 1.2517 ; from the path cubes of transverse.py (h = h2 = 0.050, w = 0.3939): 1.2517

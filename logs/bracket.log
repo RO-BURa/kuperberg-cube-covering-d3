@@ -1,0 +1,4 @@
+s = 1 - 1e-04, g = 0.000: largest rho_C + r_D found 1.8264
+s = 1 - 1e-04, g = 0.500: largest rho_C + r_D found 1.8264
+s = 1 - 1e-04, g = 0.900: largest rho_C + r_D found 1.8264
+s = 1 - 1e-04, g = 1.000: largest rho_C + r_D found 1.7077

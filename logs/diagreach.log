@@ -1,0 +1,8 @@
+s = 1 - 1e-03: largest r found 0.85267 = 1 - 4.66 sqrt(1-s) (Lemma 24: r <= 0.96687); largest r + r' found 0.85289 at (r, r') = [0.0032 0.8497]
+s = 1 - 1e-04: largest r found 0.95228 = 1 - 4.77 sqrt(1-s) (Lemma 24: r <= 0.98985); largest r + r' found 0.95230 at (r, r') = [9.519e-01 4.000e-04]
+(r, r') = (0.60, 0.00): smallest side of a cube containing B, D, (1-r,0,0), (1-r',1,1) found: 0.9917882
+(r, r') = (0.60, 0.05): smallest side of a cube containing B, D, (1-r,0,0), (1-r',1,1) found: 0.9940277
+(r, r') = (0.05, 0.05): smallest side of a cube containing B, D, (1-r,0,0), (1-r',1,1) found: 0.9540361
+(r, r') = (0.10, 0.10): smallest side of a cube containing B, D, (1-r,0,0), (1-r',1,1) found: 0.9654074
+(r, r') = (0.20, 0.20): smallest side of a cube containing B, D, (1-r,0,0), (1-r',1,1) found: 0.9873888
+(r, r') = (0.30, 0.30): smallest side of a cube containing B, D, (1-r,0,0), (1-r',1,1) found: 1.0000000

@@ -65,6 +65,13 @@ all exact checks of Lemma 20 pass
     hence in the regime: w >= 1.22726 (1-s)^(1/4) >= (6/5)(1-s)^(1/4)
 all checks of Lemma 21 pass
 
+== 5d. Lemma 24 (reach past a face diagonal): symbolic steps and a floating-point sanity check
+(a) identity for the l1 step: ok ; factorisation: ok
+(b) min over samples of sum t - (2m + t0): 0.00e+00 (>= 0 expected)
+(c) s = 0.900: largest r over 3000 sampled rotations 0.0839 <= bound 0.5052 : True
+(c) s = 0.990: largest r over 3000 sampled rotations 0.6811 <= bound 0.8846 : True
+(c) s = 0.999: largest r over 3000 sampled rotations 0.8121 <= bound 0.9669 : True
+
 == 6. F1: numerics (how close the sum comes to 1)
 s=1.000: 597 frames in which the square fits; largest sum of the four heights = 0.96513  (heights [0.0084 0.0055 0.0019 0.9494])
 s=0.999: 376 frames in which the square fits; largest sum of the four heights = 0.81682  (heights [0.0076 0.0349 0.0116 0.7627])

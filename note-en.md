@@ -3,7 +3,7 @@
 Partial results on W. Kuperberg's covering conjecture in dimension 3.
 Written 2026-12-16, extended the same day by section 5. **This is not a proof of the conjecture.** Sections 1–5 contain
 statements with complete proofs (Proposition 5 rests on exact rational computations, Theorems 11, 16 and 19 and
-Lemma 21 on exact symbolic and rational checks; anyone can rerun them). Section 6 is numerical evidence only and is labelled as such. Nothing here has
+Lemma 21 on exact symbolic and rational checks; anyone can rerun them; Lemmas 23 and 24 are proved by hand). Section 6 is numerical evidence only and is labelled as such. Nothing here has
 been reviewed by a mathematician. The computations and the text were produced with an AI Assistant.
 
 ## 0. The problem
@@ -487,6 +487,61 @@ The signs forced in Steps 1, 3 and 5 are what turns a first-order cost into the 
 unit-length segments alone would not do: the cube can contain C, C − We₁, C − e₂ and C − e₃ with w of order √(1−s)
 (numerically, explicit frames give w = 3.6√(1−s)); the fourth corner (w,0,1) of R_w is needed.
 
+### 5.9 Pattern FDD: the two cubes at the face x = 1
+
+In pattern FDD let K₁ contain the face x = 0, K₂ the vertices A = 100, C = 111 and K₃ the vertices B = 110, D = 101 of
+the face x = 1. For v ∈ {A, B, C, D} let e_v be the x-edge that ends at v. The cube of the pair that contains v meets
+e_v in a segment ending at v; call its length ρ_v. Let ℓ_v be the length of the longest segment of e_v ending at v
+that lies in K₂ ∪ K₃. By Corollary 18 and Theorem 19, a covering needs ℓ_v ≥ 1 − h_v with Σh_v ≤ 1 − (2/5)√(1−s), so
+
+    ℓ_A + ℓ_B + ℓ_C + ℓ_D ≥ 3 + (2/5)√(1−s).                                                           (5.8)
+
+**Lemma 23 (crossing).** If ℓ_A + ℓ_B + ℓ_C + ℓ_D > 2 + s, then ℓ_v > ρ_v for some v ∈ {A, C} and for some v ∈ {B, D}.
+So in an FDD covering K₃ continues the segment of K₂ on e_A or on e_C towards x = 0, and K₂ continues the segment of K₃
+on e_B or on e_D. More precisely, (ℓ_A − ρ_A) + (ℓ_C − ρ_C) ≥ (1−s) + (2/5)√(1−s) + h_B + h_D, and symmetrically.
+
+*Proof.* K₂ contains A and C, so its segments on e_A and e_C both contain the points with x = 1, and Lemma 6 (the two
+edges differ by (0,1,1)) gives ρ_A + ρ_C ≤ s. If ℓ_A = ρ_A and ℓ_C = ρ_C, then Σℓ_v ≤ s + ℓ_B + ℓ_D ≤ s + 2. The
+same argument applies to K₃, B, D. For the quantitative form: ℓ_A + ℓ_C ≥ 2 − h_A − h_C ≥ 1 + (2/5)√(1−s) + h_B + h_D
+by Theorem 19, and ρ_A + ρ_C ≤ s. ∎
+
+Up to the symmetries of the square A B C D that keep the two diagonals, K₃ continues the segment on e_A and K₂ the one
+on e_D; the two cubes then cross in the face y = 0. A cube that continues an edge of the other cube must reach far
+towards x = 0 on an edge whose far end it does not contain. The next lemma limits such reaches.
+
+**Lemma 24 (reach past a face diagonal).** Let K be a cube of side s with 2/3 ≤ s² ≤ 1 that contains B = (1,1,0),
+D = (1,0,1) and the point (1 − r, 0, 0), r ≥ 0. Then
+
+    r² ≤ s² − √2·s·√(1 − s²),      in particular  r ≤ 1 − √(1 − s).
+
+The same holds for the point (1 − r, 1, 1) on the line of e_C, and, after a symmetry of Q, for any face, any diagonal
+of it and either of the two edges perpendicular to the face at the other two vertices.
+
+*Proof.* Let u_k = (a_k, b_k, c_k), k = 1, 2, 3, be the axes of K. They are the rows of an orthogonal matrix, so the
+columns a = (a_k), b = (b_k), c = (c_k) are orthonormal vectors of ℝ³. The differences (r, 1, 0), (r, 0, 1) and
+(0, 1, −1) of the three points have components of absolute value at most s along each axis: x_k = ra_k + b_k and
+y_k = ra_k + c_k satisfy |x_k|, |y_k|, |x_k − y_k| ≤ s. Put ζ_k = (x_k − y_k)/√2 = (b_k − c_k)/√2 and
+ξ_k = (x_k + y_k)/√2. Then |ζ_k| ≤ m := s/√2 and |ξ_k| + |ζ_k| = √2·max(|x_k|, |y_k|) ≤ √2 s, while
+Σ_k ζ_k² = |b − c|²/2 = 1 and Σ_k ξ_k² = |2ra + b + c|²/2 = 1 + 2r². Hence
+
+    1 + 2r² ≤ Σ_k (√2 s − |ζ_k|)² = 6s² + 1 − 2√2 s Σ_k |ζ_k|.
+
+Each |ζ_k| lies in [τ₀, m], τ₀ := √(1 − 2m²) = √(1 − s²), because the other two squares add up to at most 2m²; and
+τ₀ ≤ m since 3m² ≥ 1. On [τ₀, m], (t − τ₀)(m − t) ≥ 0 gives t ≥ (t² + mτ₀)/(m + τ₀), so
+Σ_k |ζ_k| ≥ (1 + 3mτ₀)/(m + τ₀) = 2m + τ₀ = √2 s + √(1 − s²). Inserting this gives r² ≤ s² − √2 s √(1 − s²).
+For the second form put u = √(1 − s); with √(2 − u²) ≥ √2 (1 − u²/2),
+(1 − u)² − s² + √2 s √(1 − s²) ≥ u[3u − 3u² − u³ + u⁴] = u²(1 − u)(3 − u²) ≥ 0. ∎
+
+*Remarks.* For three points the sum of squared distances, the argument of Lemma 1 (ii), only gives r² ≤ 3s² − 2,
+i.e. r ≤ 1 − 3(1−s) roughly; the hexagon |x|, |y|, |x − y| ≤ s in each axis is what produces the order √(1−s). The
+bound is not sharp: numerically the largest r is about 1 − 4.8√(1−s) (6.5), reached by cubes that contain the whole
+face x = 1 with one long segment on e_A, the extreme cubes of Theorem 11. At s = 1 the cube Q gives r = 1, so the
+statement is of the same rigid kind as Theorem 11. Lemma 24 limits the reach of one cube on one edge. For two edges
+the searches of 6.5 find much more: no cube containing B, D, (1 − r, 0, 0) and (1 − r', 1, 1) with r + r' more than
+2·10⁻⁴ above the largest single reach. If "r + r' ≤ 1 for s < 1" were proved, Lemma 23 would reduce FDD to the case
+in which K₃ continues exactly one of the segments on e_A, e_C and K₂ exactly one of those on e_B, e_D: if K₃ continued
+both, ℓ_A + ℓ_C would be at most its reaches r + r' ≤ 1, and Σℓ_v ≤ 3 would contradict (5.8).
+
 ## 6. Numerical evidence (not proved)
 
 All numbers in this section come from floating-point computations and from searches that can miss solutions.
@@ -621,6 +676,46 @@ covering (`configs/four_cubes_cover_s0.95.json`).
   w ≳ (2√(2(1−s)))^{1/2} = (8(1−s))^{1/4}; equivalently, the smallest side of a cube that contains R_w and B is
   1 − w⁴/8 + o(w⁴). A turn about the z-axis does not help in the first step, because it makes the x-side of R_w count
   against the y-extent at first order.
+- **Two simpler statements that would give the two-cube statement are false.** For an x-edge v let ℓ_v be the length
+  of the segment of e_v ending at the face x = 1 that K₂ ∪ K₃ cover without gap; FDD needs Σℓ_v > 3 (Theorem 11).
+  (i) "For one of the diagonal pairs (e_A, e_C), (e_B, e_D) the two values ℓ add up to at most 1" fails: at
+  s = 0.9999, a cube K₂ that contains the face x = 1 and meets e_A and e_D in segments of length 0.4 (F1 allows this),
+  together with a path cube K₃ that contains D and the part x ≥ 0.157 of the face y = 1 (as in Lemma 21), covers the
+  four edges of the face x = 1 and gives 1.243 for both pairs (Σℓ = 2.49). Without the face-edge condition both pairs
+  can even reach 1.688 (Σℓ = 3.38). (ii) "One of K₂, K₃ meets the x-edges in total length at most 1" fails as well:
+  both can meet them in 1.688 while the edges of the face x = 1 are covered (sum 3.38 > 3); the two cubes then lie
+  along the same side face and cover the same two x-edges, so their union is only 1.69. So a proof has to bound the
+  union, not the sum of the two lengths, and has to use the edges of the face x = 1 (numerical; `fddpair.py`-type
+  searches and direct constructions).
+- **Two path cubes do not beat a face cube plus a path cube.** Two cubes of Lemma 21 type, one with extra vertex A
+  and its rectangle on e_C, e_D, the other with extra vertex D and its rectangle on e_B, e_C, give Σℓ = 2.53 at
+  s = 0.9999 but leave a piece of length 0.014 ≈ √(2(1−s)) of the face edge AB uncovered next to B; B is a corner of
+  the rectangle of K₃, and covering even a short piece from a corner of the rectangle is expensive (next bullet).
+  Replacing the first cube by one with extra vertex C and its rectangle on e_A, e_B leaves the same piece of AD
+  uncovered next to A (`twopath.py`, `logs/twopath.log`). The largest values of Σℓ found remain those of the face cube
+  plus a path cube.
+- **Covering from a corner of the rectangle.** If the path cube of Lemma 21 must also contain (1, 0, 1 − h), i.e.
+  cover a piece of length h of the edge of the face x = 1 that leaves the corner (1,0,1) of R_w towards the fourth
+  vertex (1,0,0), the smallest w found grows quickly with h: 0.157, 0.162, 0.213, 0.394, 0.537 for h = 0, 0.001, 0.01,
+  0.05, 0.1 and 0.593 for h = 0.25 and 0.5 (`transverse.py`, `logs/transverse.log`, s = 0.9999). From the extra vertex B, in contrast, the optimal cube of `lrect.py` itself already covers the
+  edge towards (1,0,0) except a piece of length 0.014 ≈ √(2(1−s)) at the far end (`logs/twopath.log`); this is the
+  non-robustness of F1 described below.
+- **Reach past a face diagonal (Lemma 24).** `diagreach.py` (`logs/diagreach.log`) maximises, over cubes containing
+  B and D, the reach r on the line of e_A and the sum r + r' of the reaches on the lines of e_A and e_C. The largest
+  r found is 0.853 = 1 − 4.7√(1−s) at s = 0.999 and 0.952 = 1 − 4.8√(1−s) at s = 0.9999 (the extreme cubes of
+  Theorem 11), against the bounds 0.967 and 0.990 of Lemma 24. The largest r + r' found exceeds it by at most 2·10⁻⁴
+  and is reached with one of r, r' almost 0. Reaching on both lines is much harder than the sum suggests: the smallest
+  cubes found that contain B, D, (1 − r, 0, 0) and (1 − r, 1, 1) have sides 0.954, 0.965, 0.987 and 1 for
+  r = 0.05, 0.1, 0.2 and 0.3 (for r = 0.3 no cube of side below 1 was found). If "r + r' ≤ 1 for s < 1" were proved, Lemma 23 would leave only the case in which
+  each cube continues exactly one segment of the other, with Σℓ = ρ_C + ℓ_D + ℓ_A + ρ_B after a symmetry.
+- **F1 is robust if the cube keeps a fixed part of every edge of the face.** `robustf1.py` (`logs/robustf1.log`,
+  s = 0.9999) maximises the length in which a cube meets the four x-edges when it contains only A, C and the points at
+  distance θ from A and from C on the four edges of the face x = 1 (for θ = 1/2: the four midpoints of these edges).
+  Largest values found: 0.975, 0.979, 1.009 and 1.252 for θ = 1/2, 0.2, 0.1 and 0.05. The maximisers are cubes of the
+  family of `transverse.py` with h = h2 = θ (rectangle on two x-edges, plus pieces of length θ of both face edges
+  towards the fourth vertex); for θ ≥ 0.2 they have w ≈ 0.595. So, numerically, a cube that covers at least 1/5 of
+  every edge of the face from its own two vertices covers less than 1 of the x-edges, as if it contained the whole
+  face; the failure of robustness below needs a face edge that is left almost entirely to the other cube.
 - **F1 is not robust.** The path cube of the family at s = 1 − 10⁻⁶ contains three vertices B, C, D of the face
   x = 1 and the edge from B to the fourth vertex A except a piece of length 0.0014 ≈ √(2(1−s)) next to A, yet it
   covers 1.896 of the four x-edges. Theorem 11 gives less than 1 when A is in the cube too. So any argument that uses
@@ -638,7 +733,20 @@ covering (`configs/four_cubes_cover_s0.95.json`).
    about 3.3(1−s)^{1/4}, and its extremal pairs are degenerate: a cube that almost contains the face x = 1 and a path
    cube that almost contains a side face. The one-cube statement behind the family is now Lemma 21 (a path cube that
    covers two x-edges almost entirely pays (6/5)(1−s)^{1/4}); what is missing is the two-cube part, i.e. that the pair
-   cannot do better than one near-face cube plus one such path cube.
+   cannot do better than one near-face cube plus one such path cube. Lemma 23 shows that each cube of the pair must
+   continue a segment of the other. A proof of the two-edge form of Lemma 24 ("r + r' ≤ 1 for s < 1", 5.9) would leave
+   one case: up to symmetry Σℓ_v = ρ_C + ℓ_D + ℓ_A + ρ_B, where K₂ continues the segment of K₃ on e_D and K₃ that of K₂
+   on e_A. In that case the connection matters: K₂ must cover e_D from its far end up to the point where the segment
+   of K₃ begins, and vice versa. Without the connection, ρ_C + (reach of K₂ on e_D) reaches 1.83 at s = 0.9999, and
+   still 1.83 if K₂ must also cover 0.9 of the face edge from C to B, and 1.71 if it contains B (`bracket.py`,
+   `logs/bracket.log`); so the one-cube bounds have to carry the connection. The numerically extremal pairs of this case are again a cube containing the face x = 1 plus a path
+   cube, so the missing estimates are a robust form of F1 for cubes that miss a thin part of the face and the cost of
+   covering an edge of the face x = 1 from a corner of the rectangle of a path cube (6.5). The numbers of 6.5 suggest
+   the following split. If one of K₂, K₃ covers at least 1/5 of every edge of the face x = 1 from its own two vertices,
+   it seems to cover less than 1 of the x-edges ("robust F1"); a proof of "at most 1 + (2/5)√(1−s)" for such cubes
+   would finish this case with Corollary 7 for the other cube. Otherwise each cube leaves more than 4/5 of some face
+   edge to the other, each contains most of a path of three face vertices, and estimates of the kind of Lemma 21,
+   with the overlap of the two cubes on the x-edges taken into account, are needed.
 2. A classification of the limit configurations (three closed unit cubes covering Q) that satisfy Lemma 9 in all
    three directions. We expect that at least two of the three cubes must be translates of Q, but have not proved it.
 3. For the limits in which two or three cubes are translates of Q, a second-order analysis at the scale √(1−s):
@@ -652,7 +760,8 @@ covering (`configs/four_cubes_cover_s0.95.json`).
    The rates differ: √(1−s) for the near-degenerate family of 6.2, (1−s)^{1/4} for the FDD family of 6.5.
 
 Of these, only part of item 1 is done: F1 (Theorem 11, which excludes FF), its quantitative form (Theorem 19), the
-opposite-face bound (Theorem 16) and the path-cube bound (Lemma 21). The
+opposite-face bound (Theorem 16), the path-cube bound (Lemma 21), and for FDD the crossing lemma (Lemma 23) and the
+reach bound past a face diagonal (Lemma 24). The
 truth of the conjecture for d = 3 is therefore still open as far as this repository is concerned; the evidence
 collected here points towards it being true.
 
@@ -672,6 +781,10 @@ Longer searches (minutes to an hour, results depend on the seed):
     python3 fddpair.py 0.9999 2 2             # side, runs per start type, seed (section 6.5; writes out/fddpair_0.9999.npy)
     python3 fddfam.py build 0.9999 exact      # side (section 6.5; uses out/fddpair_0.9999.npy, writes configs/fdd_family_s0.9999.json)
     python3 lrect.py 0.9999 0.999999          # sides (section 6.5: smallest w for a cube containing R_w and B)
+    python3 transverse.py 0.9999 0 0.01 0.1   # side, values of h (section 6.5: covering from a corner of the rectangle)
+    python3 twopath.py 0.9999                 # side (section 6.5: two path cubes)
+    python3 diagreach.py 0.999 0.9999         # sides (sections 5.9, 6.5: reach of a cube containing B and D)
+    python3 bracket.py 0.9999 0 0.5 1         # side, values of g (section 7: reaches without the connection)
     python3 show.py configs/fee_skeleton_cover_s0.9995.json
     python3 draw.py configs/fee_skeleton_cover_s0.9995.json out.png
 

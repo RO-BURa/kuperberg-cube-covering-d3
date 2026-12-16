@@ -23,6 +23,9 @@ echo
 echo "== 5c. Lemma 21 (path cubes, margin of order (1-s)^(1/4)): exact branch and bound and constants"
 python3 pathcube.py
 echo
+echo "== 5d. Lemma 24 (reach past a face diagonal): symbolic steps and a floating-point sanity check"
+python3 lemma24check.py
+echo
 echo "== 6. F1: numerics (how close the sum comes to 1)"
 python3 f1num.py 60000
 python3 f1check.py 120000
