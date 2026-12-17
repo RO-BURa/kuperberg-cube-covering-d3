@@ -1,15 +1,19 @@
 # Three cubes of side < 1 and the unit cube
 
 Partial results on W. Kuperberg's covering conjecture in dimension 3.
-Written 2026-12-16, extended the same day by section 5. **This is not a proof of the conjecture.** Sections 1–5
+Written 2026-12-16, extended the same day by section 5 and on 2026-12-17 by Lemma 56 to Corollary 61.
+**This is not a proof of the conjecture.** Sections 1–5
 contain statements with complete proofs (Proposition 5 rests on exact rational computations, Theorems 11, 16 and 19
 and Lemma 21 on exact symbolic and rational checks; anyone can rerun them; Lemmas 23, 24, 29, 32, 34, 35, 43, 44, 46,
-48, 50 and 51, Corollaries 30, 31, 36, 38, 40, 42, 49 and 52, Examples 33 and 41 and Propositions 37, 39, 45, 47, 53
-and 55 are proved by hand (the few exact computations they use are rechecked by `corners.py` and `prisms.py`, and
-`cornerlaw.py` evaluates the steps of Lemma 51 on random frames), Lemmas 25, 27 and 54 by hand together with a branch
-and bound in outward-rounded interval arithmetic). Two of the seven vertex patterns, FF and FDD, are excluded
-(Corollary 12, Theorem 28); for each of the other five the twelve edges can be covered (Proposition 5), so the faces
-will have to be used (see 7 for an order of exclusion that could still let edge arguments handle some of them).
+48, 50, 51 and 60, Corollaries 30, 31, 36, 38, 40, 42, 49, 52, 58 and 61, Examples 33 and 41 and Propositions 37,
+39, 45, 47, 53, 55, 57 and 59 are proved by hand (the few exact computations they use are rechecked by `corners.py` and
+`prisms.py`, and `cornerlaw.py` evaluates the steps of Lemma 51 on random frames), Lemmas 25, 27, 54 and 56 by hand
+together with a branch and bound in outward-rounded interval arithmetic). Two of the seven vertex patterns, FF and FDD,
+are excluded (Corollary 12, Theorem 28); in the limit s → 1, no limit configuration has exactly one translate of Q
+(Proposition 59), but no cube of a covering is parallel to Q (Lemma 60), so only the limits without a translate of Q
+matter, and excluding them is equivalent to the conjecture (Corollary 61); for each of the other five patterns the
+twelve edges can be covered (Proposition 5), so the faces will have to be used (see 7 for an order of exclusion that
+could still let edge arguments handle some of them).
 Section 6 is numerical evidence only and is labelled as such. Nothing here has been reviewed by a mathematician.
 The computations and the text were produced with an AI Assistant.
 
@@ -350,12 +354,11 @@ first-order data (W, λ) such that each W_j is ≥ 0 or ≤ 0 on its square and 
 (The argument gives no explicit bound on s.) What remains in the limit with exactly one translate of Q are the cases
 described after Proposition 39: in some direction the cube near Q keeps segments of two adjacent parallel edges, and
 W_j changes sign along the line of their common face, or W_j vanishes there and λ = 0 (the degenerate cases need the
-next order), and by Propositions 45, 47, 53, 55 and Corollary 49 below only one vertex structure is left for the two
-turned cubes (one contains a face, the other exactly a path of three vertices of the opposite face and meets the edge
-through the fourth vertex).
+next order), and Corollary 58 below (with Propositions 45, 47, 53, 55, 57 and Corollary 49) shows that none of them
+occurs: there is no limit of coverings with exactly one translate of Q among the limit cubes, equal to Q.
 If K₁⁰ = Q + t with all t_j ≠ 0, the faces of Q away from Q + t lie outside K₁ⁿ for large n and Proposition 37
-applies directly; a component t_j = 0 leads back to the first-order analysis in that direction. Limits with two or
-three translates of Q are not touched.
+applies directly; the translates with some t_j = 0 are excluded in Proposition 59 below, so that no limit of
+coverings has exactly one translate of Q. Limits with two or three translates of Q are not touched.
 
 Limits without a translate of Q cannot be excluded by statements at s = 1 alone:
 
@@ -673,13 +676,157 @@ max(r₀₀, r₀₁) + r₁₀ < 1. If r₀₀ ≤ r₁₀ the first holds and 
 (Lemma 34); otherwise Lemma 54 says that r₀₀ + min(r₁₀, r₀₁) < 1, which is one of the two. ∎
 
 So case (2) is left only with M ∩ e₁₁ = [p, q], 0 < p ≤ q < 1. There the argument of Proposition 53 works as soon as
-M satisfies the plane-sum law with r₁₁ replaced by q, for instance if r₀₀ + q < 1 and the corner laws with q at 11
-hold (as in the proof of Corollary 52); edge-level configurations show that Lemmas 34 and 54 alone do not suffice,
-even with the first-order structure below (6.7).
-For λ > 0 the first-order data give some of it: the quarter-planes of the remark after Lemma 50 are pairwise
-disjoint, so the convex hulls of the four uncovered sets are disjoint and, since the uncovered set of e₁₁ contains
-[0, p), all gaps of the other x-edges lie above p; if e₁₁ also has an uncovered part above q, they lie above 1 − ρ₁₁
-and the proof of Proposition 55 applies.
+M satisfies the plane-sum law with r₁₁ replaced by q. The following lemma gives it.
+
+**Lemma 56 (the laws with q).** Let K be a closed unit cube that contains 000, 010 and 001, is not a translate of Q
+and meets the x-edge e₁₁ = {(x, 1, 1)}. Let r_ab be its reach along e_ab from x = 0 (ab = 00, 10, 01) and
+q = max{x : (x, 1, 1) ∈ K}. Then
+
+    (D2) r₀₀ + q < 1,   (C10) r₁₀ + min(r₀₀, q) < 1,   (C01) r₀₁ + min(r₀₀, q) < 1,   (C11) q + min(r₁₀, r₀₁) < 1.
+
+*Proof* (computer-assisted, with a local step by hand). K is convex and contains 000, 010, 001, so it contains
+(x, a, b) for 0 ≤ x ≤ r_ab, and (x, 1, 1) ∈ K for x = q. A finite point set lies in some unit cube with the frame of K
+exactly when its width along each axis of K is at most 1. So each law fails exactly when one of these point sets fits
+in a unit cube of the frame of K:
+
+    D2:  000, 010, 001, (1 − b, 0, 0), (b, 1, 1)                    for some b ∈ [0, 1];
+    C11: 000, 010, 001, (b, 1, 0), (b, 0, 1), (1 − b, 1, 1)         for some b ∈ [0, 1];
+    C10: 000, 010, 001, (b, 0, 0), (1 − b, 1, 0), (h, 1, 1)         for some 0 ≤ b ≤ h ≤ 1.
+
+(For C10: if r₁₀ + min(r₀₀, q) ≥ 1, take b = 1 − r₁₀ ≤ min(r₀₀, q) and h = q; conversely such points give
+r₀₀ ≥ b, r₁₀ ≥ 1 − b and q ≥ h ≥ b. The others are the same.) C01 is C10 with y and z exchanged.
+(a) `qlaw.py` runs a branch and bound over all rotations (quaternion charts and outward-rounded interval arithmetic
+as for Lemmas 25, 27 and 54) and over b: a box is excluded if the width conditions, as lower bounds linear in b and h,
+have no solution, and accepted if it lies in Reg(1/10). Every box is excluded or accepted. So, up to the symmetry
+y ↔ z, it remains to prove the laws for frames in Reg(ε), ε = 1/10.
+(b) Step Q. Number and sign the axes u_k of K so that the orthogonal matrix O = (o_jk) with columns u_k = (o_1k, o_2k,
+o_3k) has |o_jk| ≤ ε for j ≠ k; then o_kk ≥ d := √(1 − 2ε²), and δ_k := 1 − o_kk. K = {p : α_k ≤ u_k·p ≤ α_k + 1}, and
+the three points give α_k ≤ min(0, o_2k, o_3k) and α_k + 1 ≥ max(0, o_2k, o_3k). Put s = o₁₂, t = o₁₃ and
+θ = max(|s|, |t|) ≤ ε. If θ = 0, the facts below give O = I and K is a translate of Q; so θ > 0.
+(F1) The width of {000, 010, 001} along u₂ is at most 1, so o₃₂ ≥ o₂₂ − 1 = −δ₂; likewise o₂₃ ≥ −δ₃. As u₂ ⊥ u₃,
+o₂₂o₂₃ + o₃₃o₃₂ = −st. Put ρ = max(|o₂₃|, |o₃₂|) and δ = max(δ₂, δ₃). If o₂₃, o₃₂ ≥ 0, then ρ ≤ θ²/d; if one of them is
+negative, it is at least −δ, and the identity bounds the other by (θ² + δ)/d. As δ₂ = (s² + o₃₂²)/(1 + o₂₂) and
+δ₃ = (t² + o₂₃²)/(1 + o₃₃), δ ≤ (θ² + ερ)/(1 + d), and so ρ ≤ C_ρθ², C_ρ = (2 + d)/(d(1 + d) − ε). Then
+δ₂ ≤ (s² + λθ²)/(1 + d) with λ = C_ρ²ε², δ₂ ≤ κθ², and the same for δ₃ and t, κ = (1 + λ)/(1 + d). Also
+o₂₂o₂₃ = −st − o₃₃o₃₂ ≤ −st + δ₂, so o₂₃ ≤ max(0, −st + δ₂)/d.
+(F2) u₁ ⊥ u₂, u₃ gives o₂₁ = −(o₁₁s + o₃₁o₃₂)/o₂₂ and o₃₁ = −(o₁₁t + o₂₁o₂₃)/o₃₃, hence |o₂₁|, |o₃₁| ≤ C_aθ with
+C_a = (1 + C_ρε²)/d, δ₁ = (o₂₁² + o₃₁²)/(1 + o₁₁) ≤ C_δ₁θ² with C_δ₁ = 2C_a²/(1 + d), and, from
+o₂₁ + s = (s(o₂₂ − o₁₁) − o₃₁o₃₂)/o₂₂, |o₂₁ + s|, |o₃₁ + t| ≤ C₁θ² with C₁ = ε(max(C_δ₁, κ) + C_aC_ρ)/d.
+(V) Reach bounds. Along u₁, a point (x, a, b) ∈ K has x ≤ (1 − M⁺ − a o₂₁ − b o₃₁)/o₁₁ with M⁺ = max(0, −o₂₁, −o₃₁), and
+since the reaches are at most 1, every point (x, a, b) of K on an x-edge has x ≤ 1 − M⁺ − a o₂₁ − b o₃₁ + δ₁ (V1).
+Along u₂ (with max(0, o₂₂, o₃₂) = o₂₂): if s > 0, then r₁₀ ≤ δ₂/s and q ≤ δ₂/s; if s < 0, then r₀₀ ≤ δ₂/|s| and
+r₀₁ ≤ (δ₂ + o₃₂)/|s| (V2). Along u₃ the same with y, z exchanged: if t > 0, then r₀₁, q ≤ δ₃/t; if t < 0, then
+r₀₀ ≤ δ₃/|t| and r₁₀ ≤ (δ₃ + o₂₃)/|t| (V3).
+The laws. D2 and C11 are symmetric under y ↔ z, so for them we may take |t| = θ.
+D2, t = θ: q ≤ κθ, and r₀₀ ≤ 1 − M⁺ + δ₁ with M⁺ ≥ −o₃₁ ≥ θ − C₁θ², so r₀₀ + q ≤ 1 − θ(1 − κ − (C₁ + C_δ₁)ε).
+D2, t = −θ: r₀₀ ≤ κθ and q ≤ 1 − o₃₁ + δ₁ ≤ 1 − θ + (C₁ + C_δ₁)θ² (V1 with M⁺ ≥ −o₂₁); the same bound.
+C11, t = θ: q, r₀₁ ≤ κθ, so q + r₀₁ ≤ 2κε. C11, t = −θ: q ≤ 1 − θ + (C₁ + C_δ₁)θ² as before. If s ≤ θ/5, then
+−st + δ₂ ≤ θ²(1/5 + (1/25 + λ)/(1 + d)) (for s < 0 use s² ≤ |s|θ), so r₁₀ ≤ (δ₃ + o₂₃)/θ ≤ θ(κ + (1/5 + (1/25 + λ)/
+(1 + d))/d); if s ≥ θ/5, then r₁₀ ≤ δ₂/s ≤ (s + λθ²/s)/(1 + d) ≤ θ(1 + 5λ)/(1 + d).
+C10 (four cases, as θ = |s| or |t|). t = θ: min(r₀₀, q) ≤ q ≤ κθ; if s ≤ θ/4, r₁₀ ≤ 1 − M⁺ − o₂₁ + δ₁ ≤
+1 − θ + θ/4 + (2C₁ + C_δ₁)θ²; if s ≥ θ/4, r₁₀ ≤ θ(1 + 4λ)/(1 + d). t = −θ: r₀₀ ≤ κθ and r₁₀ ≤ (δ₃ + o₂₃)/θ ≤
+(κ + C_ρ)θ. s = θ: r₁₀, q ≤ κθ. s = −θ: r₀₀ ≤ κθ and r₁₀ ≤ 1 − o₂₁ + δ₁ ≤ 1 − θ + (C₁ + C_δ₁)θ².
+C01 follows from C10 by y ↔ z.
+In each case the sum is at most 1 − mθ with a margin m > 0 computed in exact rational arithmetic by `qlaw.py` (with a
+rational lower bound for d): C_ρ ≤ 1.599, λ ≤ 0.0256, κ ≤ 0.516, C_a ≤ 1.027, C_δ₁ ≤ 1.059, C₁ ≤ 0.273, and the nine
+margins are at least 0.074 (C10 with t = θ, s ≤ θ/4), 0.116 (C11 with t = −θ, s ≤ θ/5) and more in the other
+cases. ∎
+
+`qlaw.py` also evaluates every inequality of Step Q on random frames near Q and the four laws on random frames and
+positions (floating point; a check of the write-up, not part of the proof).
+
+**Proposition 57 (case (2) does not occur).** In a limit of coverings with exactly one translate of Q among the limit
+cubes, case (2) of Proposition 47 (E ⊇ {x = 1}, the vertices of Q in M are exactly 000, 010, 001) does not occur.
+
+*Proof.* By Proposition 55, M meets e₁₁; write M ∩ e₁₁ = [p, q] and M ∩ e_ab = [0, r_ab] for ab = 00, 10, 01, and
+E ∩ e_ab = [1 − ρ_ab, 1]. M is not a translate of Q and does not contain 100. The points of e₁₁ at heights in
+G₁₁ = (q, 1 − ρ₁₁) and of e_ab at heights in G_ab = (r_ab, 1 − ρ_ab) lie outside M ∪ E, so by Lemma 43 the gaps of
+adjacent x-edges are disjoint, as in the proof of Proposition 53, and E satisfies Corollary 52. That proof uses of M
+only the plane-sum law, here with q in place of r₁₁: max(r₀₀, r₁₀) + max(r₀₁, q) < 1 or
+max(r₀₀, r₀₁) + max(r₁₀, q) < 1. It follows as in the proof of Corollary 52: if both fail, there are corners with
+different z-coordinates and with different y-coordinates whose values (q at 11) add up to at least 1; the diagonal
+pairs are excluded by Lemma 34 (r₁₀ + r₀₁ < 1) and by D2, and two adjacent pairs share a corner c whose value plus
+the value at either neighbour is at least 1, which contradicts Lemma 54 at c = 00 and the laws C10, C01, C11 of
+Lemma 56 at c = 10, 01, 11. ∎
+
+**Corollary 58 (one translate, equal to Q).** No limit of coverings has exactly one translate of Q among its limit
+cubes with that translate equal to Q.
+
+*Proof.* By Proposition 45 case (II) of Lemma 44 holds, by Proposition 47 one of its cases (1)–(4) occurs, and these
+are excluded by Proposition 53, Proposition 57 and Corollary 49. ∎
+
+So the first-order structure of the remark after Lemma 50, and the question whether λ = 0 there, are no longer
+needed for case (2). The other translates are handled with the same tools. The proofs of Propositions 55 and 57 use
+only Lemma 43, Lemma 54, Lemma 56 and Corollary 52, so they hold whenever exactly one limit cube is a translate of Q
+(not necessarily Q itself) and the other two have the vertex structure of case (2), up to a symmetry of Q; the same
+is true of Proposition 53. Lemma 32 and Lemma 48 apply to K₁ⁿ − t when K₁ⁿ → Q + t, and give face conditions at the
+points of ∂Q that lie on the faces of Q + t.
+
+**Proposition 59 (one translate).** No limit of coverings has exactly one translate of Q among its limit cubes.
+
+*Proof.* Let K₁⁰ = Q + t be the translate and M, E the other two limit cubes. If |t_j| ≥ 1 for some j, K₁⁰ meets Q in
+a set without interior points, so M ∪ E ⊇ Q, against Corollary 36. If all t_j ≠ 0, the closure of the set U of
+Proposition 37 contains three faces of Q at a vertex (remark after Corollary 40), against Proposition 37. If t = 0,
+use Corollary 58. So, up to a symmetry of Q, 0 < t₁ < 1 and either t₂ = t₃ = 0 or 0 < t₂ < 1, t₃ = 0. The points of Q
+with x < t₁ (and those with y < t₂ in the second case) lie outside K₁⁰, so they lie in M ∪ E, and as M ∪ E is closed it
+contains the face x = 0 (and the face y = 0). By Lemma 44 and Proposition 45 (which do not use t), case (II) of
+Lemma 44 holds: the vertices of Q in M lie in a face F, those in E in the opposite face F′, each set contains a
+diagonal of its face, and every edge from F to F′ has its endpoint in F in M or its endpoint in F′ in E. Exchanging M
+and E, we may assume that F is one of x = 0, y = 0, z = 0. Call a pair of vertex sets *settled* if M or E has all four
+vertices of its face and the other has at least three: then the pair is case (1) or, up to a symmetry of Q, case (2)
+of Proposition 47, excluded by Propositions 53, 55 and 57 as just remarked.
+(a) t = (t₁, t₂, 0) with t₁, t₂ > 0. The vertices of the faces x = 0 and y = 0 are all in M ∪ E. If F = {x = 0}, the
+vertices 100, 101 are in E (they are not in F), the four vertices of F are in M (they are not in F′), and E has 100,
+101 and a diagonal of F′, so at least three vertices: settled. F = {y = 0} is the same with x and y exchanged. If
+F = {z = 0}, then 000, 010, 100 ∈ M and 001, 011, 101 ∈ E; if neither has a fourth vertex, the edge from 110 to 111
+has no endpoint in M ∪ E, against Lemma 43; otherwise the pair is settled.
+(b) t = (t₁, 0, 0). The vertices of the face x = 0 are in M ∪ E. If F = {x = 0}, M has all four vertices of F and E
+has a diagonal of F′; with three or four vertices in E the pair is settled. If E has exactly a diagonal, the other
+diagonal of F′ is outside M ∪ E. If F = {y = 0} (z = 0 is the same with y and z exchanged), then 000, 001 ∈ M and
+010, 011 ∈ E, and M, E contain diagonals of F and F′, so each has at least three vertices; if one has four, the pair
+is settled. If each has exactly three, the vertices outside M ∪ E are one of 100, 101 and one of 110, 111; if they are
+adjacent (100 and 110, or 101 and 111), the edge between them has no endpoint in M ∪ E, against Lemma 43; otherwise
+they are a diagonal of the face x = 1.
+So it remains to exclude, for t = (t₁, 0, 0), 0 < t₁ < 1, two vertices 1ab and 1a′b′ (a′ = 1 − a, b′ = 1 − b) outside
+M ∪ E. Their x-edges are diagonally opposite, and the points (x, a, b), (x, a′, b′) with x < 1 close to 1 lie outside
+M ∪ E, hence outside the closure of the set of points eventually outside K₁ⁿ; since x > t₁, they lie on two x-edges of
+Q + t, and they satisfy the face conditions of Lemma 32 (for K₁ⁿ − t) weakly on the faces y = a, z = b and
+y = a′, z = b′, which are faces of Q + t because t₂ = t₃ = 0. The computation in the proof of Lemma 46 (with the
+edges near x = 1 instead of x = 0, and any diagonal pair of x-edges) gives λ = 0 and W = d e₁, and then the
+computation of Corollary 49, case (3), with Lemma 48 (J = {2, 3}) gives λ′ = 0 and W′₂ ≡ W′₃ ≡ 0, which is
+excluded. ∎
+
+So every limit of coverings has no translate of Q among its limit cubes, or at least two.
+
+The limits with a translate of Q are not needed for the conjecture itself, because of the following simple fact.
+
+**Lemma 60 (no cube parallel to Q).** In a covering of Q by three cubes of side s < 1 no cube has its axes along
+e₁, e₂, e₃.
+
+*Proof.* Such a cube is a box [a₁, a₁ + s] × [a₂, a₂ + s] × [a₃, a₃ + s]. An interval of length s < 1 does not contain
+both 0 and 1, so for each j there is w_j ∈ {0, 1} outside [a_j, a_j + s], and the cube misses the face x_j = w_j. So
+it misses the tripod T(w), w = (w₁, w₂, w₃), and the other two cubes would have to cover it, against Corollary 30
+(5.12). ∎
+
+**Corollary 61 (only limits without a translate matter).** If Q can be covered by three cubes of side s₀ < 1, then
+there is a limit of coverings in which no limit cube is a translate of Q, and its limit cubes cover Q with a margin:
+every point of Q lies in one of them shrunk by the factor s₀ about its centre. So the conjecture is equivalent to the
+statement that no limit of coverings is free of translates of Q; Proposition 59 and the limits with two or three
+translates are not needed for it.
+
+*Proof.* Let c_i + R_i[−s₀/2, s₀/2]³ (i = 1, 2, 3) cover Q. For s_n ∈ (s₀, 1) with s_n → 1 the cubes
+c_i + R_i[−s_n/2, s_n/2]³ cover Q as well, and they converge to L_i = c_i + R_i[−1/2, 1/2]³. L_i is a translate of Q
+exactly when the columns of R_i are ±e's, that is, when the cube of side s₀ is parallel to Q, which Lemma 60
+excludes. Conversely a limit of coverings exists only if coverings exist. ∎
+
+So the open case of limits without a translate of Q is the whole conjecture, and the limit form adds to the problem
+only the statements at s = 1 (Lemma 9, Corollary 42, Lemmas 34 and 35 and their consequences). What Propositions 37 to
+59 add is that no covering with s close to 1 is close to a configuration with exactly one translate of Q. If the
+limits with two or three translates were excluded as well, there would be a δ > 0 such that in every covering by
+three cubes of side < 1 the frame of every cube is at distance at least δ from the signed permutation matrices: a
+covering of side s is also one of every side s′ ∈ (s, 1) with the same centres and axes, every cube of a covering
+meets Q (two cubes do not cover a tripod), so a sequence of coverings with a cube ever closer to a frame of Q would
+have a limit with a translate of Q. This δ would not be explicit.
 
 ## 5. A cube containing a face (proved)
 
@@ -1627,7 +1774,8 @@ cubes that miss e₁₁.) They cannot be dropped: M with (r₀₀, r₁₀, r₀
 r₀₀ + q < 1 for M, Lemma 34, Lemma 51 and Corollary 52 for E, the disjointness of all four uncovered sets, and the
 first-order order of the remark after Lemma 50 for λ > 0 (uncovered set of e₁₁ lowest, then e₀₁, then e₀₀). Of the
 laws with q, only r₁₀ + min(r₀₀, q) < 1 fails, and the width search of `facereach.py example` finds no turned unit
-cube with these reaches of M (smallest largest width 1.006 for frame angle ≥ 0.02). Not proved.
+cube with these reaches of M (smallest largest width 1.006 for frame angle ≥ 0.02). The four laws with q are now
+proved (Lemma 56), and case (2) is excluded (Proposition 57).
 
 ## 7. What is missing
 
@@ -1656,7 +1804,8 @@ cube with these reaches of M (smallest largest width 1.006 for frame angle ≥ 0
    patterns the same kind of point is available: by Lemma 27 (after a symmetry), a path cube 000, 001, 010 that also
    contains the midpoint of the edge from 001 to 011 meets the x-edges at 000 and 001 in total length less than 1.
 2. A classification of the limits of coverings (three closed unit cubes covering Q). We expect that at least two of
-   the three cubes must be translates of Q, but have not proved it. Lemma 9 alone does not give this: Example 33 is a
+   the three cubes must be translates of Q; the case of exactly one translate is now excluded (Proposition 59), the
+   case without a translate is open. Lemma 9 alone does not give this: Example 33 is a
    configuration with one translate of Q and two cubes turned by 60° that satisfies Lemma 9 in all three directions;
    it is excluded only by the first-order information of Lemma 32 (the displacement of the cube near Q is an
    infinitesimal rigid motion). With exactly one translate of Q, Propositions 37 and 39 exclude the case in which the
@@ -1667,15 +1816,23 @@ cube with these reaches of M (smallest largest width 1.006 for frame angle ≥ 0
    or one face and a path of three vertices of the opposite face. The first is excluded by Proposition 53, with the
    corner law (Lemma 51), a sharp bound on the reaches of a turned cube containing a face. In the second the cube with
    the path must meet the x-edge e₁₁ through the free vertex (Lemma 54, the corner law for path cubes, and
-   Proposition 55); for the case in which it meets e₁₁ the same argument needs the analogous laws with the top of that
-   segment in place of a reach (6.7: true in the searches, sharp at the frame of Q).
-   Translates Q + t with some t_j = 0 are also left.
-   The stored near-covers (6.6) suggest splitting by the number of cubes close to Q. With exactly one such cube, it
-   covers a tripod T(v) up to thin strips, the other two are turned by large angles and leave a hole of several per
-   cent on a face of T(−v): there an estimate that loses a fixed amount (for example a branch and bound at s = 1 away
-   from the frame of Q, as for Lemmas 25 and 27) might suffice, with Corollaries 30 and 31 as the starting point. With
-   two or three cubes close to Q the gaps are of order √(1−s) (item 3).
-3. For the limits in which two or three cubes are translates of Q, a second-order analysis at the scale √(1−s):
+   Proposition 55), and then the analogous laws with the top q of that segment in place of a reach (Lemma 56, a branch
+   and bound over all rotations with a local step near the frame of Q) exclude it (Proposition 57). So a limit with
+   exactly one translate of Q, equal to Q, does not exist (Corollary 58), and the other single translates are
+   excluded with the same tools (Proposition 59). So every limit of coverings has no translate of Q or at least two.
+   But no cube of a covering is parallel to Q (Lemma 60, from Corollary 30), so a covering of side s₀ gives a limit
+   without a translate of Q (Corollary 61): excluding the limits without a translate is the whole conjecture, and the
+   limits with translates matter only for describing coverings with s close to 1.
+   The stored near-covers (6.6) have exactly one cube close to Q, which covers a tripod T(v) up to thin strips, while
+   the other two are turned by large angles and leave a hole of several per cent on a face of T(−v). By Proposition 59
+   this structure cannot persist as s → 1 (without an explicit bound on s). For limits without a translate of Q only
+   Corollary 42 is known; an estimate that loses a fixed amount away from the frames of Q (for example a branch and
+   bound at s = 1, as for Lemmas 25 and 27) might suffice there. With two or three cubes close to Q the gaps are of
+   order √(1−s) (item 3).
+3. For the limits in which two or three cubes are translates of Q, a second-order analysis at the scale √(1−s).
+   By Corollary 61 the conjecture does not need these limits; excluding them would give, by compactness, a δ > 0
+   such that every cube of every covering is turned against Q by at least δ (remark after Corollary 61), which could
+   make the case without a translate accessible to a branch and bound if δ were made explicit. The mechanism:
    a cube tilted by an angle τ against Q can contain unit chords only over a strip of width about τ/2 − (1−s)/τ,
    while it loses slivers of width about τ elsewhere. Theorem 11 is an estimate of this kind: its margin (5.6) is of
    first order in the tilt, and Theorem 19 turns it into a margin (2/5)√(1−s). Lemma 21 is an estimate of the same kind
@@ -1690,15 +1847,18 @@ cube with these reaches of M (smallest largest width 1.006 for frame angle ≥ 0
 Of these, only part of item 1 is done: F1 (Theorem 11, which excludes FF), its quantitative form (Theorem 19), the
 opposite-face bound (Theorem 16), the path-cube bound (Lemma 21), and for FDD the crossing lemma (Lemma 23), the
 reach bounds past a face diagonal (Lemmas 24 and 25) and the half-edge lemma (Lemma 27), which exclude FDD
-(Theorem 28); for items 2 and 3 there are only first steps (Lemmas 29, 32, 34, 35, 43, 44, 46, 48, 50, 51, 54,
-Corollaries 30, 31, 36, 38, 40, 42, 49, 52, Examples 33, 41, Propositions 37, 39, 45, 47, 53 and 55). So two of the seven patterns of Lemma 2, FF and FDD, are excluded; FLV, FEE, LLE(a), LLD and LLE(b)
+(Theorem 28); for items 2 and 3 there are only first steps (Lemmas 29, 32, 34, 35, 43, 44, 46, 48, 50, 51, 54, 56, 60,
+Corollaries 30, 31, 36, 38, 40, 42, 49, 52, 58, 61, Examples 33, 41, Propositions 37, 39, 45, 47, 53, 55, 57 and 59;
+together they exclude the limits with exactly one translate of Q and show that only the limits without a
+translate of Q matter for the conjecture).
+So two of the seven patterns of Lemma 2, FF and FDD, are excluded; FLV, FEE, LLE(a), LLD and LLE(b)
 remain, and all of them can cover the twelve edges. The truth of the conjecture for d = 3 is therefore still open as far as this repository is concerned; the
 evidence collected here points towards it being true.
 
 ## 8. Reproducing
 
     pip install -r requirements.txt
-    sh verify.sh                      # about eight minutes; compare with verify.log
+    sh verify.sh                      # about fifteen minutes on four cores; compare with verify.log
 
 Longer searches (minutes to an hour, results depend on the seed):
 
@@ -1732,6 +1892,8 @@ Longer searches (minutes to an hour, results depend on the seed):
     python3 facereach.py tradeoff 0.02        # 6.7: reach along e01 when the reaches along e00, e10 are R (about 10 minutes)
     python3 cornerlaw.py                      # Lemma 51, Corollary 52, Proposition 53; product laws of 6.7 (run by verify.sh)
     python3 pathlaw.py                        # Lemma 54: branch and bound and the local steps (about 40 seconds; run by verify.sh)
+    python3 qlaw.py                           # Lemma 56: branch and bound for D2, C11, C10, the constants of Step Q, random checks (about six minutes on four cores; run by verify.sh)
+    python3 qlaw.py --all                     # the same, with the branch and bound for C01 as well
     python3 facereach.py gaps                 # 6.7: case (1) of Proposition 47 at the level of the x-edges (a few minutes)
     python3 facereach.py paths 0.05           # 6.7: path cubes for case (2) of Proposition 47 (about 10 minutes)
     python3 facereach.py example              # 6.7: no path cube has the reaches of the edge-level example (a few minutes)

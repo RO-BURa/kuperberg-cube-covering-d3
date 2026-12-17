@@ -1,5 +1,5 @@
 #!/bin/sh
-# verify.sh -- quick re-check of everything the README states with a number (about eight minutes).  Output is also kept in verify.log.
+# verify.sh -- quick re-check of everything the README states with a number (about fifteen minutes on four cores).  Output is also kept in verify.log.
 set -e
 echo "== 1. vertex lemma and the seven patterns"
 python3 patterns.py
@@ -47,6 +47,9 @@ python3 cornerlaw.py
 echo
 echo "== 5j. Lemma 54: the corner law for a path cube (branch and bound over all rotations, the local steps at P000 and near Q)"
 python3 pathlaw.py
+echo
+echo "== 5k. Lemma 56: the laws with q for a path cube that meets e11 (branch and bound over all rotations, the local step near Q)"
+python3 qlaw.py
 echo
 echo "== 6. F1: numerics (how close the sum comes to 1)"
 python3 f1num.py 60000

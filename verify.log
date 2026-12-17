@@ -259,6 +259,30 @@ all checks pass: True
 (c) Step Q with eps = 1/10: d >= 0.98995, kappa <= 0.52911, c1 <= 1.11735, c2 <= 0.63986; margins 0.43453 and 0.43401 (> 0); t1 <= 0.05013, alpha_- <= 0.3933 < d; min of F(t)/t^2 on (0, 1/19]: 1.7474 (> 0)
 all checks of Lemma 54 pass: True
 
+== 5k. Lemma 56: the laws with q for a path cube that meets e11 (branch and bound over all rotations, the local step near Q)
+(a) D2 : 3927828 boxes excluded, 71492 in Reg(1/10), 3997272 splits, smallest box side 2^-10
+(a) C11: 2125562 boxes excluded, 36496 in Reg(1/10), 2160010 splits, smallest box side 2^-11
+(a) C10: 1690562 boxes excluded, 32266 in Reg(1/10), 1720780 splits, smallest box side 2^-9
+    (C01 follows from C10 by the symmetry y <-> z; qlaw.py --all also runs it)
+(b) Step Q with eps = 1/10: d >= 0.98995, C_rho <= 1.59895, lambda <= 0.02557, kappa <= 0.51537, C_a <= 1.02630, C_delta1 <= 1.05862, C_1 <= 0.27270
+    margins (all > 0): D2 0.3515, C11 t>0 0.8969, C11 t<0, s<=th/5 0.1162, C11 t<0, s>=th/5 0.3001, C10 t=th, s<=th/4 0.0742, C10 t=th, s>=th/4 0.8931, C10 t=-th 0.7370, C10 s=th 0.8969, C10 s=-th 0.3515
+(c) 4000 frames near Q (and their y <-> z images), 637 random frames with positions; largest values:
+    (law - 1)/theta, near Q                       -0.495
+    V1 (excess)                                   <= 1e-9
+    V2 q (excess)                                 <= 1e-9
+    V2 r00 (excess)                               <= 1e-9
+    V2 r01 (excess)                               <= 1e-9
+    V2 r10 (excess)                               <= 1e-9
+    delta_1 / (Cd1 th^2)                          0.946
+    delta_2 / ((s^2 + lam th^2)/(1+d))            0.980
+    o23 <= max(0, -st + delta_2)/d (excess)       <= 1e-9
+    o32 >= -delta_2 (excess)                      <= 1e-9
+    rho / (Crho th^2)                             0.932
+    |o21 + s| / (C1 th^2)                         0.255
+    |o21|, |o31| / (Ca th)                        0.978
+    laws violated: 0
+all checks of Lemma 56 pass: True
+
 == 6. F1: numerics (how close the sum comes to 1)
 s=1.000: 597 frames in which the square fits; largest sum of the four heights = 0.96513  (heights [0.0084 0.0055 0.0019 0.9494])
 s=0.999: 376 frames in which the square fits; largest sum of the four heights = 0.81682  (heights [0.0076 0.0349 0.0116 0.7627])
