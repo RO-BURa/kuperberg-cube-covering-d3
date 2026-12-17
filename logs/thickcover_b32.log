@@ -1,0 +1,28 @@
+beta = 32 degrees: 464 points of the boundary of Q, total weight W = 3.146774, T = 1.048924, W - 3T = 0.000001
+  20/512 initial boxes done, 412 s
+  40/512 initial boxes done, 816 s
+  60/512 initial boxes done, 1392 s
+  80/512 initial boxes done, 1891 s
+  100/512 initial boxes done, 2171 s
+  120/512 initial boxes done, 2716 s
+  140/512 initial boxes done, 3146 s
+  160/512 initial boxes done, 3272 s
+  180/512 initial boxes done, 3377 s
+  200/512 initial boxes done, 3821 s
+  220/512 initial boxes done, 3908 s
+  240/512 initial boxes done, 3919 s
+  260/512 initial boxes done, 4251 s
+  280/512 initial boxes done, 4401 s
+  300/512 initial boxes done, 4401 s
+  320/512 initial boxes done, 4674 s
+  340/512 initial boxes done, 4999 s
+  360/512 initial boxes done, 5011 s
+  380/512 initial boxes done, 5316 s
+  400/512 initial boxes done, 5927 s
+  420/512 initial boxes done, 6241 s
+  440/512 initial boxes done, 6769 s
+  460/512 initial boxes done, 7313 s
+  480/512 initial boxes done, 7753 s
+  500/512 initial boxes done, 8248 s
+branch and bound: 512 initial boxes of x, 1714736 boxes of x in all (28444 outside the region, 42864 with an entry |R_ij| > cos(beta)), 441796368 pairs (box of x, cell of c'), 326005368 accepted (largest weight 1.048924 <= T, smallest accepted box of x 8.54e-04)
+so every closed unit cube whose axes make angles >= 32 degrees with all coordinate axes contains weight <= T, three of them contain at most 3T < W, and they do not cover P, let alone Q (8496 s)

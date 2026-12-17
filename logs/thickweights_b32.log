@@ -1,0 +1,21 @@
+10 columns 120 LP value 3.8917 best column in dual units 1.5910 43s
+20 columns 240 LP value 3.4908 best column in dual units 1.2858 87s
+30 columns 360 LP value 3.3587 best column in dual units 1.1652 141s
+40 columns 480 LP value 3.2847 best column in dual units 1.1585 208s
+50 columns 600 LP value 3.2428 best column in dual units 1.1305 281s
+60 columns 720 LP value 3.2235 best column in dual units 1.0935 369s
+70 columns 840 LP value 3.2083 best column in dual units 1.0652 454s
+80 columns 960 LP value 3.1988 best column in dual units 1.0722 541s
+90 columns 1080 LP value 3.1885 best column in dual units 1.0461 636s
+100 columns 1200 LP value 3.1833 best column in dual units 1.0566 747s
+110 columns 1320 LP value 3.1795 best column in dual units 1.0598 876s
+120 columns 1440 LP value 3.1736 best column in dual units 1.0241 1003s
+130 columns 1560 LP value 3.1675 best column in dual units 1.0356 1129s
+140 columns 1680 LP value 3.1627 best column in dual units 1.0166 1255s
+150 columns 1800 LP value 3.1603 best column in dual units 1.0173 1381s
+160 columns 1920 LP value 3.1581 best column in dual units 1.0313 1506s
+170 columns 2040 LP value 3.1544 best column in dual units 1.0414 1629s
+180 columns 2160 LP value 3.1518 best column in dual units 1.0071 1741s
+190 columns 2280 LP value 3.1488 best column in dual units 1.0208 1861s
+200 columns 2400 LP value 3.1470 best column in dual units 1.0132 1972s
+symmetrised and rounded: 464 points with positive weight, W = 3.146774

@@ -14,7 +14,7 @@ configuration has exactly one translate of Q (Proposition 59), but no cube of a 
 so only the limits without a translate of Q matter, and excluding them is equivalent to the conjecture (Corollary 61),
 while three unit cubes none of which is a translate of Q can cover Q (Example 41), so this needs the conditions of a
 limit, except when every cube is far from the coordinate axes: three unit cubes all of whose axes make angles of at
-least 35° with all coordinate axes do not cover Q (Proposition 65); for each of the other five patterns the twelve
+least 32° with all coordinate axes do not cover Q (Proposition 65); for each of the other five patterns the twelve
 edges can be covered (Proposition 5), so the faces will have to be used (see 7 for an order of exclusion that could
 still let edge arguments handle some of them).
 Section 6 is numerical evidence only and is labelled as such. Nothing here has been reviewed by a mathematician.
@@ -922,37 +922,43 @@ in 6.8).
 Weights on a finite set of points settle the part of this case in which every cube is far from every coordinate axis:
 
 **Proposition 65 (cubes far from the coordinate axes; computer-assisted).** Three closed unit cubes, each of whose
-axes makes an angle of at least 35° with every coordinate axis, do not cover Q. Hence in every covering of Q by three
-cubes of side at most 1, and in every limit of coverings, some cube has an axis that makes an angle of less than 35°
+axes makes an angle of at least 32° with every coordinate axis, do not cover Q. Hence in every covering of Q by three
+cubes of side at most 1, and in every limit of coverings, some cube has an axis that makes an angle of less than 32°
 with a coordinate axis.
 
-*Proof.* Let P be the 488 points of ∂Q whose coordinates lie in {0, 1/16, 3/16, …, 15/16, 1}, and let w ≥ 0 be the
-weights on P stored in `configs/thick_weights_b35.json`, integer multiples of 2⁻²⁰ with total W = 3.29577…; with
-T = 1.09859… (also stored) we have 3T < W. `thickcover.py` checks that every closed unit cube K whose frame R
-satisfies |R_ij| ≤ cos 35° for all i, j (that is, all axes make angles of at least 35° with all coordinate axes)
-contains points of P of total weight at most T. Write R as the rotation of the quaternion (1, x)/|(1, x)|. Replacing R
-by Rh for a rotation h of the cube does not change K, and the element of the class with the largest first component
-has x in the region |x_i| ≤ √2 − 1, |x₁| + |x₂| + |x₃| ≤ 1. With o the centre of Q, c the centre of K and
-c′ = Rᵀ(c − o), a point p lies in K exactly when |t_k(p) − c′_k| ≤ 1/2 for k = 1, 2, 3, where t_k(p) = (p − o)·R_k
-with the columns R_k of R. The branch and bound runs over pairs of a box of x and a cube of c′ (the first one
-[−2, 2]³, which contains every c′ for which K meets Q). It encloses the entries of R over the box in intervals
-(outward-rounded double precision, as for Lemma 25), discards the box if some |R_ij| exceeds cos 35° on all of it, and
-accepts the pair if the points p whose box B_p = Π_k[t_k^lo(p) − 1/2, t_k^hi(p) + 1/2], built from enclosures
-[t_k^lo(p), t_k^hi(p)] of t_k(p) over the box of x, meets the cube of c′ (a set containing every p that lies in K for
-some R of the box and some c′ of the cube) have total weight at most T (these sums are exact); otherwise it halves the
-cube of c′ or the box of x. The run (`thickcover.py --beta 35`, about 50 minutes on four cores,
-`logs/thickcover_b35.log`) splits x into 53780736 boxes and accepts 107704544 pairs; `verify.sh` runs the same check
-for 40° with the weights `configs/thick_weights_b40.json` (about 15 minutes). So three such cubes contain points of
-total weight at most 3T < W, and some point of P lies in none of them. A cube of side s ≤ 1 lies in the unit cube with
-the same centre and axes. ∎
+*Proof.* Let P be the 464 points of ∂Q with coordinates in {0, 1/16, 3/16, …, 15/16, 1} that carry the weights w > 0
+stored in `configs/thick_weights_b32.json`, integer multiples of 2⁻²⁰ with total W = 3.14677…; with T = 1.04892… (also
+stored) we have 3T < W. `thickcover.py --beta 32` checks that every closed unit cube K whose frame R satisfies |R_ij|
+≤ cos 32° for all i, j (that is, all axes make angles of at least 32° with all coordinate axes) contains points of P
+of total weight at most T. Write R as the rotation of the quaternion (1, x)/|(1, x)|. Replacing R by Rh for a rotation
+h of the cube does not change K, and the element of the class with the largest first component has x in the region
+|x_i| ≤ √2 − 1, |x₁| + |x₂| + |x₃| ≤ 1. With o the centre of Q, c the centre of K and c′ = Rᵀ(c − o), a point p lies
+in K exactly when |t_k(p) − c′_k| ≤ 1/2 for k = 1, 2, 3, where t_k(p) = (p − o)·R_k with the columns R_k of R. The
+branch and bound runs over pairs of a box of x and a cube of c′ (the first one [−2, 2]³, which contains every c′ for
+which K meets Q). It encloses the entries of R over the box in intervals (outward-rounded double precision, as for
+Lemma 25) and discards the box if some |R_ij| exceeds cos 32° on all of it. Over the box, t(p) lies in the box
+Π_k[t_k^lo(p), t_k^hi(p)] obtained from these intervals, and also in the ball of radius 2h|p − o| about its value
+t⁰(p) at the midpoint of the box, where h is half the diagonal of the box: the map x ↦ (1, x)/|(1, x)| to the unit
+sphere does not increase distances, so the quaternions differ by an angle at most h, the two frames by a rotation
+through at most 2h, and such a rotation moves a vector v by at most 2h|v|. A pair is accepted if the points p that can
+lie in K for some x of the box and some c′ of the cube by both enclosures (c′ in
+Π_k[t_k^lo(p) − 1/2, t_k^hi(p) + 1/2], and c′ within the distance 2h|p − o| of t⁰(p) + [−1/2, 1/2]³) have total weight
+at most T (these sums are exact); otherwise it halves the cube of c′ or the box of x. The run takes about 2.4 hours on
+four cores (`logs/thickcover_b32.log`: 1714736 boxes of x, 441796368 pairs); `verify.sh` runs the same check for 40°
+with the weights `configs/thick_weights_b40.json` (about 13 minutes), and `logs/thickcover_b35.log` has it for 35°. So
+three such cubes contain points of total weight at most 3T < W, and some point of P lies in none of them. A cube of
+side s ≤ 1 lies in the unit cube with the same centre and axes. ∎
 
 The weights come from the linear program for the fractional covering of P by such cubes, solved by column generation
-(`thickweights.py`, not part of the proof; the columns are found by a search, so the values are not bounds). Its value
-is about 3.48 for 40° and 3.30 for 35°, about 3.06 for 30°, where the search still finds columns of dual weight 1.02,
-and about 2.9 for 20°, also with points inside Q. So weights on points do not reach much below 30°, while the search
-of 6.8 suggests that three cubes all of whose axes are 20° away from the coordinate axes still leave a fixed area
-uncovered. After Proposition 65, the conjecture needs only the coverings in which some cube has an axis within 35° of
-a coordinate axis, such as the cubes of Example 41, whose common axis is e₃.
+(`thickweights.py`, not part of the proof; the columns are found by a search, so the values are only estimates). The
+search has to be careful at the boundary |R_ij| = cos β: for 30° a plain search gave weights with LP value 3.12, and
+the branch and bound then found a cube of weight 1.043 > T just inside that boundary. With columns enlarged point by
+point (`--augment`) the value is about 3.15 for 32° and 3.08 for 30° (where the margin is about 2%), and with the
+plain search about 3.30 for 35° and 3.48 for 40°; it is about 2.9 for 20°, also with points inside Q. So weights on
+points do not reach much below 30°, while the search of 6.8 suggests that three cubes all of whose axes are 20° away
+from the coordinate axes still leave a fixed area uncovered. After Proposition 65, the conjecture needs only the
+coverings in which some cube has an axis within 32° of a coordinate axis, such as the cubes of Example 41, whose
+common axis is e₃.
 
 ## 5. A cube containing a face (proved)
 
@@ -1922,7 +1928,7 @@ along a coordinate axis, as in Example 41.
 
 So the open case seems to split in two. If every cube is thick in every direction by a fixed angle, the covering at
 s = 1 alone seems to fail by a fixed amount, which a branch and bound could try to prove; Proposition 65 proves it for
-the angle 35°, with weights on points of ∂Q in place of areas. If some cube has an axis
+the angle 32°, with weights on points of ∂Q in place of areas. If some cube has an axis
 close to a coordinate axis, Lemma 8 makes its strip of full chords thin, so double coverage in the sense of Lemma 9
 holds up to thin strips; this has to be used. In both parts the margin tends to 0 near configurations with cubes close
 to Q, which are the limits with two or three translates (item 3 of section 7).
@@ -1976,7 +1982,7 @@ to Q, which are the limits with two or three translates (item 3 of section 7).
    The stored near-covers (6.6) have exactly one cube close to Q, which covers a tripod T(v) up to thin strips, while
    the other two are turned by large angles and leave a hole of several per cent on a face of T(−v). By Proposition 59
    this structure cannot persist as s → 1 (without an explicit bound on s). For limits without a translate of Q only
-   Corollary 42 and Proposition 65 (three cubes all of whose axes are 35° away from the coordinate axes do not cover
+   Corollary 42 and Proposition 65 (three cubes all of whose axes are 32° away from the coordinate axes do not cover
    Q) are known; an estimate that loses a fixed amount away from the frames of Q (for example a branch and bound at
    s = 1, as for Lemmas 25 and 27) might suffice there. Such an estimate has to use Lemma 9, since three
    unit cubes without a translate of Q can cover Q (Example 41, all with the axis e₃), and near the frames of Q its
@@ -2010,7 +2016,7 @@ reach bounds past a face diagonal (Lemmas 24 and 25) and the half-edge lemma (Le
 62, Corollaries 30, 31, 36, 38, 40, 42, 49, 52, 58, 61, 63, Examples 33, 41, Propositions 37, 39, 45, 47, 53, 55, 57,
 59, 64 and 65; together they exclude the limits with exactly one translate of Q, show that only the limits without a
 translate of Q matter for the conjecture, and exclude among those the coverings in which every cube has all its axes
-at least 35° away from the coordinate axes).
+at least 32° away from the coordinate axes).
 So two of the seven patterns of Lemma 2, FF and FDD, are excluded; FLV, FEE, LLE(a), LLD and LLE(b)
 remain, and all of them can cover the twelve edges. The truth of the conjecture for d = 3 is therefore still open as far as this repository is concerned; the
 evidence collected here points towards it being true.
@@ -2053,9 +2059,10 @@ Longer searches (minutes to an hour, results depend on the seed):
     python3 cornerlaw.py                      # Lemma 51, Corollary 52, Proposition 53; product laws of 6.7 (run by verify.sh)
     python3 pathlaw.py                        # Lemma 54: branch and bound and the local steps (about 40 seconds; run by verify.sh)
     python3 thick.py 0.9848 8                 # 6.8: three unit cubes thick in every direction by 10 degrees (search, several minutes)
-    python3 thickcover.py --beta 35           # Proposition 65: branch and bound with the weights of configs/thick_weights_b35.json (about 50 minutes on four cores)
-    python3 thickcover.py                     # the same for 40 degrees (about 15 minutes; run by verify.sh)
-    python3 thickweights.py 35                # how the weights were found: column generation (about 10 minutes; not part of the proof)
+    python3 thickcover.py --beta 32           # Proposition 65: branch and bound with the weights of configs/thick_weights_b32.json (about 2.4 hours on four cores)
+    python3 thickcover.py --beta 35           # the same for 35 degrees (about 36 minutes)
+    python3 thickcover.py                     # the same for 40 degrees (about 13 minutes; run by verify.sh)
+    python3 thickweights.py 32 200 --augment  # how the weights were found: column generation (about 30 minutes; not part of the proof)
     python3 qlaw.py                           # Lemma 56: branch and bound for D2, C11, C10, the constants of Step Q, random checks (about six minutes on four cores; run by verify.sh)
     python3 qlaw.py --all                     # the same, with the branch and bound for C01 as well
     python3 facereach.py gaps                 # 6.7: case (1) of Proposition 47 at the level of the x-edges (a few minutes)

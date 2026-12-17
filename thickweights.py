@@ -4,9 +4,13 @@
    generation: minimise sum x_K over cubes K (closed unit cubes all of whose axes make angles >= beta with every
    coordinate axis) subject to sum_{K contains p} x_K >= 1 for p in P. Columns are found by CMA-ES on a smoothed count
    of the dual weights (pricing); the dual solution is symmetrised over the 48 symmetries of Q and rounded down to
-   units of 2^-20. The LP value is the fractional covering number of P by such cubes as far as the pricing finds cubes;
-   it is > 3 for beta = 40 degrees (about 3.48) and 35 degrees (3.3), about 3.06 for 30 and below 3 for 20.
-   usage: thickweights.py BETA [ITERATIONS]   (writes configs/thick_weights_bBETA.json)"""
+   units of 2^-20. The LP value is the fractional covering number of P by such cubes only as far as the pricing finds
+   cubes, so it is an estimate, not a bound: about 3.48 for beta = 40 degrees and 3.30 for 35 (plain search).
+   With --augment, each column found by CMA-ES is enlarged: the heaviest points just outside the cube are added one at a
+   time as long as some admissible cube (found by Nelder-Mead) still contains all of them. The plain search misses
+   cubes at the boundary |R_ij| = cos(beta): for 30 degrees its weights were wrong (thickcover.py found a cube of weight
+   1.043 > T). With --augment the LP value is about 3.15 for 32 degrees and 3.08 for 30.
+   usage: thickweights.py BETA [ITERATIONS] [--augment]   (writes configs/thick_weights_bBETA.json)"""
 import itertools, json, sys, time, warnings
 import numpy as np, cma
 from scipy.optimize import linprog
@@ -14,6 +18,8 @@ from scipy.spatial.transform import Rotation as Rot
 from multiprocessing import Pool
 warnings.filterwarnings('ignore')
 BETA = int(sys.argv[1]) if len(sys.argv) > 1 else 40
+AUGMENT = '--augment' in sys.argv
+if AUGMENT: sys.argv.remove('--augment')
 ITERS = int(sys.argv[2]) if len(sys.argv) > 2 else 150
 CB = np.cos(np.radians(BETA))
 g = [0] + [2*i + 1 for i in range(8)] + [16]
@@ -34,7 +40,20 @@ def price(seed):
         es.optimize(lambda z: smooth(z, t)); y = es.result.xbest
     es = cma.CMAEvolutionStrategy(y, 0.003, {'seed': seed + 2, 'verbose': -9, 'maxfevals': 1500}); es.optimize(hard)
     y = es.result.xbest
-    return (-hard(y) if pen(y) == 0 else -1), y
+    if pen(y) > 0: return -1, y
+    return augment(y) if AUGMENT else (-hard(y), y)
+def viol(z, S):
+    R = Rot.from_rotvec(z[3:]).as_matrix()
+    return max(np.abs((P[S] - z[:3]) @ R).max() - 0.5, np.abs(R).max() - CB)
+def augment(y):
+    # add points just outside the cube, heaviest first, while a cube still contains all of them
+    from scipy.optimize import minimize
+    d = dist(y); S = list(np.flatnonzero(d <= 0.5)); z = y.copy()
+    cand = [i for i in np.argsort(-W) if 0.5 < d[i] <= 0.58 and W[i] > 0]
+    for i in cand[:25]:
+        r = minimize(viol, z, args=(S + [i],), method='Nelder-Mead', options=dict(xatol=1e-10, fatol=1e-12, maxfev=3000))
+        if r.fun < -1e-9: S.append(i); z = r.x
+    z2 = z.copy(); return float(W[dist(z2) <= 0.5].sum()) if pen(z2) == 0 else -hard(y), z2
 def main():
     t0 = time.time(); w = np.ones(n) * 3 / n; cols = []
     for it in range(ITERS):
