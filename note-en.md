@@ -1,19 +1,22 @@
 # Three cubes of side < 1 and the unit cube
 
 Partial results on W. Kuperberg's covering conjecture in dimension 3.
-Written 2026-12-16, extended the same day by section 5 and on 2026-12-17 by Lemma 56 to Corollary 61.
-**This is not a proof of the conjecture.** Sections 1–5
-contain statements with complete proofs (Proposition 5 rests on exact rational computations, Theorems 11, 16 and 19
-and Lemma 21 on exact symbolic and rational checks; anyone can rerun them; Lemmas 23, 24, 29, 32, 34, 35, 43, 44, 46,
-48, 50, 51 and 60, Corollaries 30, 31, 36, 38, 40, 42, 49, 52, 58 and 61, Examples 33 and 41 and Propositions 37,
-39, 45, 47, 53, 55, 57 and 59 are proved by hand (the few exact computations they use are rechecked by `corners.py` and
-`prisms.py`, and `cornerlaw.py` evaluates the steps of Lemma 51 on random frames), Lemmas 25, 27, 54 and 56 by hand
-together with a branch and bound in outward-rounded interval arithmetic). Two of the seven vertex patterns, FF and FDD,
-are excluded (Corollary 12, Theorem 28); in the limit s → 1, no limit configuration has exactly one translate of Q
-(Proposition 59), but no cube of a covering is parallel to Q (Lemma 60), so only the limits without a translate of Q
-matter, and excluding them is equivalent to the conjecture (Corollary 61); for each of the other five patterns the
-twelve edges can be covered (Proposition 5), so the faces will have to be used (see 7 for an order of exclusion that
-could still let edge arguments handle some of them).
+Written 2026-12-16, extended the same day by section 5 and on 2026-12-17 by Lemma 56 to Proposition 65.
+**This is not a proof of the conjecture.** Sections 1–5 contain statements with complete proofs (Proposition 5 rests
+on exact rational computations, Theorems 11, 16 and 19 and Lemma 21 on exact symbolic and rational checks; anyone can
+rerun them; Lemmas 23, 24, 29, 32, 34, 35, 43, 44, 46, 48, 50, 51, 60 and 62, Corollaries 30, 31, 36, 38, 40, 42, 49,
+52, 58, 61 and 63, Examples 33 and 41 and Propositions 37, 39, 45, 47, 53, 55, 57, 59 and 64 are proved by hand (the
+few exact computations they use are rechecked by `corners.py` and `prisms.py`, and `cornerlaw.py` evaluates the steps
+of Lemma 51 on random frames), Lemmas 25, 27, 54 and 56 by hand together with a branch and bound in outward-rounded
+interval arithmetic, and Proposition 65 by such a branch and bound alone, with weights found by a linear program). Two
+of the seven vertex patterns, FF and FDD, are excluded (Corollary 12, Theorem 28); in the limit s → 1, no limit
+configuration has exactly one translate of Q (Proposition 59), but no cube of a covering is parallel to Q (Lemma 60),
+so only the limits without a translate of Q matter, and excluding them is equivalent to the conjecture (Corollary 61),
+while three unit cubes none of which is a translate of Q can cover Q (Example 41), so this needs the conditions of a
+limit, except when every cube is far from the coordinate axes: three unit cubes all of whose axes make angles of at
+least 35° with all coordinate axes do not cover Q (Proposition 65); for each of the other five patterns the twelve
+edges can be covered (Proposition 5), so the faces will have to be used (see 7 for an order of exclusion that could
+still let edge arguments handle some of them).
 Section 6 is numerical evidence only and is labelled as such. Nothing here has been reviewed by a mathematician.
 The computations and the text were produced with an AI Assistant.
 
@@ -358,7 +361,8 @@ next order), and Corollary 58 below (with Propositions 45, 47, 53, 55, 57 and Co
 occurs: there is no limit of coverings with exactly one translate of Q among the limit cubes, equal to Q.
 If K₁⁰ = Q + t with all t_j ≠ 0, the faces of Q away from Q + t lie outside K₁ⁿ for large n and Proposition 37
 applies directly; the translates with some t_j = 0 are excluded in Proposition 59 below, so that no limit of
-coverings has exactly one translate of Q. Limits with two or three translates of Q are not touched.
+coverings has exactly one translate of Q. Limits with two or three translates of Q are treated only at first order
+(Corollary 63, Proposition 64).
 
 Limits without a translate of Q cannot be excluded by statements at s = 1 alone:
 
@@ -827,6 +831,128 @@ three cubes of side < 1 the frame of every cube is at distance at least δ from 
 covering of side s is also one of every side s′ ∈ (s, 1) with the same centres and axes, every cube of a covering
 meets Q (two cubes do not cover a tripod), so a sequence of coverings with a cube ever closer to a frame of Q would
 have a limit with a translate of Q. This δ would not be explicit.
+
+For the limits in which all three cubes tend to Q, where the best near-covers of the area search lie (6.6), the
+first-order data already make the pigeonhole heuristic at the end of 6.6 precise. Call a point p of ∂Q *admissible*
+for (W, λ) if W_j(p) ≤ −λ/2 whenever p lies on the face x_j = 0 and W_j(p) ≥ λ/2 whenever p lies on the face x_j = 1;
+by Lemma 32 a point that lies in Kⁿ for infinitely many n is admissible.
+
+**Lemma 62 (one x-edge at a height).** Let W(p) = D + Ω × (p − m) be an infinitesimal rigid motion and λ ≥ 0. If two
+of the four points (t, a, b) (a, b ∈ {0, 1}) of the x-edges at a height t are admissible, then λ = 0, and
+(i) if they are a diagonal pair (t, a, b), (t, 1 − a, 1 − b), then Ω₁ = 0 and W₂ = W₃ = 0 on the plane x = t;
+(ii) if they are (t, a, 0), (t, a, 1), then W₃ = 0 on the segment {(t, a, z)}; if they are (t, 0, b), (t, 1, b), then
+W₂ = 0 on the segment {(t, y, b)}.
+
+*Proof.* Put α = 2a − 1, β = 2b − 1 and ε = αβ. On the x-edges, W₂ = c − βw and W₃ = d + αw with w = Ω₁/2,
+c = D₂ + Ω₃(t − 1/2), d = D₃ − Ω₂(t − 1/2), and (t, a, b) is admissible exactly when αc − εw ≥ λ/2 and
+βd + εw ≥ λ/2. For the diagonal partner α, β change sign and ε does not: adding the first conditions gives
+εw ≤ −λ/2, adding the second gives εw ≥ λ/2, so λ = w = 0, and then c = d = 0. For (t, a, 1 − b) the second
+condition reads −βd − εw ≥ λ/2; added to βd + εw ≥ λ/2 it gives λ = 0 and βd + εw = 0, i.e. W₃ = 0 at both points,
+and W₃ does not depend on z. The last case is the same with the roles of y and z exchanged. ∎
+
+**Corollary 63 (three cubes close to Q).** In a limit of coverings with K₁⁰ = K₂⁰ = K₃⁰ = Q and first-order data
+(W_i, λ_i), for each direction e_j there is a cube i with λ_i = 0 such that W_i is a translation along e_j, or, for
+some face x_k = c (k ≠ j, c ∈ {0, 1}), the third component W_{i,l} ({j, k, l} = {1, 2, 3}) vanishes on the plane
+x_k = c. In the second case Ω_{i,k} = 0 and W_{i,l} = ±Ω_{i,j}(x_k − c), so either W_{i,l} ≡ 0 (the situation of
+Lemma 48) or the admissible points of one of the two faces x_l = 0, x_l = 1 for cube i lie on the line x_k = c.
+
+*Proof.* Take j = 1. For every t ∈ [0, 1] each of the four points (t, a, b) lies in some Kᵢⁿ for infinitely many n,
+hence is admissible for some (W_i, λ_i), and some i gets two of them. One cube and one of the six pairs serve for
+infinitely many t; in case (i) of Lemma 62, c and d vanish for two values of t, so Ω₂ = Ω₃ = D₂ = D₃ = 0 as well and
+W_i = D₁e₁; in case (ii), W₃ (an affine function of x and y) vanishes on the line y = a for two values of x, hence on
+the plane y = a, which means Ω₂ = 0 and W₃ = Ω₁(y − a). The other directions are the same. ∎
+
+So at first order, for every direction one cube is in the "strip position" of 6.6 or translates along that direction,
+and the decision on the tied sets is of second order (Lemma 48 for components that vanish identically). This is only
+a first step for the limits with three translates, which by Corollary 61 matter only for the δ above.
+
+The same counting restricts the limits with exactly two translates of Q. For a cube Kⁿ → Q + τ write (W, λ) for
+the first-order data of Kⁿ − τ (Lemma 32), and call a point p ∈ ∂Q *admissible* for it if p ∈ Q + τ and p − τ
+satisfies the face conditions of (W, λ) on the faces of Q that contain it; a point of ∂Q that lies in Kⁿ for
+infinitely many n is admissible (Lemma 32 for Kⁿ − τ). Call the cube *tied* in the direction e_j if for some two of
+the four j-edges there are two heights at which both points of these edges are admissible for it.
+
+**Proposition 64 (two translates).** Suppose that exactly two limit cubes of a sequence of coverings, K₁⁰ = Q + τ₁ and
+K₂⁰ = Q + τ₂, are translates of Q, and let E = K₃⁰. Then
+(a) if two of the four points of the j-edges at one height are admissible for Kᵢⁿ, then λᵢ = 0;
+(b) for every direction e_j in which neither K₁ⁿ nor K₂ⁿ is tied, E contains two j-edges of one face of Q and does not
+meet the two j-edges of the opposite face, and the vertices of Q in E are exactly those of that face;
+(c) one of K₁ⁿ, K₂ⁿ is tied in some direction, so λ₁ = 0 or λ₂ = 0; if neither is tied in two of the directions, say
+e₁ and e₂, then E contains a face z = c of Q and does not meet the four edges of the face z = 1 − c, and one of K₁ⁿ,
+K₂ⁿ is tied in the direction e₃.
+
+*Proof.* (a) Take j = 1 and let (t, a, b) ≠ (t, a′, b′) be admissible for Kᵢⁿ, τ = τᵢ. Both lie in Q + τ, so a ≠ a′
+forces τ₂ = 0 and b ≠ b′ forces τ₃ = 0. If τ₂ = τ₃ = 0, the shifted points are two points of x-edges of Q at one
+height that satisfy the face conditions, and Lemma 62 gives λᵢ = 0. Otherwise, say τ₂ ≠ 0, so a = a′ and b ≠ b′, the
+shifted points differ only in z and lie on the faces z = 0 and z = 1, and as W₃ does not depend on z the conditions W₃
+≤ −λᵢ/2 and W₃ ≥ λᵢ/2 at them give λᵢ = 0.
+(b) Take j = 1. A point of ∂Q outside E has a neighbourhood that misses K₃ⁿ for large n, so it lies in K₁ⁿ ∪ K₂ⁿ for
+all large n and is admissible for K₁ⁿ or K₂ⁿ. If neither cube is tied in e₁, then for each of the six pairs of x-edges
+and each cube there is at most one height at which both points are admissible; at every other height each cube has at
+most one admissible point among the four, so E contains at least two of them. Hence the total length of E on the four
+x-edges is at least 2. By the proof of Corollary 38, E meets each of the two diagonal pairs of x-edges in total length
+at most 1, with equality only if it contains one edge of the pair and misses the other. So E contains one x-edge of
+each diagonal pair and misses the other; the two edges in E lie in one face G of Q, and E contains the four vertices
+of G. By Lemma 35 (a corner cube contains no four vertices of a face) the vertices of Q in E are exactly those of G.
+(c) If neither cube is tied in e₁ or e₂, (b) gives a face G whose vertices are exactly the vertices of Q in E and
+which contains x-edges and y-edges, so G = {z = c}; E contains its four edges, hence G, and misses the edges of the
+opposite face. E contains no z-edge, since every z-edge has an endpoint outside G; so by (b) a cube is tied in e₃. If
+no cube were tied in any direction, this would apply to every pair of directions. By (a) a tied cube has λ = 0. ∎
+
+So in a limit with two translates of Q at least one of the cubes near them has λ = 0, and in a tied direction its
+first-order data have the special form of Lemma 62 for two heights (for τ = 0 the conclusion of Corollary 63 in that
+direction: a translation along e_j, or a component vanishing on a face plane); the decision is again at the next order
+(Lemma 48). In case (c) more is known when the tied cube tends to Q (τ = 0). If it had W = d e₃ (a translation), then
+for d > 0 all points of the four edges of the face z = 1, and for d < 0 those of z = 0, would satisfy its face
+conditions weakly (λ = 0), so it would be tied in e₁ as well; and if it had W_l ≡ 0 for some l ∈ {1, 2}, then at every
+height of the l′-edges (l′ = 3 − l) one of the faces z = 0, z = 1 would carry an admissible pair, so it would be tied
+in e_l′. So in case (c), the tied cube has Ω_k = 0 and W_l = ±Ω₃(x_k − c′) with Ω₃ ≠ 0 for {k, l} = {1, 2} and some c′
+∈ {0, 1}.
+
+Back to the limits without a translate of Q. Example 41 covers Q at s = 1 with three cubes none of which is a
+translate of Q, all with the axis e₃, and only Corollary 42 shows that it is not a limit; so a proof for these limits
+has to use the conditions of a limit, not only the covering at s = 1. Lemma 9 itself restricts only aligned cubes: if
+both ends of a chord lie in one limit cube, that cube contains the chord, and (a) holds unless the cube is aligned in
+that direction. So for limit cubes none of which has a coordinate axis among its axes, Lemma 9 and Corollary 42 add
+nothing to the covering. What remains are the conditions of first and higher order: the analogue of Lemma 32 in the
+frame of each limit cube restricts how the points of Q on its boundary that no other limit cube contains in its
+interior can be kept as the side drops below 1. Whether such a covering at s = 1 exists is open (numerical evidence
+in 6.8).
+
+Weights on a finite set of points settle the part of this case in which every cube is far from every coordinate axis:
+
+**Proposition 65 (cubes far from the coordinate axes; computer-assisted).** Three closed unit cubes, each of whose
+axes makes an angle of at least 35° with every coordinate axis, do not cover Q. Hence in every covering of Q by three
+cubes of side at most 1, and in every limit of coverings, some cube has an axis that makes an angle of less than 35°
+with a coordinate axis.
+
+*Proof.* Let P be the 488 points of ∂Q whose coordinates lie in {0, 1/16, 3/16, …, 15/16, 1}, and let w ≥ 0 be the
+weights on P stored in `configs/thick_weights_b35.json`, integer multiples of 2⁻²⁰ with total W = 3.29577…; with
+T = 1.09859… (also stored) we have 3T < W. `thickcover.py` checks that every closed unit cube K whose frame R
+satisfies |R_ij| ≤ cos 35° for all i, j (that is, all axes make angles of at least 35° with all coordinate axes)
+contains points of P of total weight at most T. Write R as the rotation of the quaternion (1, x)/|(1, x)|. Replacing R
+by Rh for a rotation h of the cube does not change K, and the element of the class with the largest first component
+has x in the region |x_i| ≤ √2 − 1, |x₁| + |x₂| + |x₃| ≤ 1. With o the centre of Q, c the centre of K and
+c′ = Rᵀ(c − o), a point p lies in K exactly when |t_k(p) − c′_k| ≤ 1/2 for k = 1, 2, 3, where t_k(p) = (p − o)·R_k
+with the columns R_k of R. The branch and bound runs over pairs of a box of x and a cube of c′ (the first one
+[−2, 2]³, which contains every c′ for which K meets Q). It encloses the entries of R over the box in intervals
+(outward-rounded double precision, as for Lemma 25), discards the box if some |R_ij| exceeds cos 35° on all of it, and
+accepts the pair if the points p whose box B_p = Π_k[t_k^lo(p) − 1/2, t_k^hi(p) + 1/2], built from enclosures
+[t_k^lo(p), t_k^hi(p)] of t_k(p) over the box of x, meets the cube of c′ (a set containing every p that lies in K for
+some R of the box and some c′ of the cube) have total weight at most T (these sums are exact); otherwise it halves the
+cube of c′ or the box of x. The run (`thickcover.py --beta 35`, about 50 minutes on four cores,
+`logs/thickcover_b35.log`) splits x into 53780736 boxes and accepts 107704544 pairs; `verify.sh` runs the same check
+for 40° with the weights `configs/thick_weights_b40.json` (about 15 minutes). So three such cubes contain points of
+total weight at most 3T < W, and some point of P lies in none of them. A cube of side s ≤ 1 lies in the unit cube with
+the same centre and axes. ∎
+
+The weights come from the linear program for the fractional covering of P by such cubes, solved by column generation
+(`thickweights.py`, not part of the proof; the columns are found by a search, so the values are not bounds). Its value
+is about 3.48 for 40° and 3.30 for 35°, about 3.06 for 30°, where the search still finds columns of dual weight 1.02,
+and about 2.9 for 20°, also with points inside Q. So weights on points do not reach much below 30°, while the search
+of 6.8 suggests that three cubes all of whose axes are 20° away from the coordinate axes still leave a fixed area
+uncovered. After Proposition 65, the conjecture needs only the coverings in which some cube has an axis within 35° of
+a coordinate axis, such as the cubes of Example 41, whose common axis is e₃.
 
 ## 5. A cube containing a face (proved)
 
@@ -1777,6 +1903,30 @@ laws with q, only r₁₀ + min(r₀₀, q) < 1 fails, and the width search of `
 cube with these reaches of M (smallest largest width 1.006 for frame angle ≥ 0.02). The four laws with q are now
 proved (Lemma 56), and case (2) is excluded (Proposition 57).
 
+### 6.8 Coverings at s = 1 without a translate
+
+Example 41 covers Q at s = 1 with three cubes none of which is a translate of Q, all with the axis e₃. For limit cubes
+none of which has a coordinate axis among its axes, Lemma 9 adds nothing to the covering (remark after Corollary 63).
+`thick.py` minimises the uncovered boundary area at s = 1 over three unit cubes all of whose axes make an angle of at
+least β with every coordinate axis (8 runs per β, `logs/thick_s1.log`; a search, not a bound):
+
+| β | 2° | 5° | 10° | 20° |
+|---|---|---|---|---|
+| smallest uncovered area found | 0.006 | 0.038 | 0.083 | 0.24 |
+
+At 2° the best point has all three cubes close to Q. Without such a constraint, but with every cube at least α away
+from the frames of Q in the sense that some axis of it is at least α away from every coordinate axis, a search with
+the vertex conditions of each of the five open patterns (outside the repository, 8 runs each) gave a smallest
+uncovered area of 0.008, 0.022, 0.031, 0.047 for α = 5°, 10°, 15°, 20°; in many of the best points a cube has an axis
+along a coordinate axis, as in Example 41.
+
+So the open case seems to split in two. If every cube is thick in every direction by a fixed angle, the covering at
+s = 1 alone seems to fail by a fixed amount, which a branch and bound could try to prove; Proposition 65 proves it for
+the angle 35°, with weights on points of ∂Q in place of areas. If some cube has an axis
+close to a coordinate axis, Lemma 8 makes its strip of full chords thin, so double coverage in the sense of Lemma 9
+holds up to thin strips; this has to be used. In both parts the margin tends to 0 near configurations with cubes close
+to Q, which are the limits with two or three translates (item 3 of section 7).
+
 ## 7. What is missing
 
 1. Other one-cube statements of the kind of Theorem 11 and Lemma 27, and an order of exclusion. All five remaining
@@ -1826,13 +1976,22 @@ proved (Lemma 56), and case (2) is excluded (Proposition 57).
    The stored near-covers (6.6) have exactly one cube close to Q, which covers a tripod T(v) up to thin strips, while
    the other two are turned by large angles and leave a hole of several per cent on a face of T(−v). By Proposition 59
    this structure cannot persist as s → 1 (without an explicit bound on s). For limits without a translate of Q only
-   Corollary 42 is known; an estimate that loses a fixed amount away from the frames of Q (for example a branch and
-   bound at s = 1, as for Lemmas 25 and 27) might suffice there. With two or three cubes close to Q the gaps are of
-   order √(1−s) (item 3).
+   Corollary 42 and Proposition 65 (three cubes all of whose axes are 35° away from the coordinate axes do not cover
+   Q) are known; an estimate that loses a fixed amount away from the frames of Q (for example a branch and bound at
+   s = 1, as for Lemmas 25 and 27) might suffice there. Such an estimate has to use Lemma 9, since three
+   unit cubes without a translate of Q can cover Q (Example 41, all with the axis e₃), and near the frames of Q its
+   margin tends to 0 (a cube close to Q covers almost all of Q), so it needs the δ of item 3 or a local argument
+   there. 6.8 splits this case, numerically, into cubes thick in every direction, where the covering at s = 1 seems
+   to fail by a fixed amount, and cubes with an axis close to a coordinate axis, where double coverage up to thin
+   strips has to be used. With two or three cubes close to Q the gaps are of order √(1−s) (item 3).
 3. For the limits in which two or three cubes are translates of Q, a second-order analysis at the scale √(1−s).
    By Corollary 61 the conjecture does not need these limits; excluding them would give, by compactness, a δ > 0
    such that every cube of every covering is turned against Q by at least δ (remark after Corollary 61), which could
-   make the case without a translate accessible to a branch and bound if δ were made explicit. The mechanism:
+   make the case without a translate accessible to a branch and bound if δ were made explicit. When all three cubes
+   tend to Q, Corollary 63 is the first-order step: for each direction one cube is in the strip position or
+   translates along it, and everything else is decided at the next order. With exactly two translates of Q,
+   Proposition 64 gives the analogue: one of the two cubes near them has λ = 0 and is tied in some direction, and if
+   only one direction is tied, the third limit cube contains the face perpendicular to it. The mechanism:
    a cube tilted by an angle τ against Q can contain unit chords only over a strip of width about τ/2 − (1−s)/τ,
    while it loses slivers of width about τ elsewhere. Theorem 11 is an estimate of this kind: its margin (5.6) is of
    first order in the tilt, and Theorem 19 turns it into a margin (2/5)√(1−s). Lemma 21 is an estimate of the same kind
@@ -1848,9 +2007,10 @@ Of these, only part of item 1 is done: F1 (Theorem 11, which excludes FF), its q
 opposite-face bound (Theorem 16), the path-cube bound (Lemma 21), and for FDD the crossing lemma (Lemma 23), the
 reach bounds past a face diagonal (Lemmas 24 and 25) and the half-edge lemma (Lemma 27), which exclude FDD
 (Theorem 28); for items 2 and 3 there are only first steps (Lemmas 29, 32, 34, 35, 43, 44, 46, 48, 50, 51, 54, 56, 60,
-Corollaries 30, 31, 36, 38, 40, 42, 49, 52, 58, 61, Examples 33, 41, Propositions 37, 39, 45, 47, 53, 55, 57 and 59;
-together they exclude the limits with exactly one translate of Q and show that only the limits without a
-translate of Q matter for the conjecture).
+62, Corollaries 30, 31, 36, 38, 40, 42, 49, 52, 58, 61, 63, Examples 33, 41, Propositions 37, 39, 45, 47, 53, 55, 57,
+59, 64 and 65; together they exclude the limits with exactly one translate of Q, show that only the limits without a
+translate of Q matter for the conjecture, and exclude among those the coverings in which every cube has all its axes
+at least 35° away from the coordinate axes).
 So two of the seven patterns of Lemma 2, FF and FDD, are excluded; FLV, FEE, LLE(a), LLD and LLE(b)
 remain, and all of them can cover the twelve edges. The truth of the conjecture for d = 3 is therefore still open as far as this repository is concerned; the
 evidence collected here points towards it being true.
@@ -1892,6 +2052,10 @@ Longer searches (minutes to an hour, results depend on the seed):
     python3 facereach.py tradeoff 0.02        # 6.7: reach along e01 when the reaches along e00, e10 are R (about 10 minutes)
     python3 cornerlaw.py                      # Lemma 51, Corollary 52, Proposition 53; product laws of 6.7 (run by verify.sh)
     python3 pathlaw.py                        # Lemma 54: branch and bound and the local steps (about 40 seconds; run by verify.sh)
+    python3 thick.py 0.9848 8                 # 6.8: three unit cubes thick in every direction by 10 degrees (search, several minutes)
+    python3 thickcover.py --beta 35           # Proposition 65: branch and bound with the weights of configs/thick_weights_b35.json (about 50 minutes on four cores)
+    python3 thickcover.py                     # the same for 40 degrees (about 15 minutes; run by verify.sh)
+    python3 thickweights.py 35                # how the weights were found: column generation (about 10 minutes; not part of the proof)
     python3 qlaw.py                           # Lemma 56: branch and bound for D2, C11, C10, the constants of Step Q, random checks (about six minutes on four cores; run by verify.sh)
     python3 qlaw.py --all                     # the same, with the branch and bound for C01 as well
     python3 facereach.py gaps                 # 6.7: case (1) of Proposition 47 at the level of the x-edges (a few minutes)

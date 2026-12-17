@@ -283,6 +283,11 @@ all checks of Lemma 54 pass: True
     laws violated: 0
 all checks of Lemma 56 pass: True
 
+== 5l. Proposition 65: three unit cubes whose axes are all >= 40 degrees from the coordinate axes do not cover Q (weights on 488 points of the boundary, branch and bound over all rotations and positions)
+beta = 40 degrees: 488 points of the boundary of Q, total weight W = 3.475761, T = 1.158587, W - 3T = 0.000002
+branch and bound: 512 initial boxes of x, 17438624 boxes of x in all (1149504 outside the region, 1007720 with an entry |R_ij| > cos(beta)), 46369464 pairs (box of x, cell of c'), 33764400 accepted (largest weight 1.158587 <= T, smallest accepted box of x 3.42e-03)
+so every closed unit cube whose axes make angles >= 40 degrees with all coordinate axes contains weight <= T, three of them contain at most 3T < W, and they do not cover P, let alone Q (887 s)
+
 == 6. F1: numerics (how close the sum comes to 1)
 s=1.000: 597 frames in which the square fits; largest sum of the four heights = 0.96513  (heights [0.0084 0.0055 0.0019 0.9494])
 s=0.999: 376 frames in which the square fits; largest sum of the four heights = 0.81682  (heights [0.0076 0.0349 0.0116 0.7627])

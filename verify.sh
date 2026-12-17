@@ -51,6 +51,9 @@ echo
 echo "== 5k. Lemma 56: the laws with q for a path cube that meets e11 (branch and bound over all rotations, the local step near Q)"
 python3 qlaw.py
 echo
+echo "== 5l. Proposition 65: three unit cubes whose axes are all >= 40 degrees from the coordinate axes do not cover Q (weights on 488 points of the boundary, branch and bound over all rotations and positions)"
+python3 thickcover.py
+echo
 echo "== 6. F1: numerics (how close the sum comes to 1)"
 python3 f1num.py 60000
 python3 f1check.py 120000
