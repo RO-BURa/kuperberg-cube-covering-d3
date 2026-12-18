@@ -416,3 +416,27 @@ configs/four_cubes_cover_s0.95.json
    side 0.95, 4 cubes, vertices per cube [1, 2, 3, 2]
    uncovered skeleton length 0.000000 ; uncovered boundary area 0.000000 ; per face (x0,x1,y0,y1,z0,z1) [0. 0. 0. 0. 0. 0.]
    boundary fully covered in floating point; interior grid 40^3: largest margin -0.0104 (negative = all grid points covered)
+
+== 8. prior work [3] (W. Long, arXiv:2612.26604): exact recomputations of its pattern counts, the coefficients of its midpoint lemma, and its explicit covers
+labeled counts [87840, 6624, 5760, 2808]
+orbits 16 sizes sum 2808
+AAAABBBD/002 288
+AAAABBBD/003 288
+AAAABBBD/006 144
+AAAABBDD/000 72
+AAAABBDD/001 288
+AAAABBDD/005 144
+AAAABBDD/006 144
+AAAABDDB/003 144
+AAABDBDB/000 144
+AAABDBDB/002 288
+AAABDBDB/202 144
+AAABDBDD/000 144
+AAABDBDD/002 288
+AAABDDDB/000 72
+AAABDDDB/002 144
+AAABDDDB/006 72
+formula==quaternion conj: True  coeffs 2048 negative 1902 zero 146
+section 6 identity, difference: 0
+sec2 points 20000 missed 0 sides 0.9999998750000079 0.9979577944179714
+edges grid missed 0 ; point p covered? False

@@ -6,7 +6,13 @@ W. Kuperberg 추측의 3차원 경우에 대한 부분 결과와 탐색 기록.
 수치 탐색으로만 본 것을 구분해서 적었음. 수학자 검토는 받지 않음.
 계산과 문서 작성에 AI Assistant를 사용함.
 
-English: partial results on W. Kuperberg's conjecture that three unit cubes cannot cover a cube of edge 1+ε
+> **선행 결과 (2026-12-18 추가).** W. Long, *Four Smaller Cubes Are Necessary and Sufficient to Cover a Unit Cube*,
+> arXiv:2612.26604v1 (2026-12-16)이 3차원 경우(변이 1보다 짧은 정육면체 3개로는 단위 정육면체를 못 덮음, 즉 C(3) = 4)의
+> 컴퓨터 보조 증명을 주장한다. 논문 스스로 동료 심사와 증명 보조기 형식화는 아직 없다고 밝힌다. 이 저장소의 결과는 그
+> 논문과 독립으로 얻은 부분 결과이고, 그 논문의 일부를 이 저장소에서 따로 다시 계산했다(아래 "선행 결과와 독립 재현").
+> 이제 이 저장소의 목표는 **모든 차원에서 d개로는 부족하다(C(d) = d+1)는 해석적 증명**을 찾는 것이다.
+
+English: a computer-assisted proof of the case d = 3 has been claimed by W. Long, arXiv:2612.26604 (2026-12-16); parts of it are recomputed independently in `lit/` (exact: the 2808 labeled patterns, the 2048 coefficients of its midpoint lemma, its explicit covers; numerical: all 193 template exclusions). The new aim of this repository is an analytic proof that d cubes do not suffice in every dimension. What follows are partial results on W. Kuperberg's conjecture that three unit cubes cannot cover a cube of edge 1+ε
 (equivalently, three cubes of side < 1 cannot cover the unit cube). **Not a proof.** Proved lemmas, facts verified
 in exact rational arithmetic, and numerical evidence are kept apart. Proved so far: F1 (a cube of side s < 1 that
 contains a face of Q meets the four perpendicular edges in total length < 1, in fact at most 1 − (2/5)√(1−s)), which
@@ -54,7 +60,34 @@ W. Kuperberg는 C(d) = d+1이라고 추측했고, C(1) = 2, C(2) = 3은 알려�
 크기를 바꾸면 "변이 s < 1인 정육면체 3개로는 단위 정육면체 Q = [0,1]³를 덮을 수 없다"와 같다.
 변이 s인 덮개가 있으면 더 큰 변에서도 덮개가 있으므로, s가 1에 가까울 때만 막으면 된다.
 
-문헌에서 3차원 경우의 증명은 찾지 못했다. 없다는 보장은 아니다.
+3차원 경우는 W. Long [3]이 컴퓨터 보조 증명을 주장했다(2026-12-16). 이 저장소의 3차원 결과는 그 논문을 보기 전에 따로 얻은 것이다.
+
+## 선행 결과와 독립 재현
+
+[3]의 구조: (1) 정육면체 넷의 유리수 덮개. (2) 덮개가 있으면 꼭짓점마다 주인을 정하고 모서리 위 전이점을 고르며, 세 종류의
+전이가 다 있는 면에는 Sperner식 홀짝 논법으로 세 정육면체의 공통점이 생긴다. 그래서 덮개는 유한한 점 목록 셋이 되고, 각
+목록이 변 1 미만 정육면체에 들어가야 한다. (3) 한 정육면체에 대한 기하 부등식으로 라벨 패턴 87840개를 2808개(16궤도)로,
+손 논법 셋으로 13궤도로 줄인다. (4) 남은 13패턴은 모두 좌표틀에서 폭이 정확히 1이므로, 좌표틀 근처 회전을 포함한 모든
+회전을 배제해야 한다. Rodrigues 좌표의 기본 영역을 상자로 나누고 Bernstein 계수의 가중합이 0 이하라는 정수 인증서로 처리한다
+(템플릿 193개, 위치 노드 41428개, 회전 테스트 20690개, 계수 86244306개).
+
+이 저장소와 겹치는 곳: 이 저장소의 꼭짓점 유형 일곱 가지(보조정리 1, 2)는 [3]의 일곱 꼭짓점 단어와 같고, FF와 FDD의
+제외(따름정리 12, 정리 28)는 [3]의 두 면 배제와 손 모순 III에 해당한다. "어려운 곳은 좌표틀 근처"(예 41, 6.8절)도 [3]의 핵심
+난점과 같다. 명제 65(두꺼운 정육면체 셋)는 [3]과 다른 경로다.
+
+`lit/`에서 따로 다시 계산한 것([3]의 본문과 부록에 인쇄된 식만 보고 새로 짠 코드):
+
+| 구분 | 내용 | 파일 |
+|---|---|---|
+| 정확한 계산 | 표 1과 부록 D.3의 라벨 패턴 수 87840, 6624, 5760, 2808과 16궤도의 크기가 모두 일치 | `lit/long_patterns.py` |
+| 정확한 계산 | 중점 보조정리(부록 C)의 정수 계수 2048개가 모두 0 이하(음수 1902, 0 146, 논문과 같음); 인쇄된 F_abi 식이 쿼터니언 회전과 같음; 6절 두 행 예의 항등식 | `lit/long_midpoint.py` |
+| 정확한 계산 | 3.1절: 세 정육면체가 모서리 12개를 덮음(모서리마다 4001점), 세 정육면체 모두 (1, 1/200, 1/2)를 놓침 | `lit/long_cover.py` |
+| 수치 | 2절의 4큐브 덮개: 꼭짓점 8개(정확)와 무작위 유리수 점 2만 개가 모두 덮임(표본 검사) | `lit/long_cover.py` |
+| 수치 | 손으로 증명된 보조정리 B.1, 보조정리 3의 부분 2, 3, 4, B.2(와 5s/8, 9s/16): 등호 경계의 무작위 매개변수에서 최소 폭이 1 아래로 내려가지 않음 | `lit/long_lemmas.py`, `logs/long_lemmas.log`(5s/8, 9s/16 줄은 로그에 없음) |
+| 수치 | 템플릿 193개(프리즘 13, 부록 I–Q의 159, six 21): 제약을 지키는 점 목록의 최소 폭이 어느 것도 1 아래로 내려가지 않음(CMA-ES; 제약 없는 대조 목록에서는 0.883을 찾음) | `lit/long_templates.py`, `lit/long_prism.py`, `logs/long_templates.log`, `logs/long_prism.log` (프리즘 로그는 템플릿 9까지; 3차원 작업을 2026-12-18에 멈춰서 나머지 실행은 중단함) |
+| 수치 | 프리즘 부등식(정리 5)을 직접 탐색: 두 틀, p, 높이 넷에 대해 max(폭)이 1 아래로 내려가지 않음 | `lit/long_prism.py` |
+
+[3]의 위치 나눔(노드 41428개)과 회전 인증서(계수 86244306개) 자체는 여기서 다시 확인하지 않았다. 수치 줄은 증명이 아니다.
 
 ## 지금까지 된 것
 
@@ -256,6 +289,9 @@ F1, 반대쪽 면 정리(정리 16), F1의 여유(정리 19), 경로 정육면�
     python3 skelsearch.py search 6 0.9995 150 2 out/lleb.json   # LLE(b)를 이 탐색으로: 최선 0.218, 덮개 못 찾음(약 15분)
     python3 skelsearch.py search 1 0.9999 100 3 out/c.json strict   # 엄격한 FLV 덮개 탐색, 이어서 polish(명령은 skelsearch.py 앞머리 설명)
     python3 adjheight.py 0.9995,0.9999       # 면 정육면체의 이웃한 두 높이 (몇 분, 노트 6.5절)
+    python3 lit/long_templates.py            # [3]의 템플릿 159개와 six 21개 수치 시험 (코어 하나로 약 1시간; 그룹 이름을 주면 그 그룹만, logs/long_templates.log)
+    python3 lit/long_prism.py                # [3]의 프리즘 템플릿 13개와 정리 5 직접 탐색 (약 20분, logs/long_prism.log)
+    python3 lit/long_lemmas.py               # [3]의 손 보조정리 수치 시험 (약 5분, logs/long_lemmas.log)
     python3 show.py configs/fee_skeleton_cover_s0.9995.json
     python3 draw.py configs/fee_skeleton_cover_s0.9995.json out.png
 
@@ -308,6 +344,8 @@ Python 3.13, numpy 2.5, scipy 1.18, shapely 2.2, cma 4.6, matplotlib 3.11, sympy
 | `configs/` | 배치 파일. `*_rational.json`은 정확한 검증용, 나머지는 부동소수 |
 | `figures/` | 구멍 그림 두 장 |
 | `logs/` | 탐색의 원본 출력 |
+| `lit/long_patterns.py`, `lit/long_midpoint.py`, `lit/long_cover.py` | [3]의 패턴 수, 중점 보조정리 계수, 두 구성을 따로 다시 계산(정확; 4큐브 덮개는 표본) |
+| `lit/long_lemmas.py`, `lit/long_prism.py`, `lit/long_templates.py`, `lit/long_widths.py`, `lit/long_templates.json` | [3]의 손 보조정리, 프리즘 부등식, 템플릿 193개의 수치 시험(`long_templates.json`은 [3] 부록 F, I–Q의 점 목록과 템플릿 행을 옮긴 것) |
 | `verify.sh`, `verify.log` | 빠른 재확인과 그 출력 |
 | `SHA256SUMS.txt` | 파일 해시 |
 
@@ -315,7 +353,4 @@ Python 3.13, numpy 2.5, scipy 1.18, shapely 2.2, cma 4.6, matplotlib 3.11, sympy
 
 [1] W. Kuperberg. 변 1+ε인 정육면체를 덮는 단위 정육면체의 최소 개수 C(d)에 대한 질문. [2]에서 인용.
 [2] Gy. Dósa, Zs. Lángi, Zs. Tuza, *Covering a square by congruent squares*, arXiv:2601.16535 (2026).
-
-## 라이선스
-
-`LICENSE` 참고. Copyright (c) 2026 RO-BURa. All rights reserved.
+[3] W. Long, *Four Smaller Cubes Are Necessary and Sufficient to Cover a Unit Cube*, arXiv:2612.26604v1 (2026-12-16).

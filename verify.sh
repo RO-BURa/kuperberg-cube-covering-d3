@@ -67,3 +67,8 @@ echo
 echo "== 7. stored configurations (floating point)"
 python3 fddfam.py check configs/fdd_family_s0.999.json configs/fdd_family_s0.9999.json configs/fdd_family_s0.99999.json configs/fdd_family_s0.999999.json
 python3 report.py configs/fee_skeleton_cover_s0.9995.json configs/fee_skeleton_cover_s0.9998.json configs/flv_skeleton_cover_s0.9995.json configs/lld_skeleton_cover_s0.9995.json configs/lleb_skeleton_cover_s0.9999.json configs/flv_strict_skeleton_cover_s0.9999.json configs/fee_area_polished_s0.9995.json configs/lle_skeleton_cover_s0.9999.json configs/near_degenerate_s0.9995.json configs/campaign_best_s0.9995.json configs/campaign_best_s0.9999.json configs/four_cubes_cover_s0.95.json
+echo
+echo "== 8. prior work [3] (W. Long, arXiv:2612.26604): exact recomputations of its pattern counts, the coefficients of its midpoint lemma, and its explicit covers"
+python3 lit/long_patterns.py
+python3 lit/long_midpoint.py
+python3 lit/long_cover.py

@@ -1,7 +1,8 @@
 # Three cubes of side < 1 and the unit cube
 
 Partial results on W. Kuperberg's covering conjecture in dimension 3.
-Written 2026-12-16, extended the same day by section 5 and on 2026-12-17 by Lemma 56 to Proposition 65.
+Written 2026-12-16, extended the same day by section 5, on 2026-12-17 by Lemma 56 to Proposition 65, and on 2026-12-18
+by the prior work [3] (0.1) and the new aim (7.1).
 **This is not a proof of the conjecture.** Sections 1–5 contain statements with complete proofs (Proposition 5 rests
 on exact rational computations, Theorems 11, 16 and 19 and Lemma 21 on exact symbolic and rational checks; anyone can
 rerun them; Lemmas 23, 24, 29, 32, 34, 35, 43, 44, 46, 48, 50, 51, 60 and 62, Corollaries 30, 31, 36, 38, 40, 42, 49,
@@ -20,6 +21,12 @@ still let edge arguments handle some of them).
 Section 6 is numerical evidence only and is labelled as such. Nothing here has been reviewed by a mathematician.
 The computations and the text were produced with an AI Assistant.
 
+**Prior work (added 2026-12-18).** W. Long, arXiv:2612.26604v1 (2026-12-16) [3], claims a computer-assisted proof
+of the case d = 3 (C(3) = 4). By the paper's own statement it has not been peer reviewed or formalized in a proof
+assistant. The results here were obtained independently of [3]; section 0.1 describes the overlap and the parts of
+[3] recomputed in `lit/`. The aim of this repository is now an analytic proof that d cubes of side < 1 cannot cover
+the unit cube in every dimension d, i.e. C(d) = d+1 (section 7.1).
+
 ## 0. The problem
 
 Let C(d) be the smallest number of unit cubes in d-dimensional space that can cover a cube of edge 1+ε (ε > 0 small);
@@ -33,7 +40,44 @@ After scaling this reads: *three cubes of side s < 1 cannot cover the unit cube 
 A cube of side s contains a concentric cube of any smaller side with the same axes, so a covering with side s gives a
 covering with every side s' ∈ (s,1). Hence it is enough to exclude coverings for s close to 1.
 
-We searched the literature for a proof of the case d = 3 and did not find one; that is not a guarantee that none exists.
+When this note was first written (2026-12-16) we had not found a proof of the case d = 3 in the literature. A
+computer-assisted proof has since been claimed in [3]; see 0.1.
+
+### 0.1 Prior work: the claimed proof of [3], and what was recomputed here
+
+Structure of [3]. (1) An explicit rational cover of Q by four smaller cubes. (2) In a cover by three cubes each vertex
+is given an owner and each edge a transition point; on a face whose boundary shows all three owners, a Sperner-type
+parity argument gives a point common to the three cubes. So a cover yields three finite lists of points, and each list
+must fit in a cube of side < 1. (3) Inequalities for a single cube reduce the 87840 labeled patterns to 2808 (16
+orbits), and three hand arguments leave 13. (4) In all 13 the lists have width exactly 1 in the coordinate frame, so
+every rotation, including those near the frame, has to be excluded; this is done with integer certificates
+(nonpositive weighted sums of Bernstein coefficients) over boxes in Rodrigues coordinates (193 templates, 41428
+position nodes, 20690 orientation tests, 86244306 coefficients).
+
+Overlap. The seven vertex patterns of section 1 (Lemmas 1, 2) are the seven vertex words of [3]; the exclusions of FF
+and FDD (Corollary 12, Theorem 28) correspond to the face exclusions and to hand contradiction III of [3]. That the
+difficulty sits near the coordinate frame (Example 41, 6.8) is also the main difficulty in [3]. Proposition 65 takes
+a different route.
+
+Recomputed in `lit/` (new code written from the formulas printed in [3]):
+
+- exact computation: the pattern counts 87840, 6624, 5760, 2808 and the 16 orbit sizes (`lit/long_patterns.py`);
+- exact computation: the 2048 integer coefficients of the midpoint lemma (appendix C of [3]) are all ≤ 0 (1902
+  negative, 146 zero); the printed formula agrees with the quaternion form; the identity of section 6 of [3]
+  (`lit/long_midpoint.py`);
+- exact computation: the three cubes of section 3.1 of [3] cover the twelve edges (4001 points per edge) and all
+  miss (1, 1/200, 1/2) (`lit/long_cover.py`);
+- numerical: the four-cube cover of section 2 of [3] (the 8 vertices exactly, 20000 random rational points)
+  (`lit/long_cover.py`);
+- numerical: the hand lemmas B.1, B.2 and parts 2–4 of Lemma 3 of [3], sampled on their equality boundaries
+  (`lit/long_lemmas.py`, `logs/long_lemmas.log`; the sharper forms 5s/8, 9s/16 are not in the log);
+- numerical: all 193 templates; a CMA-ES search over constrained point lists never finds width below 1 (on an
+  unconstrained control list it finds 0.883) (`lit/long_templates.py`, `lit/long_prism.py`,
+  `logs/long_templates.log`, `logs/long_prism.log`; the prism log stops at template 9, because the work on d = 3
+  was stopped on 2026-12-18 and the remaining runs with it).
+
+The position trees and the rotation certificates of [3] themselves were not rechecked here. The numerical items are
+not proofs.
 
 **Notation.** A cube of side s is K = c + R[−s/2, s/2]³ with centre c and R a rotation; the columns u₁,u₂,u₃ of R are
 its axes. For two points x, y of K we have |u_k·(x−y)| ≤ s for k = 1,2,3; conversely a finite set fits in some
@@ -2021,6 +2065,14 @@ So two of the seven patterns of Lemma 2, FF and FDD, are excluded; FLV, FEE, LLE
 remain, and all of them can cover the twelve edges. The truth of the conjecture for d = 3 is therefore still open as far as this repository is concerned; the
 evidence collected here points towards it being true.
 
+### 7.1 The new aim: all dimensions
+
+With d = 3 claimed in [3] by a large computer search, the question that remains is an analytic argument that works
+in every dimension: d cubes of side < 1 cannot cover [0,1]^d. Ingredients that make sense in every dimension: a cube
+of side < 1 contains no two opposite vertices of [0,1]^d (its diameter s√d is less than √d), the Sperner-type common
+point of [3] (a Sperner/KKM argument on the boundary), the limit framework of section 4 (Proposition 59,
+Corollary 61) and weighted boundary points as in Proposition 65. Work on this is in progress and nothing in this subsection is proved.
+
 ## 8. Reproducing
 
     pip install -r requirements.txt
@@ -2069,6 +2121,9 @@ Longer searches (minutes to an hour, results depend on the seed):
     python3 facereach.py paths 0.05           # 6.7: path cubes for case (2) of Proposition 47 (about 10 minutes)
     python3 facereach.py example              # 6.7: no path cube has the reaches of the edge-level example (a few minutes)
     python3 facereach.py meets 0.02           # 6.7: the laws with q for path cubes that meet e11 (about two minutes)
+    python3 lit/long_templates.py             # 0.1: numerical search over the 193 templates of [3] (hours; groups can be given as arguments)
+    python3 lit/long_prism.py                 # 0.1: the 13 prism templates and Theorem 5 of [3] (numerical)
+    python3 lit/long_lemmas.py                # 0.1: hand lemmas of [3] on their equality boundaries (numerical)
     python3 show.py configs/fee_skeleton_cover_s0.9995.json
     python3 draw.py configs/fee_skeleton_cover_s0.9995.json out.png
 
@@ -2076,3 +2131,4 @@ Longer searches (minutes to an hour, results depend on the seed):
 
 [1] W. Kuperberg, question on the number C(d) of unit cubes needed to cover a cube of edge 1+ε, as quoted in [2].
 [2] Gy. Dósa, Zs. Lángi, Zs. Tuza, *Covering a square by congruent squares*, arXiv:2601.16535 (2026).
+[3] W. Long, *Four Smaller Cubes Are Necessary and Sufficient to Cover a Unit Cube*, arXiv:2612.26604v1 (2026).
